@@ -1,0 +1,6 @@
+<svg viewBox="0 0 260 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<rect x="96" y="14" width="68" height="172" rx="20" fill="#05100a" stroke="#7fe08a" stroke-width="2.5"/>
+<circle class="vm" cx="130" cy="52" r="20" fill="#e05a3c"/><circle class="am" cx="130" cy="100" r="20" fill="#e9f54a"/><circle class="vd" cx="130" cy="148" r="20" fill="#3bd16f"/>
+<g font-family="Source Code Pro, monospace" font-size="11" font-weight="600" fill="#e9f54a"><text x="16" y="56">millis()</text><text x="180" y="104">sem</text><text x="180" y="118">delay</text></g>
+<g class="selo" transform="translate(212 170)"><circle r="16" fill="#7fe08a" stroke="#05100a" stroke-width="3"/><path d="m-7 0 5 5 9-10" fill="none" stroke="#05100a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>
+</svg>
