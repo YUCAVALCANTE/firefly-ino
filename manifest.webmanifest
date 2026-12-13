@@ -1,0 +1,16 @@
+{
+  "name": "Firefly.ino · Code Fauna",
+  "short_name": "Firefly.ino",
+  "start_url": "/firefly-ino/",
+  "scope": "/firefly-ino/",
+  "display": "standalone",
+  "background_color": "#0a1910",
+  "theme_color": "#0a1910",
+  "icons": [
+    {
+      "src": "img/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

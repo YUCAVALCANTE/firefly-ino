@@ -1,0 +1,724 @@
+{
+ "slug": "firefly-ino",
+ "nome": "Firefly.ino",
+ "base": "Firefly",
+ "sufixo": ".ino",
+ "slogan": "Code the physical world.",
+ "num": 23,
+ "linha": "Core Learning Games",
+ "versao_css": 1,
+ "esquema": "dark",
+ "cores": {
+  "fundo": "#0a1910"
+ },
+ "fontes": {
+  "google": "family=Baloo+2:wght@600;800&family=Nunito:wght@400;600;700&family=Source+Code+Pro:wght@400;600"
+ },
+ "seo": {
+  "titulo": {
+   "pt": "Curso de Arduino e eletrônica grátis, do zero · Firefly.ino",
+   "en": "Free Arduino and electronics course, from scratch · Firefly.ino"
+  },
+  "desc": {
+   "pt": "Curso grátis de Arduino, eletrônica e sistemas embarcados, jogando: 18 mundos de circuitos, LEDs, sensores, PWM, motores, displays, I2C, ESP32, IoT e TinyML, tudo simulado. Em breve, em português e inglês.",
+   "en": "Free Arduino, electronics and embedded systems course, played as a game: 18 worlds of circuits, LEDs, sensors, PWM, motors, displays, I2C, ESP32, IoT and TinyML, all simulated. Coming soon, in Portuguese and English."
+  },
+  "ensina": [
+   "Arduino",
+   "eletrônica básica",
+   "sistemas embarcados",
+   "sensores",
+   "PWM e motores",
+   "I2C e SPI",
+   "ESP32 e IoT",
+   "robótica"
+  ]
+ },
+ "hero": {
+  "kicker": {
+   "pt": "Eletrônica e sistemas embarcados",
+   "en": "Electronics and embedded systems"
+  },
+  "lead": {
+   "pt": "A floresta de Lúmen está ficando no escuro: os sensores pararam e as luzes apagaram. Com a vagalume Firefly, você acende o primeiro LED, religa circuito por circuito e chega a dispositivos conectados que cuidam da floresta sozinhos.",
+   "en": "The Lúmen forest is going dark: the sensors stopped and the lights went out. With Firefly the firefly, you light the first LED, rewire circuit by circuit and end up with connected devices that look after the forest on their own."
+  }
+ },
+ "widget": {
+  "tipo": "terminal",
+  "titulo": {
+   "pt": "Monitor serial · simulado",
+   "en": "Serial monitor · simulated"
+  },
+  "linhas": [
+   {
+    "t": "0 ms",
+    "rotulo": "PINO 13",
+    "nivel": "info",
+    "pt": "saída · resistor de 220 Ω",
+    "en": "output · 220 Ω resistor"
+   },
+   {
+    "t": "10 ms",
+    "rotulo": "LED",
+    "nivel": "ok",
+    "pt": "aceso · corrente 14 mA",
+    "en": "on · 14 mA current"
+   },
+   {
+    "t": "1000 ms",
+    "rotulo": "AVISO",
+    "nivel": "alerta",
+    "pt": "delay() travou a leitura do botão",
+    "en": "delay() froze the button reading"
+   },
+   {
+    "t": "1000 ms",
+    "rotulo": "OK",
+    "nivel": "ok",
+    "pt": "millis() · semáforo sem bloqueio",
+    "en": "millis() · non-blocking traffic light"
+   },
+   {
+    "t": "5000 ms",
+    "rotulo": "SENSOR",
+    "nivel": "info",
+    "pt": "umidade 62% · temperatura 21 °C",
+    "en": "humidity 62% · temperature 21 °C"
+   },
+   {
+    "t": "5010 ms",
+    "rotulo": "MQTT",
+    "nivel": "ok",
+    "pt": "leitura enviada para a torre",
+    "en": "reading sent to the tower"
+   }
+  ]
+ },
+ "sobre": {
+  "texto": {
+   "pt": "Os outros jogos da coleção vivem na tela. Firefly.ino leva o código para o mundo físico: luz, movimento, sensores e aparelhos que conversam, começando pela eletrônica que faz tudo isso funcionar.",
+   "en": "The collection's other games live on screen. Firefly.ino takes code into the physical world: light, motion, sensors and devices that talk to each other, starting with the electronics that make it all work."
+  },
+  "publico": {
+   "pt": "Ninguém precisa de pré-requisito. A placa de verdade é opcional: tudo pode ser feito no simulador.",
+   "en": "No prerequisites needed. A real board is optional: everything can be done in the simulator."
+  },
+  "lugar": {
+   "pt": "Trilha de Eletrônica e Embarcados, a única desta trilha por enquanto.",
+   "en": "Electronics & Embedded track, the only one in this track for now."
+  }
+ },
+ "jornada": {
+  "titulo": {
+   "pt": "Quatro atos, da primeira faísca à floresta conectada",
+   "en": "Four acts, from the first spark to a connected forest"
+  },
+  "texto": {
+   "pt": "A ordem é sugerida e um diagnóstico pode indicar por onde começar. Cada ato termina com um desafio em que você explica o seu raciocínio.",
+   "en": "The order is a suggestion and a diagnostic can point you to a starting place. Each act ends with a challenge where you explain your reasoning."
+  }
+ },
+ "atos": [
+  {
+   "nome": {
+    "pt": "Descobrir",
+    "en": "Discover"
+   },
+   "desc": {
+    "pt": "Entender tensão e corrente, montar circuitos e acender a primeira luz com um sketch.",
+    "en": "Understand voltage and current, build circuits and light the first lamp with a sketch."
+   }
+  },
+  {
+   "nome": {
+    "pt": "Fundamentar",
+    "en": "Lay foundations"
+   },
+   "desc": {
+    "pt": "Ler sinais digitais e analógicos, controlar brilho e organizar a lógica sem travar o programa.",
+    "en": "Read digital and analog signals, control brightness and organise logic without freezing the program."
+   }
+  },
+  {
+   "nome": {
+    "pt": "Investigar",
+    "en": "Investigate"
+   },
+   "desc": {
+    "pt": "Ler sensores, mover motores, mostrar dados em telas e fazer componentes conversarem.",
+    "en": "Read sensors, drive motors, show data on screens and make components talk to each other."
+   }
+  },
+  {
+   "nome": {
+    "pt": "Entregar",
+    "en": "Deliver"
+   },
+   "desc": {
+    "pt": "Registrar dados, montar robôs, conectar à rede e entregar um projeto integrado.",
+    "en": "Log data, build robots, connect to the network and deliver an integrated project."
+   }
+  }
+ ],
+ "mundos": [
+  {
+   "n": 1,
+   "nome": "Spark",
+   "ato": 1,
+   "icone": "raio",
+   "comp": {
+    "pt": "Tensão, corrente e resistência",
+    "en": "Voltage, current and resistance"
+   },
+   "missao": {
+    "pt": "Calcular o resistor que não queima o LED da trilha.",
+    "en": "Work out the resistor that won't burn out the trail LED."
+   },
+   "sabe": {
+    "pt": "Usar a lei de Ohm para dimensionar um circuito simples.",
+    "en": "Use Ohm's law to size a simple circuit."
+   }
+  },
+  {
+   "n": 2,
+   "nome": "Circuit",
+   "ato": 1,
+   "icone": "grafo",
+   "comp": {
+    "pt": "Protoboard e componentes",
+    "en": "Breadboard and components"
+   },
+   "missao": {
+    "pt": "Montar o primeiro circuito na protoboard sem curto.",
+    "en": "Build the first circuit on the breadboard without a short."
+   },
+   "sabe": {
+    "pt": "Ler um esquema e montar componentes na protoboard.",
+    "en": "Read a schematic and place components on a breadboard."
+   }
+  },
+  {
+   "n": 3,
+   "nome": "First Light",
+   "ato": 1,
+   "icone": "lampada",
+   "comp": {
+    "pt": "Arduino e sketch",
+    "en": "Arduino and sketches"
+   },
+   "missao": {
+    "pt": "Fazer o LED da clareira piscar com o primeiro sketch.",
+    "en": "Make the clearing's LED blink with the first sketch."
+   },
+   "sabe": {
+    "pt": "Escrever, enviar e entender um sketch com setup e loop.",
+    "en": "Write, upload and understand a sketch with setup and loop."
+   }
+  },
+  {
+   "n": 4,
+   "nome": "Signals",
+   "ato": 2,
+   "icone": "bifurca",
+   "comp": {
+    "pt": "Entrada e saída digital",
+    "en": "Digital input and output"
+   },
+   "missao": {
+    "pt": "Ligar a luz quando alguém aperta o botão da ponte.",
+    "en": "Turn the light on when someone presses the bridge button."
+   },
+   "sabe": {
+    "pt": "Ler botões e acionar saídas digitais, tratando o repique.",
+    "en": "Read buttons and drive digital outputs, handling bounce."
+   }
+  },
+  {
+   "n": 5,
+   "nome": "Analog",
+   "ato": 2,
+   "icone": "tendencia",
+   "comp": {
+    "pt": "ADC e sinais analógicos",
+    "en": "ADC and analog signals"
+   },
+   "missao": {
+    "pt": "Ler a luz do ambiente com um sensor analógico.",
+    "en": "Read the ambient light with an analog sensor."
+   },
+   "sabe": {
+    "pt": "Converter leituras analógicas em valores úteis.",
+    "en": "Turn analog readings into useful values."
+   }
+  },
+  {
+   "n": 6,
+   "nome": "Pulse",
+   "ato": 2,
+   "icone": "pulso",
+   "comp": {
+    "pt": "PWM",
+    "en": "PWM"
+   },
+   "missao": {
+    "pt": "Fazer as lanternas acenderem devagar ao anoitecer.",
+    "en": "Make the lanterns fade in at dusk."
+   },
+   "sabe": {
+    "pt": "Controlar brilho e velocidade com PWM.",
+    "en": "Control brightness and speed with PWM."
+   }
+  },
+  {
+   "n": 7,
+   "nome": "Logic",
+   "ato": 2,
+   "icone": "fx",
+   "comp": {
+    "pt": "C/C++ e controle",
+    "en": "C/C++ and control flow"
+   },
+   "missao": {
+    "pt": "Organizar a lógica do portão com funções e condições.",
+    "en": "Organise the gate's logic with functions and conditions."
+   },
+   "sabe": {
+    "pt": "Escrever C/C++ legível com funções, condições e laços.",
+    "en": "Write readable C/C++ with functions, conditions and loops."
+   }
+  },
+  {
+   "n": 8,
+   "nome": "Time",
+   "ato": 2,
+   "icone": "relogio",
+   "comp": {
+    "pt": "millis e temporização não bloqueante",
+    "en": "millis and non-blocking timing"
+   },
+   "missao": {
+    "pt": "Fazer o semáforo da trilha sem travar os botões.",
+    "en": "Run the trail's traffic light without freezing the buttons."
+   },
+   "sabe": {
+    "pt": "Trocar delay() por millis() e fazer várias coisas ao mesmo tempo.",
+    "en": "Replace delay() with millis() and do several things at once."
+   }
+  },
+  {
+   "n": 9,
+   "nome": "Sensors",
+   "ato": 3,
+   "icone": "olho",
+   "comp": {
+    "pt": "Sensores ambientais",
+    "en": "Environmental sensors"
+   },
+   "missao": {
+    "pt": "Medir temperatura e umidade da floresta.",
+    "en": "Measure the forest's temperature and humidity."
+   },
+   "sabe": {
+    "pt": "Ler sensores ambientais e conferir se a leitura faz sentido.",
+    "en": "Read environmental sensors and check that readings make sense."
+   }
+  },
+  {
+   "n": 10,
+   "nome": "Motion",
+   "ato": 3,
+   "icone": "engrenagem",
+   "comp": {
+    "pt": "Motores e drivers",
+    "en": "Motors and drivers"
+   },
+   "missao": {
+    "pt": "Abrir a comporta do riacho com um motor.",
+    "en": "Open the stream's floodgate with a motor."
+   },
+   "sabe": {
+    "pt": "Controlar motores com drivers, sem ligar direto no pino.",
+    "en": "Control motors through drivers, never straight off the pin."
+   }
+  },
+  {
+   "n": 11,
+   "nome": "Display",
+   "ato": 3,
+   "icone": "painel",
+   "comp": {
+    "pt": "LCD e OLED",
+    "en": "LCD and OLED"
+   },
+   "missao": {
+    "pt": "Mostrar as leituras no painel da torre.",
+    "en": "Show the readings on the tower panel."
+   },
+   "sabe": {
+    "pt": "Exibir informações em telas LCD e OLED.",
+    "en": "Display information on LCD and OLED screens."
+   }
+  },
+  {
+   "n": 12,
+   "nome": "Communication",
+   "ato": 3,
+   "icone": "ida-volta",
+   "comp": {
+    "pt": "UART, I2C e SPI",
+    "en": "UART, I2C and SPI"
+   },
+   "missao": {
+    "pt": "Fazer três sensores dividirem os mesmos fios.",
+    "en": "Get three sensors to share the same wires."
+   },
+   "sabe": {
+    "pt": "Escolher entre UART, I2C e SPI e ligar dispositivos em barramento.",
+    "en": "Choose between UART, I2C and SPI and connect devices on a bus."
+   }
+  },
+  {
+   "n": 13,
+   "nome": "Storage",
+   "ato": 4,
+   "icone": "banco",
+   "comp": {
+    "pt": "Registro de dados",
+    "en": "Data logging"
+   },
+   "missao": {
+    "pt": "Guardar uma semana de leituras num cartão.",
+    "en": "Store a week of readings on a card."
+   },
+   "sabe": {
+    "pt": "Registrar dados com carimbo de tempo sem perder leituras.",
+    "en": "Log time-stamped data without losing readings."
+   }
+  },
+  {
+   "n": 14,
+   "nome": "Robotics",
+   "ato": 4,
+   "icone": "robo",
+   "comp": {
+    "pt": "Controle e robótica",
+    "en": "Control and robotics"
+   },
+   "missao": {
+    "pt": "Montar um robô que segue a trilha iluminada.",
+    "en": "Build a robot that follows the lit trail."
+   },
+   "sabe": {
+    "pt": "Combinar sensores e motores num controle simples de robô.",
+    "en": "Combine sensors and motors in simple robot control."
+   }
+  },
+  {
+   "n": 15,
+   "nome": "Connected",
+   "ato": 4,
+   "icone": "sino",
+   "comp": {
+    "pt": "ESP32, Wi-Fi e MQTT",
+    "en": "ESP32, Wi-Fi and MQTT"
+   },
+   "missao": {
+    "pt": "Mandar as leituras da floresta para a torre pela rede.",
+    "en": "Send the forest readings to the tower over the network."
+   },
+   "sabe": {
+    "pt": "Conectar um ESP32 ao Wi-Fi e publicar dados com MQTT.",
+    "en": "Connect an ESP32 to Wi-Fi and publish data with MQTT."
+   }
+  },
+  {
+   "n": 16,
+   "nome": "Embedded",
+   "ato": 4,
+   "icone": "chip",
+   "comp": {
+    "pt": "Interrupções e estados",
+    "en": "Interrupts and state machines"
+   },
+   "missao": {
+    "pt": "Reagir ao sensor de movimento na hora, mesmo ocupado.",
+    "en": "React to the motion sensor right away, even when busy."
+   },
+   "sabe": {
+    "pt": "Usar interrupções e máquinas de estado em sistemas embarcados.",
+    "en": "Use interrupts and state machines in embedded systems."
+   }
+  },
+  {
+   "n": 17,
+   "nome": "Smart Devices",
+   "ato": 4,
+   "icone": "cerebro",
+   "comp": {
+    "pt": "IoT, edge e TinyML",
+    "en": "IoT, edge and TinyML"
+   },
+   "missao": {
+    "pt": "Reconhecer o som da chuva direto no aparelho.",
+    "en": "Recognise the sound of rain right on the device."
+   },
+   "sabe": {
+    "pt": "Explicar IoT e edge e rodar um modelo minúsculo no próprio aparelho.",
+    "en": "Explain IoT and edge and run a tiny model on the device itself."
+   }
+  },
+  {
+   "n": 18,
+   "nome": "Maker",
+   "ato": 4,
+   "icone": "pacote",
+   "comp": {
+    "pt": "Projeto integrado",
+    "en": "Integrated project"
+   },
+   "missao": {
+    "pt": "Entregar o observatório ambiental de Lúmen.",
+    "en": "Deliver Lúmen's environmental observatory."
+   },
+   "sabe": {
+    "pt": "Integrar sensores, lógica, registro e alarmes num projeto documentado.",
+    "en": "Integrate sensors, logic, logging and alarms in a documented project."
+   }
+  }
+ ],
+ "ciclo": [
+  {
+   "nome": {
+    "pt": "Observar",
+    "en": "Observe"
+   },
+   "desc": {
+    "pt": "Ler o caso e achar o problema.",
+    "en": "Read the case and spot the problem."
+   }
+  },
+  {
+   "nome": {
+    "pt": "Prever",
+    "en": "Predict"
+   },
+   "desc": {
+    "pt": "Dizer o que deve acontecer.",
+    "en": "Say what should happen."
+   }
+  },
+  {
+   "nome": {
+    "pt": "Experimentar",
+    "en": "Experiment"
+   },
+   "desc": {
+    "pt": "Montar e testar no simulador.",
+    "en": "Build and test in the simulator."
+   }
+  },
+  {
+   "nome": {
+    "pt": "Interpretar",
+    "en": "Interpret"
+   },
+   "desc": {
+    "pt": "Explicar o resultado e o limite.",
+    "en": "Explain the result and the limit."
+   }
+  },
+  {
+   "nome": {
+    "pt": "Transferir",
+    "en": "Transfer"
+   },
+   "desc": {
+    "pt": "Resolver um caso novo com menos ajuda.",
+    "en": "Solve a new case with less help."
+   }
+  }
+ ],
+ "missao_demo": {
+  "titulo": {
+   "pt": "O semáforo que não travava",
+   "en": "The traffic light that didn't freeze"
+  },
+  "cena": {
+   "pt": "A trilha de Lúmen precisa de luz. Primeiro, um LED; depois, um semáforo que ainda responde ao botão de travessia.",
+   "en": "Lúmen's trail needs light. First, an LED; then a traffic light that still responds to the crossing button."
+  },
+  "acao": {
+   "pt": "Você acende um LED virtual com o resistor certo e uma saída digital, e depois programa o semáforo sem bloqueio, conferindo estados e intervalos.",
+   "en": "You light a virtual LED with the right resistor and a digital output, then program the traffic light without blocking, checking states and intervals."
+  },
+  "criterio": {
+   "pt": "O LED acende sem passar da corrente segura, o semáforo troca nos intervalos certos e o botão responde mesmo no meio de um ciclo.",
+   "en": "The LED lights without exceeding safe current, the traffic light changes at the right intervals and the button responds even mid-cycle."
+  },
+  "transferencia": {
+   "pt": "Agora a placa é outra, com 3,3 V. O que muda no resistor e no código?",
+   "en": "Now the board is a different one, at 3.3 V. What changes in the resistor and the code?"
+  }
+ },
+ "personagens_titulo": {
+  "pt": "Quem está com você em Lúmen",
+  "en": "Who is with you in Lúmen"
+ },
+ "personagens": [
+  {
+   "nome": "Firefly",
+   "arte": "p-firefly",
+   "cor": "#e9f54a",
+   "papel": {
+    "pt": "Guia · eletricista da floresta",
+    "en": "Guide · forest electrician"
+   },
+   "desc": {
+    "pt": "Acende quando acerta e pisca quando desconfia. Mostra o esquema do circuito e pergunta “e se a corrente passar daqui?”, mas a montagem é sua.",
+    "en": "Glows when she's right and blinks when she's unsure. She shows the circuit schematic and asks “what if the current goes over here?”, but the build is yours."
+   }
+  },
+  {
+   "nome": "Zeca",
+   "arte": "p-aprendiz",
+   "cor": "#7fe08a",
+   "papel": {
+    "pt": "Aprendiz · inventor curioso",
+    "en": "Apprentice · curious inventor"
+   },
+   "desc": {
+    "pt": "Liga tudo direto no pino e espera dar certo. Os circuitos ousados dele são o ponto de partida das missões.",
+    "en": "Wires everything straight to the pin and hopes for the best. His daring circuits are where missions start."
+   }
+  },
+  {
+   "nome": "Vó Dita",
+   "arte": "p-mentora",
+   "cor": "#ffb86b",
+   "papel": {
+    "pt": "Mentora de campo · guarda da torre",
+    "en": "Field mentor · tower keeper"
+   },
+   "desc": {
+    "pt": "Conserta rádio desde antes de existir Arduino. Questiona cada resultado: mediu? E se a bateria fraquejar? Funciona na chuva?",
+    "en": "Has fixed radios since before Arduino existed. She questions every result: did you measure it? What if the battery weakens? Does it work in the rain?"
+   }
+  }
+ ],
+ "projeto": {
+  "titulo": {
+   "pt": "O observatório ambiental de Lúmen",
+   "en": "Lúmen's environmental observatory"
+  },
+  "texto": {
+   "pt": "Projetar um observatório ambiental simulado, com sensores, lógica, registro de dados, alarmes e a documentação dos testes.",
+   "en": "Design a simulated environmental observatory, with sensors, logic, data logging, alarms and test documentation."
+  }
+ },
+ "rubrica": [
+  {
+   "nome": {
+    "pt": "Reconhecer",
+    "en": "Recognise"
+   },
+   "ev": {
+    "pt": "Identifica o conceito certo e separa exemplos de contraexemplos.",
+    "en": "Identifies the right concept and tells examples from counterexamples."
+   }
+  },
+  {
+   "nome": {
+    "pt": "Aplicar",
+    "en": "Apply"
+   },
+   "ev": {
+    "pt": "Resolve um problema guiado e confere o resultado.",
+    "en": "Solves a guided problem and checks the result."
+   }
+  },
+  {
+   "nome": {
+    "pt": "Transferir",
+    "en": "Transfer"
+   },
+   "ev": {
+    "pt": "Resolve uma situação inédita com critérios explícitos.",
+    "en": "Solves a new situation with explicit criteria."
+   }
+  },
+  {
+   "nome": {
+    "pt": "Avaliar",
+    "en": "Evaluate"
+   },
+   "ev": {
+    "pt": "Justifica escolhas, limites, evidências e alternativas.",
+    "en": "Justifies choices, limits, evidence and alternatives."
+   }
+  }
+ ],
+ "rubrica_nota": {
+  "pt": "O certificado depende das competências essenciais, e XP não substitui domínio. Não equivale a uma qualificação profissional regulamentada.",
+  "en": "The certificate depends on the essential competencies, and XP never replaces mastery. It is not a regulated professional qualification."
+ },
+ "mvp": {
+  "texto": {
+   "pt": "O primeiro recorte traz cinco mundos com uma placa Uno de referência e simulação visual, diagnóstico inicial, revisão espaçada e feedback em português e inglês.",
+   "en": "The first slice brings five worlds with a reference Uno board and visual simulation, an initial diagnostic, spaced review and feedback in Portuguese and English."
+  },
+  "mundos": [
+   "Spark",
+   "Circuit",
+   "First Light",
+   "Signals",
+   "Time"
+  ]
+ },
+ "principios_titulo": {
+  "pt": "Segurança antes da faísca",
+  "en": "Safety before the spark"
+ },
+ "principios": [
+  {
+   "t": {
+    "pt": "Só baixa tensão",
+    "en": "Low voltage only"
+   },
+   "d": {
+    "pt": "Nada de rede elétrica, bateria perigosa ou montagem física sem orientação. O simulador cobre tudo.",
+    "en": "No mains power, dangerous batteries or physical builds without guidance. The simulator covers it all."
+   }
+  },
+  {
+   "t": {
+    "pt": "Simulação honesta",
+    "en": "Honest simulation"
+   },
+   "d": {
+    "pt": "O jogo avisa onde a simulação difere de uma placa real e entre modelos de placa.",
+    "en": "The game flags where the simulation differs from a real board and between board models."
+   }
+  },
+  {
+   "t": {
+    "pt": "Sem pressa artificial",
+    "en": "No artificial rush"
+   },
+   "d": {
+    "pt": "Sem cronômetro obrigatório, sem ranking, sem perder progresso por ficar dias fora.",
+    "en": "No mandatory timer, no ranking, no lost progress for being away for days."
+   }
+  },
+  {
+   "t": {
+    "pt": "Acessível",
+    "en": "Accessible"
+   },
+   "d": {
+    "pt": "Teclado e foco visível, esquemas com alternativa em texto, movimento reduzido e feedback que não depende só de cor ou som.",
+    "en": "Keyboard and visible focus, schematics with a text alternative, reduced motion and feedback that never relies on colour or sound alone."
+   }
+  }
+ ]
+}

@@ -1,26 +1,21 @@
 # Firefly.ino
 
 **Code the physical world.**
-Jogo educacional gratuito e open source da [Code Fauna](https://yucavalcante.com/code-fauna/): arduino, eletrônica e IoT, em português e inglês.
 
-> **Situação:** só o GDD conceitual (v1.0, dezembro de 2026). O jogo ainda não está em desenvolvimento e não tem página. Este repositório reserva o nome e já nasce com as licenças da coleção.
+A floresta de Lúmen está ficando no escuro: os sensores pararam e as luzes apagaram. Com a vagalume Firefly, você acende o primeiro LED, religa circuito por circuito e chega a dispositivos conectados que cuidam da floresta sozinhos.
 
-## O jogo
+Site da ementa: https://yucavalcante.com/firefly-ino/
 
-A floresta de Lúmen perde seus sensores e iluminação. Firefly guia a recuperação dos circuitos e dispositivos conectados.
+O jogo ainda está em desenho. Este repositório guarda, por enquanto, o site com a ementa do curso (18 mundos, em português e inglês), montado a partir do [GDD do Firefly.ino](https://github.com/YUCAVALCANTE/code-fauna/blob/main/docs/gdd/firefly-ino.md) no repositório da [Code Fauna](https://yucavalcante.com/code-fauna/).
 
-| Campo | Proposta do GDD |
-| --- | --- |
-| Categoria | Core Learning Games |
-| Mascote e arte | Vagalume — Dioramas eletrônicos, neon orgânico; verde e amarelo luminoso |
-| Mundos (18) | Spark, Circuit, First Light, Signals, Analog, Pulse, Logic, Time, Sensors, Motion, Display, Communication, Storage, Robotics, Connected, Embedded, Smart Devices, Maker |
+## Como mexer no site
 
-A referência oficial é o GDD conceitual, no hub da Code Fauna: [docs/gdd/firefly-ino.md](https://github.com/YUCAVALCANTE/code-fauna/blob/main/docs/gdd/firefly-ino.md).
+- Textos (PT e EN), mundos, atos e personagens: `conteudo/site.json`.
+- Arte (mascote, fundo, personagens): `conteudo/arte/*.svg`; ícones dos mundos: `conteudo/icones.json`.
+- Cores, fontes e animações do jogo: `css/tema.css`. Estrutura comum: `css/estilo.css`.
+- Depois de mudar o conteúdo: `python3 scripts/gerar.py` (escreve o `index.html`; não edite o HTML à mão).
+- Acessibilidade: `python3 -m http.server 8000` e `node testes/acessibilidade.mjs` (precisa de `playwright` e `axe-core`). O CI roda as duas conferências em todo PR.
 
 ## Licenças
 
-- Código: [GNU AGPL-3.0](LICENSE).
-- Conteúdo, textos e arte: [CC BY-NC-SA 4.0](LICENSE-CONTEUDO).
-- Nomes e logos da Code Fauna seguem a [política de marca](https://github.com/YUCAVALCANTE/code-fauna/blob/main/MARCA.md).
-
-Decisões da coleção: [0009 (licenças)](https://github.com/YUCAVALCANTE/code-fauna/blob/main/decisoes/0009-licencas-da-colecao.md) e [0012 (33 jogos)](https://github.com/YUCAVALCANTE/code-fauna/blob/main/decisoes/0012-colecao-planejada-com-31-jogos.md).
+Código sob AGPL-3.0 (`LICENSE`); conteúdo educacional e arte sob CC BY-NC-SA 4.0 (`LICENSE-CONTEUDO`). Nome e logo seguem a política de marca da Code Fauna.

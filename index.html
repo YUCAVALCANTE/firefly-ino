@@ -1,0 +1,603 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- Gerado por scripts/gerar.py a partir de conteudo/. Não edite à mão. -->
+<title>Curso de Arduino e eletrônica grátis, do zero · Firefly.ino</title>
+<meta name="description" content="Curso grátis de Arduino, eletrônica e sistemas embarcados, jogando: 18 mundos de circuitos, LEDs, sensores, PWM, motores, displays, I2C, ESP32, IoT e TinyML, tudo simulado. Em breve, em português e inglês.">
+<meta name="theme-color" content="#0a1910">
+<meta name="color-scheme" content="dark">
+<link rel="canonical" href="https://yucavalcante.com/firefly-ino/">
+<link rel="alternate" hreflang="pt-BR" href="https://yucavalcante.com/firefly-ino/">
+<link rel="alternate" hreflang="en" href="https://yucavalcante.com/firefly-ino/?lang=en">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Code Fauna">
+<meta property="og:title" content="Curso de Arduino e eletrônica grátis, do zero · Firefly.ino">
+<meta property="og:description" content="Curso grátis de Arduino, eletrônica e sistemas embarcados, jogando: 18 mundos de circuitos, LEDs, sensores, PWM, motores, displays, I2C, ESP32, IoT e TinyML, tudo simulado. Em breve, em português e inglês.">
+<meta property="og:url" content="https://yucavalcante.com/firefly-ino/">
+<meta property="og:image" content="https://yucavalcante.com/firefly-ino/img/capa.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;600;700&family=Source+Code+Pro:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/estilo.css?v=1">
+<link rel="stylesheet" href="css/tema.css?v=1">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Course",
+ "name": "Curso de Arduino e eletrônica grátis, do zero · Firefly.ino",
+ "description": "Curso grátis de Arduino, eletrônica e sistemas embarcados, jogando: 18 mundos de circuitos, LEDs, sensores, PWM, motores, displays, I2C, ESP32, IoT e TinyML, tudo simulado. Em breve, em português e inglês.",
+ "url": "https://yucavalcante.com/firefly-ino/",
+ "inLanguage": [
+  "pt-BR",
+  "en"
+ ],
+ "isAccessibleForFree": true,
+ "educationalLevel": "Iniciante",
+ "teaches": [
+  "Arduino",
+  "eletrônica básica",
+  "sistemas embarcados",
+  "sensores",
+  "PWM e motores",
+  "I2C e SPI",
+  "ESP32 e IoT",
+  "robótica"
+ ],
+ "image": "https://yucavalcante.com/firefly-ino/img/capa.png",
+ "provider": {
+  "@type": "Organization",
+  "name": "Code Fauna",
+  "url": "https://yucavalcante.com/code-fauna/"
+ },
+ "author": {
+  "@type": "Person",
+  "name": "Yury Cavalcante",
+  "url": "https://yucavalcante.com/"
+ },
+ "offers": {
+  "@type": "Offer",
+  "price": 0,
+  "priceCurrency": "BRL",
+  "category": "Free"
+ },
+ "syllabusSections": [
+  {
+   "@type": "Syllabus",
+   "name": "Mundo 1: Spark",
+   "description": "Tensão, corrente e resistência"
+  },
+  {
+   "@type": "Syllabus",
+   "name": "Mundo 2: Circuit",
+   "description": "Protoboard e componentes"
+  },
+  {
+   "@type": "Syllabus",
+   "name": "Mundo 3: First Light",
+   "description": "Arduino e sketch"
+  },
+  {
+   "@type": "Syllabus",
+   "name": "Mundo 4: Signals",
+   "description": "Entrada e saída digital"
+  },
+  {
+   "@type": "Syllabus",
+   "name": "Mundo 5: Analog",
+   "description": "ADC e sinais analógicos"
+  },
+  {
+   "@type": "Syllabus",
+   "name": "Mundo 6: Pulse",
+   "description": "PWM"
+  },
+  {
+   "@type": "Syllabus",
+   "name": "Mundo 7: Logic",
+   "description": "C/C++ e controle"
+  },
+  {
+   "@type": "Syllabus",
+   "name": "Mundo 8: Time",
+   "description": "millis e temporização não bloqueante"
+  },
+  {
+   "@type": "Syllabus",
+   "name": "Mundo 9: Sensors",
+   "description": "Sensores ambientais"
+  },
+  {
+   "@type": "Syllabus",
+   "name": "Mundo 10: Motion",
+   "description": "Motores e drivers"
+  },
+  {
+   "@type": "Syllabus",
+   "name": "Mundo 11: Display",
+   "description": "LCD e OLED"
+  },
+  {
+   "@type": "Syllabus",
+   "name": "Mundo 12: Communication",
+   "description": "UART, I2C e SPI"
+  },
+  {
+   "@type": "Syllabus",
+   "name": "Mundo 13: Storage",
+   "description": "Registro de dados"
+  },
+  {
+   "@type": "Syllabus",
+   "name": "Mundo 14: Robotics",
+   "description": "Controle e robótica"
+  },
+  {
+   "@type": "Syllabus",
+   "name": "Mundo 15: Connected",
+   "description": "ESP32, Wi-Fi e MQTT"
+  },
+  {
+   "@type": "Syllabus",
+   "name": "Mundo 16: Embedded",
+   "description": "Interrupções e estados"
+  },
+  {
+   "@type": "Syllabus",
+   "name": "Mundo 17: Smart Devices",
+   "description": "IoT, edge e TinyML"
+  },
+  {
+   "@type": "Syllabus",
+   "name": "Mundo 18: Maker",
+   "description": "Projeto integrado"
+  }
+ ]
+}
+</script>
+</head>
+<body data-titulo-pt="Curso de Arduino e eletrônica grátis, do zero · Firefly.ino" data-titulo-en="Free Arduino and electronics course, from scratch · Firefly.ino">
+<a class="skip" href="#principal"><span data-pt="Pular para o conteúdo" data-en="Skip to content">Pular para o conteúdo</span></a>
+<div class="fundo" aria-hidden="true"><svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+<rect width="1440" height="900" fill="#0a1910"/>
+<g fill="#13301e"><circle cx="1100" cy="120" r="140"/><circle cx="1320" cy="200" r="120"/><circle cx="140" cy="760" r="150"/></g>
+<g fill="none" stroke="#7fe08a" stroke-opacity=".07" stroke-width="2"><path d="M960 420 H1060 V500 H1200 V440 H1440"/><path d="M0 600 H120 V680 H300"/></g>
+<g fill="#7fe08a" fill-opacity=".14"><circle cx="1060" cy="420" r="4"/><circle cx="1200" cy="500" r="4"/><circle cx="120" cy="600" r="4"/><circle cx="300" cy="680" r="4"/></g>
+<g class="pirilampos" fill="#e9f54a" fill-opacity=".5"><circle cx="1000" cy="300" r="2.5"/><circle cx="1240" cy="360" r="2"/><circle cx="1380" cy="420" r="2.5"/><circle cx="200" cy="520" r="2"/><circle cx="380" cy="760" r="2.5"/><circle cx="700" cy="120" r="2"/></g>
+</svg></div>
+
+<header class="topo">
+  <div class="topo-in">
+    <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna" data-aria-pt="Voltar para a Code Fauna" data-aria-en="Back to Code Fauna"><span aria-hidden="true">&lt;</span><span class="voltar-tx" aria-hidden="true"> Code Fauna</span></a>
+    <a class="marca" href="#inicio"><img src="img/favicon.svg" alt="" width="32" height="32"><span>Firefly<b>.ino</b></span></a>
+    <nav aria-label="Seções" data-aria-pt="Seções" data-aria-en="Sections"><a href="#jornada"><span data-pt="Jornada" data-en="Journey">Jornada</span></a><a href="#ementa"><span data-pt="Ementa" data-en="Syllabus">Ementa</span></a><a href="#missao"><span data-pt="Missão" data-en="Mission">Missão</span></a><a href="#personagens"><span data-pt="Personagens" data-en="Characters">Personagens</span></a><a href="#projeto"><span data-pt="Projeto" data-en="Project">Projeto</span></a></nav>
+    <div class="ajustes">
+      <button type="button" class="ajuste" data-ajuste="movimento" aria-pressed="false" aria-label="Pausar animações" data-aria-pt="Pausar animações" data-aria-en="Pause animations"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg></button>
+      <div class="lang" role="group" aria-label="Idioma / Language"><button type="button" data-set-lang="pt" aria-pressed="true">PT</button><button type="button" data-set-lang="en" aria-pressed="false">EN</button></div>
+    </div>
+  </div>
+</header>
+
+<main id="principal">
+  <section class="hero" id="inicio" aria-labelledby="titulo">
+    <div class="wrap hero-in">
+      <div class="hero-txt">
+        <p class="kicker"><a href="/code-fauna/">Code Fauna</a> / <span data-pt="Eletrônica e sistemas embarcados" data-en="Electronics and embedded systems">Eletrônica e sistemas embarcados</span></p>
+        <h1 id="titulo" style="--letras:11">Firefly<span>.ino</span></h1>
+        <p class="slogan" lang="en">Code the physical world.</p>
+        <p class="lead" data-pt="A floresta de Lúmen está ficando no escuro: os sensores pararam e as luzes apagaram. Com a vagalume Firefly, você acende o primeiro LED, religa circuito por circuito e chega a dispositivos conectados que cuidam da floresta sozinhos." data-en="The Lúmen forest is going dark: the sensors stopped and the lights went out. With Firefly the firefly, you light the first LED, rewire circuit by circuit and end up with connected devices that look after the forest on their own.">A floresta de Lúmen está ficando no escuro: os sensores pararam e as luzes apagaram. Com a vagalume Firefly, você acende o primeiro LED, religa circuito por circuito e chega a dispositivos conectados que cuidam da floresta sozinhos.</p>
+        <div class="hero-acoes">
+          <a class="btn primario" href="#ementa"><span data-pt="Ver a ementa" data-en="See the syllabus">Ver a ementa</span></a>
+          <span class="status"><i aria-hidden="true"></i><span data-pt="Em desenho · jogo ainda não disponível" data-en="In design · game not available yet">Em desenho · jogo ainda não disponível</span></span>
+        </div>
+        <ul class="stats"><li><b>18</b><span data-pt="mundos" data-en="worlds">mundos</span></li><li><b>4</b><span data-pt="atos" data-en="acts">atos</span></li><li><b>PT/EN</b><span data-pt="bilíngue" data-en="bilingual">bilíngue</span></li><li><b>0</b><span data-pt="custo" data-en="cost">custo</span></li></ul>
+      </div>
+      <div class="hero-arte">
+        <div class="mascote"><svg viewBox="0 0 440 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="ff-t"><title id="ff-t">Firefly, a vagalume eletricista, acende um LED ligado a uma protoboard na floresta de Lúmen</title>
+<defs><clipPath id="ffc"><circle cx="220" cy="214" r="176"/></clipPath>
+<radialGradient id="brilho"><stop offset="0" stop-color="#e9f54a" stop-opacity=".8"/><stop offset="1" stop-color="#e9f54a" stop-opacity="0"/></radialGradient></defs>
+<circle cx="220" cy="214" r="190" fill="none" stroke="#e9f54a" stroke-opacity=".25" stroke-width="2" stroke-dasharray="4 10" class="orbita"/>
+<circle cx="220" cy="214" r="176" fill="#10261a" stroke="#7fe08a" stroke-opacity=".45" stroke-width="3"/>
+<g clip-path="url(#ffc)">
+ <g fill="#0a1910"><path d="M40 330 C50 240 70 200 60 120 L90 120 C84 200 100 250 96 330z"/><path d="M360 330 C350 250 360 190 352 110 L384 110 C380 190 392 250 392 330z"/></g>
+ <g fill="#1d4a2c"><circle cx="70" cy="110" r="44"/><circle cx="370" cy="100" r="46"/><circle cx="110" cy="80" r="30"/><circle cx="330" cy="70" r="28"/></g>
+ <g class="pirilampos" fill="#e9f54a"><circle cx="130" cy="150" r="3"/><circle cx="310" cy="160" r="2.5"/><circle cx="160" cy="110" r="2"/><circle cx="290" cy="120" r="3"/><circle cx="100" cy="230" r="2.5"/></g>
+ <path d="M30 330 H410 V420 H30z" fill="#0a1910"/>
+ <g class="placa"><rect x="146" y="300" width="148" height="56" rx="6" fill="#f2f0e4" stroke="#05100a" stroke-width="3"/>
+  <g fill="#c9c6b4"><circle cx="162" cy="314" r="2.5"/><circle cx="174" cy="314" r="2.5"/><circle cx="186" cy="314" r="2.5"/><circle cx="198" cy="314" r="2.5"/><circle cx="210" cy="314" r="2.5"/><circle cx="222" cy="314" r="2.5"/><circle cx="234" cy="314" r="2.5"/><circle cx="246" cy="314" r="2.5"/><circle cx="258" cy="314" r="2.5"/><circle cx="270" cy="314" r="2.5"/><circle cx="282" cy="314" r="2.5"/>
+  <circle cx="162" cy="342" r="2.5"/><circle cx="174" cy="342" r="2.5"/><circle cx="186" cy="342" r="2.5"/><circle cx="198" cy="342" r="2.5"/><circle cx="210" cy="342" r="2.5"/><circle cx="222" cy="342" r="2.5"/><circle cx="234" cy="342" r="2.5"/><circle cx="246" cy="342" r="2.5"/><circle cx="258" cy="342" r="2.5"/><circle cx="270" cy="342" r="2.5"/><circle cx="282" cy="342" r="2.5"/></g>
+  <rect x="178" y="322" width="30" height="10" rx="4" fill="#d9b48a" stroke="#05100a" stroke-width="2"/><path d="M184 322v10M190 322v10M198 322v10" stroke="#c0392b" stroke-width="2"/>
+  <path d="M208 327 H250 V300" fill="none" stroke="#2f7de1" stroke-width="3"/><path d="M178 327 H160 V300" fill="none" stroke="#e05a3c" stroke-width="3"/></g>
+ <path d="M160 300 C160 260 170 240 186 232" fill="none" stroke="#e05a3c" stroke-width="3"/>
+ <path d="M250 300 C250 270 244 250 232 240" fill="none" stroke="#2f7de1" stroke-width="3"/>
+</g>
+<g class="led" transform="translate(210 230)"><circle class="halo" cx="0" cy="-14" r="40" fill="url(#brilho)"/><path d="M-12 0 V-16 A12 12 0 0 1 12 -16 V0z" fill="#e9f54a" stroke="#05100a" stroke-width="3"/><rect x="-15" y="0" width="30" height="5" rx="1" fill="#e9f54a" stroke="#05100a" stroke-width="2.5"/></g>
+<g class="vagalume" transform="translate(240 150)">
+ <g class="asas"><ellipse class="asa1" cx="-18" cy="-24" rx="34" ry="16" fill="#dff7ff" fill-opacity=".55" stroke="#05100a" stroke-width="3" transform="rotate(-30 -18 -24)"/><ellipse class="asa2" cx="22" cy="-26" rx="34" ry="16" fill="#dff7ff" fill-opacity=".55" stroke="#05100a" stroke-width="3" transform="rotate(30 22 -26)"/></g>
+ <circle class="halo" cx="-36" cy="30" r="46" fill="url(#brilho)"/>
+ <ellipse class="cauda" cx="-34" cy="30" rx="30" ry="24" fill="#e9f54a" stroke="#05100a" stroke-width="5"/>
+ <path d="M-46 14 C-40 26 -40 36 -46 46M-30 10 C-24 24 -24 38 -30 50" fill="none" stroke="#c2cf2c" stroke-width="4" stroke-linecap="round"/>
+ <ellipse cx="0" cy="8" rx="24" ry="22" fill="#3f6b3a" stroke="#05100a" stroke-width="5"/>
+ <g class="cabeca">
+  <path class="antena" d="M18 -26 C22 -46 34 -56 46 -58" fill="none" stroke="#05100a" stroke-width="4" stroke-linecap="round"/><circle cx="47" cy="-58" r="5" fill="#e9f54a" stroke="#05100a" stroke-width="2.5"/>
+  <path class="antena" d="M6 -28 C4 -50 12 -62 24 -68" fill="none" stroke="#05100a" stroke-width="4" stroke-linecap="round"/><circle cx="25" cy="-68" r="5" fill="#e9f54a" stroke="#05100a" stroke-width="2.5"/>
+  <circle cx="18" cy="-10" r="26" fill="#5b8f4f" stroke="#05100a" stroke-width="5"/>
+  <g class="olho"><circle cx="12" cy="-14" r="8" fill="#fff"/><circle cx="14" cy="-14" r="4.5" fill="#05100a"/></g>
+  <g class="olho"><circle cx="32" cy="-14" r="7" fill="#fff"/><circle cx="34" cy="-14" r="4" fill="#05100a"/></g>
+  <path d="M14 2 C20 8 28 8 32 2" fill="none" stroke="#05100a" stroke-width="3.5" stroke-linecap="round"/>
+  <circle cx="4" cy="-2" r="4" fill="#ff9fa0" fill-opacity=".6"/>
+ </g>
+ <g fill="none" stroke="#05100a" stroke-width="4" stroke-linecap="round"><path d="M-6 28 L-14 46M6 28 L4 48M16 22 L28 40"/></g>
+</g>
+</svg></div>
+        <figure class="widget" aria-label="Monitor serial · simulado" data-aria-pt="Monitor serial · simulado" data-aria-en="Serial monitor · simulated">
+          <figcaption><span data-pt="Monitor serial · simulado" data-en="Serial monitor · simulated">Monitor serial · simulado</span><span class="w-luzes" aria-hidden="true"><i></i><i></i><i></i></span></figcaption>
+          <ol class="w-linhas"><li class="w-info"><time>0 ms</time><b>PINO 13</b><span data-pt="saída · resistor de 220 Ω" data-en="output · 220 Ω resistor">saída · resistor de 220 Ω</span></li><li class="w-ok"><time>10 ms</time><b>LED</b><span data-pt="aceso · corrente 14 mA" data-en="on · 14 mA current">aceso · corrente 14 mA</span></li><li class="w-alerta"><time>1000 ms</time><b>AVISO</b><span data-pt="delay() travou a leitura do botão" data-en="delay() froze the button reading">delay() travou a leitura do botão</span></li><li class="w-ok"><time>1000 ms</time><b>OK</b><span data-pt="millis() · semáforo sem bloqueio" data-en="millis() · non-blocking traffic light">millis() · semáforo sem bloqueio</span></li><li class="w-info"><time>5000 ms</time><b>SENSOR</b><span data-pt="umidade 62% · temperatura 21 °C" data-en="humidity 62% · temperature 21 °C">umidade 62% · temperatura 21 °C</span></li><li class="w-ok"><time>5010 ms</time><b>MQTT</b><span data-pt="leitura enviada para a torre" data-en="reading sent to the tower">leitura enviada para a torre</span></li></ol>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="sobre" class="bloco faixa">
+    <div class="wrap sobre">
+      <div class="revela"><p class="rotulo" data-pt="Sobre o curso" data-en="About the course">Sobre o curso</p><p class="sobre-txt" data-pt="Os outros jogos da coleção vivem na tela. Firefly.ino leva o código para o mundo físico: luz, movimento, sensores e aparelhos que conversam, começando pela eletrônica que faz tudo isso funcionar." data-en="The collection&#x27;s other games live on screen. Firefly.ino takes code into the physical world: light, motion, sensors and devices that talk to each other, starting with the electronics that make it all work.">Os outros jogos da coleção vivem na tela. Firefly.ino leva o código para o mundo físico: luz, movimento, sensores e aparelhos que conversam, começando pela eletrônica que faz tudo isso funcionar.</p></div>
+      <dl class="revela">
+        <div><dt data-pt="Para quem é" data-en="Who it is for">Para quem é</dt><dd data-pt="Ninguém precisa de pré-requisito. A placa de verdade é opcional: tudo pode ser feito no simulador." data-en="No prerequisites needed. A real board is optional: everything can be done in the simulator.">Ninguém precisa de pré-requisito. A placa de verdade é opcional: tudo pode ser feito no simulador.</dd></div>
+        <div><dt data-pt="Lugar na coleção" data-en="Place in the collection">Lugar na coleção</dt><dd data-pt="Trilha de Eletrônica e Embarcados, a única desta trilha por enquanto." data-en="Electronics &amp; Embedded track, the only one in this track for now.">Trilha de Eletrônica e Embarcados, a única desta trilha por enquanto.</dd></div>
+        <div><dt data-pt="Número no portfólio" data-en="Portfolio number">Número no portfólio</dt><dd>Nº 23 · Core Learning Games</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section id="jornada" class="bloco">
+    <div class="wrap">
+      <h2><small><span data-pt="A jornada" data-en="The journey">A jornada</span></small><span data-pt="Quatro atos, da primeira faísca à floresta conectada" data-en="Four acts, from the first spark to a connected forest">Quatro atos, da primeira faísca à floresta conectada</span></h2>
+      <p class="intro" data-pt="A ordem é sugerida e um diagnóstico pode indicar por onde começar. Cada ato termina com um desafio em que você explica o seu raciocínio." data-en="The order is a suggestion and a diagnostic can point you to a starting place. Each act ends with a challenge where you explain your reasoning.">A ordem é sugerida e um diagnóstico pode indicar por onde começar. Cada ato termina com um desafio em que você explica o seu raciocínio.</p>
+      <ol class="atos"><li class="revela"><span class="num">01</span><h3 data-pt="Descobrir" data-en="Discover">Descobrir</h3><p data-pt="Entender tensão e corrente, montar circuitos e acender a primeira luz com um sketch." data-en="Understand voltage and current, build circuits and light the first lamp with a sketch.">Entender tensão e corrente, montar circuitos e acender a primeira luz com um sketch.</p><span class="a-mundos">Spark, Circuit, First Light</span></li><li class="revela"><span class="num">02</span><h3 data-pt="Fundamentar" data-en="Lay foundations">Fundamentar</h3><p data-pt="Ler sinais digitais e analógicos, controlar brilho e organizar a lógica sem travar o programa." data-en="Read digital and analog signals, control brightness and organise logic without freezing the program.">Ler sinais digitais e analógicos, controlar brilho e organizar a lógica sem travar o programa.</p><span class="a-mundos">Signals, Analog, Pulse, Logic, Time</span></li><li class="revela"><span class="num">03</span><h3 data-pt="Investigar" data-en="Investigate">Investigar</h3><p data-pt="Ler sensores, mover motores, mostrar dados em telas e fazer componentes conversarem." data-en="Read sensors, drive motors, show data on screens and make components talk to each other.">Ler sensores, mover motores, mostrar dados em telas e fazer componentes conversarem.</p><span class="a-mundos">Sensors, Motion, Display, Communication</span></li><li class="revela"><span class="num">04</span><h3 data-pt="Entregar" data-en="Deliver">Entregar</h3><p data-pt="Registrar dados, montar robôs, conectar à rede e entregar um projeto integrado." data-en="Log data, build robots, connect to the network and deliver an integrated project.">Registrar dados, montar robôs, conectar à rede e entregar um projeto integrado.</p><span class="a-mundos">Storage, Robotics, Connected, Embedded, Smart Devices, Maker</span></li></ol>
+    </div>
+  </section>
+
+  <section id="ementa" class="bloco">
+    <div class="wrap">
+      <h2><small><span data-pt="Ementa" data-en="Syllabus">Ementa</span></small><span data-pt="18 mundos, do primeiro passo à entrega" data-en="18 worlds, from first step to delivery">18 mundos, do primeiro passo à entrega</span></h2>
+      <p class="intro" data-pt="Cada mundo tem introdução, prática guiada, um desafio independente e uma situação nova para aplicar o que aprendeu. A ordem é sugerida: um diagnóstico no começo pode indicar por onde entrar. Abra um mundo para ver a missão." data-en="Each world has an introduction, guided practice, an independent challenge and a new situation to apply what you learned. The order is a suggestion: a diagnostic at the start can point you to where to begin. Open a world to see its mission.">Cada mundo tem introdução, prática guiada, um desafio independente e uma situação nova para aplicar o que aprendeu. A ordem é sugerida: um diagnóstico no começo pode indicar por onde entrar. Abra um mundo para ver a missão.</p>
+      <div class="filtros" role="group" aria-label="Filtrar por ato" data-aria-pt="Filtrar por ato" data-aria-en="Filter by act"><button type="button" data-filtro="todos" aria-pressed="true"><span data-pt="Todos" data-en="All">Todos</span></button><button type="button" data-filtro="1" aria-pressed="false"><span data-pt="Ato 1 · Descobrir" data-en="Act 1 · Discover">Ato 1 · Descobrir</span></button><button type="button" data-filtro="2" aria-pressed="false"><span data-pt="Ato 2 · Fundamentar" data-en="Act 2 · Lay foundations">Ato 2 · Fundamentar</span></button><button type="button" data-filtro="3" aria-pressed="false"><span data-pt="Ato 3 · Investigar" data-en="Act 3 · Investigate">Ato 3 · Investigar</span></button><button type="button" data-filtro="4" aria-pressed="false"><span data-pt="Ato 4 · Entregar" data-en="Act 4 · Deliver">Ato 4 · Entregar</span></button></div>
+      <ol class="mundos" id="lista-mundos">
+        <li class="mundo" data-ato="1" style="--i:0">
+          <details>
+            <summary>
+              <span class="m-num" aria-hidden="true">01</span><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><path d='M27 4 10 27h12l-3 17 19-25H26z'/></svg>
+              <span class="m-txt"><span class="sr"><span data-pt="Mundo 1: " data-en="World 1: ">Mundo 1: </span></span><h3 class="m-nome" lang="en">Spark</h3><span class="m-comp" data-pt="Tensão, corrente e resistência" data-en="Voltage, current and resistance">Tensão, corrente e resistência</span></span>
+              <span class="m-ato" data-pt="Ato 1" data-en="Act 1">Ato 1</span>
+              <span class="m-abrir" aria-hidden="true"></span>
+            </summary>
+            <div class="m-corpo">
+              <p><b><span data-pt="Missão prática" data-en="Hands-on mission">Missão prática</span></b><span data-pt="Calcular o resistor que não queima o LED da trilha." data-en="Work out the resistor that won&#x27;t burn out the trail LED.">Calcular o resistor que não queima o LED da trilha.</span></p>
+              <p><b><span data-pt="Você sai sabendo" data-en="You leave able to">Você sai sabendo</span></b><span data-pt="Usar a lei de Ohm para dimensionar um circuito simples." data-en="Use Ohm&#x27;s law to size a simple circuit.">Usar a lei de Ohm para dimensionar um circuito simples.</span></p>
+            </div>
+          </details>
+        </li>
+        <li class="mundo" data-ato="1" style="--i:1">
+          <details>
+            <summary>
+              <span class="m-num" aria-hidden="true">02</span><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><circle cx='12' cy='14' r='5'/><circle cx='36' cy='12' r='5'/><circle cx='24' cy='36' r='5'/><path d='M16 16l6 16M32 15l-6 17M17 14h14'/></svg>
+              <span class="m-txt"><span class="sr"><span data-pt="Mundo 2: " data-en="World 2: ">Mundo 2: </span></span><h3 class="m-nome" lang="en">Circuit</h3><span class="m-comp" data-pt="Protoboard e componentes" data-en="Breadboard and components">Protoboard e componentes</span></span>
+              <span class="m-ato" data-pt="Ato 1" data-en="Act 1">Ato 1</span>
+              <span class="m-abrir" aria-hidden="true"></span>
+            </summary>
+            <div class="m-corpo">
+              <p><b><span data-pt="Missão prática" data-en="Hands-on mission">Missão prática</span></b><span data-pt="Montar o primeiro circuito na protoboard sem curto." data-en="Build the first circuit on the breadboard without a short.">Montar o primeiro circuito na protoboard sem curto.</span></p>
+              <p><b><span data-pt="Você sai sabendo" data-en="You leave able to">Você sai sabendo</span></b><span data-pt="Ler um esquema e montar componentes na protoboard." data-en="Read a schematic and place components on a breadboard.">Ler um esquema e montar componentes na protoboard.</span></p>
+            </div>
+          </details>
+        </li>
+        <li class="mundo" data-ato="1" style="--i:2">
+          <details>
+            <summary>
+              <span class="m-num" aria-hidden="true">03</span><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><path d='M17 30a12 12 0 1 1 14 0v5H17z'/><path d='M19 40h10M21 44h6'/></svg>
+              <span class="m-txt"><span class="sr"><span data-pt="Mundo 3: " data-en="World 3: ">Mundo 3: </span></span><h3 class="m-nome" lang="en">First Light</h3><span class="m-comp" data-pt="Arduino e sketch" data-en="Arduino and sketches">Arduino e sketch</span></span>
+              <span class="m-ato" data-pt="Ato 1" data-en="Act 1">Ato 1</span>
+              <span class="m-abrir" aria-hidden="true"></span>
+            </summary>
+            <div class="m-corpo">
+              <p><b><span data-pt="Missão prática" data-en="Hands-on mission">Missão prática</span></b><span data-pt="Fazer o LED da clareira piscar com o primeiro sketch." data-en="Make the clearing&#x27;s LED blink with the first sketch.">Fazer o LED da clareira piscar com o primeiro sketch.</span></p>
+              <p><b><span data-pt="Você sai sabendo" data-en="You leave able to">Você sai sabendo</span></b><span data-pt="Escrever, enviar e entender um sketch com setup e loop." data-en="Write, upload and understand a sketch with setup and loop.">Escrever, enviar e entender um sketch com setup e loop.</span></p>
+            </div>
+          </details>
+        </li>
+        <li class="mundo" data-ato="2" style="--i:3">
+          <details>
+            <summary>
+              <span class="m-num" aria-hidden="true">04</span><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><path d='M24 42V26M24 26 12 12M24 26l12-14'/><path d='M7 14l5-2 1 5M41 14l-5-2-1 5'/></svg>
+              <span class="m-txt"><span class="sr"><span data-pt="Mundo 4: " data-en="World 4: ">Mundo 4: </span></span><h3 class="m-nome" lang="en">Signals</h3><span class="m-comp" data-pt="Entrada e saída digital" data-en="Digital input and output">Entrada e saída digital</span></span>
+              <span class="m-ato" data-pt="Ato 2" data-en="Act 2">Ato 2</span>
+              <span class="m-abrir" aria-hidden="true"></span>
+            </summary>
+            <div class="m-corpo">
+              <p><b><span data-pt="Missão prática" data-en="Hands-on mission">Missão prática</span></b><span data-pt="Ligar a luz quando alguém aperta o botão da ponte." data-en="Turn the light on when someone presses the bridge button.">Ligar a luz quando alguém aperta o botão da ponte.</span></p>
+              <p><b><span data-pt="Você sai sabendo" data-en="You leave able to">Você sai sabendo</span></b><span data-pt="Ler botões e acionar saídas digitais, tratando o repique." data-en="Read buttons and drive digital outputs, handling bounce.">Ler botões e acionar saídas digitais, tratando o repique.</span></p>
+            </div>
+          </details>
+        </li>
+        <li class="mundo" data-ato="2" style="--i:4">
+          <details>
+            <summary>
+              <span class="m-num" aria-hidden="true">05</span><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><path d='M6 36 17 26l8 6 17-18'/><path d='M34 14h8v8'/><path d='M6 42h36' stroke-dasharray='3 4'/></svg>
+              <span class="m-txt"><span class="sr"><span data-pt="Mundo 5: " data-en="World 5: ">Mundo 5: </span></span><h3 class="m-nome" lang="en">Analog</h3><span class="m-comp" data-pt="ADC e sinais analógicos" data-en="ADC and analog signals">ADC e sinais analógicos</span></span>
+              <span class="m-ato" data-pt="Ato 2" data-en="Act 2">Ato 2</span>
+              <span class="m-abrir" aria-hidden="true"></span>
+            </summary>
+            <div class="m-corpo">
+              <p><b><span data-pt="Missão prática" data-en="Hands-on mission">Missão prática</span></b><span data-pt="Ler a luz do ambiente com um sensor analógico." data-en="Read the ambient light with an analog sensor.">Ler a luz do ambiente com um sensor analógico.</span></p>
+              <p><b><span data-pt="Você sai sabendo" data-en="You leave able to">Você sai sabendo</span></b><span data-pt="Converter leituras analógicas em valores úteis." data-en="Turn analog readings into useful values.">Converter leituras analógicas em valores úteis.</span></p>
+            </div>
+          </details>
+        </li>
+        <li class="mundo" data-ato="2" style="--i:5">
+          <details>
+            <summary>
+              <span class="m-num" aria-hidden="true">06</span><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><path d='M4 26h9l4-10 6 18 5-14 4 6h12'/></svg>
+              <span class="m-txt"><span class="sr"><span data-pt="Mundo 6: " data-en="World 6: ">Mundo 6: </span></span><h3 class="m-nome" lang="en">Pulse</h3><span class="m-comp" data-pt="PWM" data-en="PWM">PWM</span></span>
+              <span class="m-ato" data-pt="Ato 2" data-en="Act 2">Ato 2</span>
+              <span class="m-abrir" aria-hidden="true"></span>
+            </summary>
+            <div class="m-corpo">
+              <p><b><span data-pt="Missão prática" data-en="Hands-on mission">Missão prática</span></b><span data-pt="Fazer as lanternas acenderem devagar ao anoitecer." data-en="Make the lanterns fade in at dusk.">Fazer as lanternas acenderem devagar ao anoitecer.</span></p>
+              <p><b><span data-pt="Você sai sabendo" data-en="You leave able to">Você sai sabendo</span></b><span data-pt="Controlar brilho e velocidade com PWM." data-en="Control brightness and speed with PWM.">Controlar brilho e velocidade com PWM.</span></p>
+            </div>
+          </details>
+        </li>
+        <li class="mundo" data-ato="2" style="--i:6">
+          <details>
+            <summary>
+              <span class="m-num" aria-hidden="true">07</span><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><path d='M18 10c-4 0-5 3-5 6v22M8 20h12'/><path d='m25 22 13 14M38 22 25 36'/></svg>
+              <span class="m-txt"><span class="sr"><span data-pt="Mundo 7: " data-en="World 7: ">Mundo 7: </span></span><h3 class="m-nome" lang="en">Logic</h3><span class="m-comp" data-pt="C/C++ e controle" data-en="C/C++ and control flow">C/C++ e controle</span></span>
+              <span class="m-ato" data-pt="Ato 2" data-en="Act 2">Ato 2</span>
+              <span class="m-abrir" aria-hidden="true"></span>
+            </summary>
+            <div class="m-corpo">
+              <p><b><span data-pt="Missão prática" data-en="Hands-on mission">Missão prática</span></b><span data-pt="Organizar a lógica do portão com funções e condições." data-en="Organise the gate&#x27;s logic with functions and conditions.">Organizar a lógica do portão com funções e condições.</span></p>
+              <p><b><span data-pt="Você sai sabendo" data-en="You leave able to">Você sai sabendo</span></b><span data-pt="Escrever C/C++ legível com funções, condições e laços." data-en="Write readable C/C++ with functions, conditions and loops.">Escrever C/C++ legível com funções, condições e laços.</span></p>
+            </div>
+          </details>
+        </li>
+        <li class="mundo" data-ato="2" style="--i:7">
+          <details>
+            <summary>
+              <span class="m-num" aria-hidden="true">08</span><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><circle cx='24' cy='24' r='17'/><path d='M24 14v10l7 5'/></svg>
+              <span class="m-txt"><span class="sr"><span data-pt="Mundo 8: " data-en="World 8: ">Mundo 8: </span></span><h3 class="m-nome" lang="en">Time</h3><span class="m-comp" data-pt="millis e temporização não bloqueante" data-en="millis and non-blocking timing">millis e temporização não bloqueante</span></span>
+              <span class="m-ato" data-pt="Ato 2" data-en="Act 2">Ato 2</span>
+              <span class="m-abrir" aria-hidden="true"></span>
+            </summary>
+            <div class="m-corpo">
+              <p><b><span data-pt="Missão prática" data-en="Hands-on mission">Missão prática</span></b><span data-pt="Fazer o semáforo da trilha sem travar os botões." data-en="Run the trail&#x27;s traffic light without freezing the buttons.">Fazer o semáforo da trilha sem travar os botões.</span></p>
+              <p><b><span data-pt="Você sai sabendo" data-en="You leave able to">Você sai sabendo</span></b><span data-pt="Trocar delay() por millis() e fazer várias coisas ao mesmo tempo." data-en="Replace delay() with millis() and do several things at once.">Trocar delay() por millis() e fazer várias coisas ao mesmo tempo.</span></p>
+            </div>
+          </details>
+        </li>
+        <li class="mundo" data-ato="3" style="--i:8">
+          <details>
+            <summary>
+              <span class="m-num" aria-hidden="true">09</span><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><path d='M4 24s7-12 20-12 20 12 20 12-7 12-20 12S4 24 4 24z'/><circle cx='24' cy='24' r='6'/></svg>
+              <span class="m-txt"><span class="sr"><span data-pt="Mundo 9: " data-en="World 9: ">Mundo 9: </span></span><h3 class="m-nome" lang="en">Sensors</h3><span class="m-comp" data-pt="Sensores ambientais" data-en="Environmental sensors">Sensores ambientais</span></span>
+              <span class="m-ato" data-pt="Ato 3" data-en="Act 3">Ato 3</span>
+              <span class="m-abrir" aria-hidden="true"></span>
+            </summary>
+            <div class="m-corpo">
+              <p><b><span data-pt="Missão prática" data-en="Hands-on mission">Missão prática</span></b><span data-pt="Medir temperatura e umidade da floresta." data-en="Measure the forest&#x27;s temperature and humidity.">Medir temperatura e umidade da floresta.</span></p>
+              <p><b><span data-pt="Você sai sabendo" data-en="You leave able to">Você sai sabendo</span></b><span data-pt="Ler sensores ambientais e conferir se a leitura faz sentido." data-en="Read environmental sensors and check that readings make sense.">Ler sensores ambientais e conferir se a leitura faz sentido.</span></p>
+            </div>
+          </details>
+        </li>
+        <li class="mundo" data-ato="3" style="--i:9">
+          <details>
+            <summary>
+              <span class="m-num" aria-hidden="true">10</span><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><circle cx='24' cy='24' r='7'/><path d='M24 5v6M24 37v6M5 24h6M37 24h6M10.5 10.5l4.2 4.2M33.3 33.3l4.2 4.2M10.5 37.5l4.2-4.2M33.3 14.7l4.2-4.2'/></svg>
+              <span class="m-txt"><span class="sr"><span data-pt="Mundo 10: " data-en="World 10: ">Mundo 10: </span></span><h3 class="m-nome" lang="en">Motion</h3><span class="m-comp" data-pt="Motores e drivers" data-en="Motors and drivers">Motores e drivers</span></span>
+              <span class="m-ato" data-pt="Ato 3" data-en="Act 3">Ato 3</span>
+              <span class="m-abrir" aria-hidden="true"></span>
+            </summary>
+            <div class="m-corpo">
+              <p><b><span data-pt="Missão prática" data-en="Hands-on mission">Missão prática</span></b><span data-pt="Abrir a comporta do riacho com um motor." data-en="Open the stream&#x27;s floodgate with a motor.">Abrir a comporta do riacho com um motor.</span></p>
+              <p><b><span data-pt="Você sai sabendo" data-en="You leave able to">Você sai sabendo</span></b><span data-pt="Controlar motores com drivers, sem ligar direto no pino." data-en="Control motors through drivers, never straight off the pin.">Controlar motores com drivers, sem ligar direto no pino.</span></p>
+            </div>
+          </details>
+        </li>
+        <li class="mundo" data-ato="3" style="--i:10">
+          <details>
+            <summary>
+              <span class="m-num" aria-hidden="true">11</span><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><rect x='5' y='7' width='38' height='34' rx='4'/><path d='M12 33V25M19 33V18M26 33V22M33 33V14'/></svg>
+              <span class="m-txt"><span class="sr"><span data-pt="Mundo 11: " data-en="World 11: ">Mundo 11: </span></span><h3 class="m-nome" lang="en">Display</h3><span class="m-comp" data-pt="LCD e OLED" data-en="LCD and OLED">LCD e OLED</span></span>
+              <span class="m-ato" data-pt="Ato 3" data-en="Act 3">Ato 3</span>
+              <span class="m-abrir" aria-hidden="true"></span>
+            </summary>
+            <div class="m-corpo">
+              <p><b><span data-pt="Missão prática" data-en="Hands-on mission">Missão prática</span></b><span data-pt="Mostrar as leituras no painel da torre." data-en="Show the readings on the tower panel.">Mostrar as leituras no painel da torre.</span></p>
+              <p><b><span data-pt="Você sai sabendo" data-en="You leave able to">Você sai sabendo</span></b><span data-pt="Exibir informações em telas LCD e OLED." data-en="Display information on LCD and OLED screens.">Exibir informações em telas LCD e OLED.</span></p>
+            </div>
+          </details>
+        </li>
+        <li class="mundo" data-ato="3" style="--i:11">
+          <details>
+            <summary>
+              <span class="m-num" aria-hidden="true">12</span><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><path d='M8 17h28M30 11l6 6-6 6'/><path d='M40 31H12M18 25l-6 6 6 6'/></svg>
+              <span class="m-txt"><span class="sr"><span data-pt="Mundo 12: " data-en="World 12: ">Mundo 12: </span></span><h3 class="m-nome" lang="en">Communication</h3><span class="m-comp" data-pt="UART, I2C e SPI" data-en="UART, I2C and SPI">UART, I2C e SPI</span></span>
+              <span class="m-ato" data-pt="Ato 3" data-en="Act 3">Ato 3</span>
+              <span class="m-abrir" aria-hidden="true"></span>
+            </summary>
+            <div class="m-corpo">
+              <p><b><span data-pt="Missão prática" data-en="Hands-on mission">Missão prática</span></b><span data-pt="Fazer três sensores dividirem os mesmos fios." data-en="Get three sensors to share the same wires.">Fazer três sensores dividirem os mesmos fios.</span></p>
+              <p><b><span data-pt="Você sai sabendo" data-en="You leave able to">Você sai sabendo</span></b><span data-pt="Escolher entre UART, I2C e SPI e ligar dispositivos em barramento." data-en="Choose between UART, I2C and SPI and connect devices on a bus.">Escolher entre UART, I2C e SPI e ligar dispositivos em barramento.</span></p>
+            </div>
+          </details>
+        </li>
+        <li class="mundo" data-ato="4" style="--i:12">
+          <details>
+            <summary>
+              <span class="m-num" aria-hidden="true">13</span><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><ellipse cx='24' cy='12' rx='14' ry='5'/><path d='M10 12v24c0 3 6 5 14 5s14-2 14-5V12M10 24c0 3 6 5 14 5s14-2 14-5'/></svg>
+              <span class="m-txt"><span class="sr"><span data-pt="Mundo 13: " data-en="World 13: ">Mundo 13: </span></span><h3 class="m-nome" lang="en">Storage</h3><span class="m-comp" data-pt="Registro de dados" data-en="Data logging">Registro de dados</span></span>
+              <span class="m-ato" data-pt="Ato 4" data-en="Act 4">Ato 4</span>
+              <span class="m-abrir" aria-hidden="true"></span>
+            </summary>
+            <div class="m-corpo">
+              <p><b><span data-pt="Missão prática" data-en="Hands-on mission">Missão prática</span></b><span data-pt="Guardar uma semana de leituras num cartão." data-en="Store a week of readings on a card.">Guardar uma semana de leituras num cartão.</span></p>
+              <p><b><span data-pt="Você sai sabendo" data-en="You leave able to">Você sai sabendo</span></b><span data-pt="Registrar dados com carimbo de tempo sem perder leituras." data-en="Log time-stamped data without losing readings.">Registrar dados com carimbo de tempo sem perder leituras.</span></p>
+            </div>
+          </details>
+        </li>
+        <li class="mundo" data-ato="4" style="--i:13">
+          <details>
+            <summary>
+              <span class="m-num" aria-hidden="true">14</span><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><rect x='10' y='14' width='28' height='22' rx='5'/><circle cx='19' cy='25' r='3'/><circle cx='29' cy='25' r='3'/><path d='M24 6v8M20 31h8M6 22v8M42 22v8'/></svg>
+              <span class="m-txt"><span class="sr"><span data-pt="Mundo 14: " data-en="World 14: ">Mundo 14: </span></span><h3 class="m-nome" lang="en">Robotics</h3><span class="m-comp" data-pt="Controle e robótica" data-en="Control and robotics">Controle e robótica</span></span>
+              <span class="m-ato" data-pt="Ato 4" data-en="Act 4">Ato 4</span>
+              <span class="m-abrir" aria-hidden="true"></span>
+            </summary>
+            <div class="m-corpo">
+              <p><b><span data-pt="Missão prática" data-en="Hands-on mission">Missão prática</span></b><span data-pt="Montar um robô que segue a trilha iluminada." data-en="Build a robot that follows the lit trail.">Montar um robô que segue a trilha iluminada.</span></p>
+              <p><b><span data-pt="Você sai sabendo" data-en="You leave able to">Você sai sabendo</span></b><span data-pt="Combinar sensores e motores num controle simples de robô." data-en="Combine sensors and motors in simple robot control.">Combinar sensores e motores num controle simples de robô.</span></p>
+            </div>
+          </details>
+        </li>
+        <li class="mundo" data-ato="4" style="--i:14">
+          <details>
+            <summary>
+              <span class="m-num" aria-hidden="true">15</span><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><path d='M14 34V22a10 10 0 0 1 20 0v12l4 4H10z'/><path d='M20 42a4 4 0 0 0 8 0M24 8V6'/></svg>
+              <span class="m-txt"><span class="sr"><span data-pt="Mundo 15: " data-en="World 15: ">Mundo 15: </span></span><h3 class="m-nome" lang="en">Connected</h3><span class="m-comp" data-pt="ESP32, Wi-Fi e MQTT" data-en="ESP32, Wi-Fi and MQTT">ESP32, Wi-Fi e MQTT</span></span>
+              <span class="m-ato" data-pt="Ato 4" data-en="Act 4">Ato 4</span>
+              <span class="m-abrir" aria-hidden="true"></span>
+            </summary>
+            <div class="m-corpo">
+              <p><b><span data-pt="Missão prática" data-en="Hands-on mission">Missão prática</span></b><span data-pt="Mandar as leituras da floresta para a torre pela rede." data-en="Send the forest readings to the tower over the network.">Mandar as leituras da floresta para a torre pela rede.</span></p>
+              <p><b><span data-pt="Você sai sabendo" data-en="You leave able to">Você sai sabendo</span></b><span data-pt="Conectar um ESP32 ao Wi-Fi e publicar dados com MQTT." data-en="Connect an ESP32 to Wi-Fi and publish data with MQTT.">Conectar um ESP32 ao Wi-Fi e publicar dados com MQTT.</span></p>
+            </div>
+          </details>
+        </li>
+        <li class="mundo" data-ato="4" style="--i:15">
+          <details>
+            <summary>
+              <span class="m-num" aria-hidden="true">16</span><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><rect x='14' y='14' width='20' height='20' rx='2'/><path d='M19 8v6M24 8v6M29 8v6M19 34v6M24 34v6M29 34v6M8 19h6M8 24h6M8 29h6M34 19h6M34 24h6M34 29h6'/></svg>
+              <span class="m-txt"><span class="sr"><span data-pt="Mundo 16: " data-en="World 16: ">Mundo 16: </span></span><h3 class="m-nome" lang="en">Embedded</h3><span class="m-comp" data-pt="Interrupções e estados" data-en="Interrupts and state machines">Interrupções e estados</span></span>
+              <span class="m-ato" data-pt="Ato 4" data-en="Act 4">Ato 4</span>
+              <span class="m-abrir" aria-hidden="true"></span>
+            </summary>
+            <div class="m-corpo">
+              <p><b><span data-pt="Missão prática" data-en="Hands-on mission">Missão prática</span></b><span data-pt="Reagir ao sensor de movimento na hora, mesmo ocupado." data-en="React to the motion sensor right away, even when busy.">Reagir ao sensor de movimento na hora, mesmo ocupado.</span></p>
+              <p><b><span data-pt="Você sai sabendo" data-en="You leave able to">Você sai sabendo</span></b><span data-pt="Usar interrupções e máquinas de estado em sistemas embarcados." data-en="Use interrupts and state machines in embedded systems.">Usar interrupções e máquinas de estado em sistemas embarcados.</span></p>
+            </div>
+          </details>
+        </li>
+        <li class="mundo" data-ato="4" style="--i:16">
+          <details>
+            <summary>
+              <span class="m-num" aria-hidden="true">17</span><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><path d='M24 8c-4-4-12-2-12 4-6 1-8 8-4 12-3 4 0 10 5 10 1 5 8 7 11 2 3 5 10 3 11-2 5 0 8-6 5-10 4-4 2-11-4-12 0-6-8-8-12-4z'/><path d='M24 8v30'/></svg>
+              <span class="m-txt"><span class="sr"><span data-pt="Mundo 17: " data-en="World 17: ">Mundo 17: </span></span><h3 class="m-nome" lang="en">Smart Devices</h3><span class="m-comp" data-pt="IoT, edge e TinyML" data-en="IoT, edge and TinyML">IoT, edge e TinyML</span></span>
+              <span class="m-ato" data-pt="Ato 4" data-en="Act 4">Ato 4</span>
+              <span class="m-abrir" aria-hidden="true"></span>
+            </summary>
+            <div class="m-corpo">
+              <p><b><span data-pt="Missão prática" data-en="Hands-on mission">Missão prática</span></b><span data-pt="Reconhecer o som da chuva direto no aparelho." data-en="Recognise the sound of rain right on the device.">Reconhecer o som da chuva direto no aparelho.</span></p>
+              <p><b><span data-pt="Você sai sabendo" data-en="You leave able to">Você sai sabendo</span></b><span data-pt="Explicar IoT e edge e rodar um modelo minúsculo no próprio aparelho." data-en="Explain IoT and edge and run a tiny model on the device itself.">Explicar IoT e edge e rodar um modelo minúsculo no próprio aparelho.</span></p>
+            </div>
+          </details>
+        </li>
+        <li class="mundo" data-ato="4" style="--i:17">
+          <details>
+            <summary>
+              <span class="m-num" aria-hidden="true">18</span><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><path d='m24 5 17 9v20l-17 9-17-9V14z'/><path d='m7 14 17 9 17-9M24 23v20'/></svg>
+              <span class="m-txt"><span class="sr"><span data-pt="Mundo 18: " data-en="World 18: ">Mundo 18: </span></span><h3 class="m-nome" lang="en">Maker</h3><span class="m-comp" data-pt="Projeto integrado" data-en="Integrated project">Projeto integrado</span></span>
+              <span class="m-ato" data-pt="Ato 4" data-en="Act 4">Ato 4</span>
+              <span class="m-abrir" aria-hidden="true"></span>
+            </summary>
+            <div class="m-corpo">
+              <p><b><span data-pt="Missão prática" data-en="Hands-on mission">Missão prática</span></b><span data-pt="Entregar o observatório ambiental de Lúmen." data-en="Deliver Lúmen&#x27;s environmental observatory.">Entregar o observatório ambiental de Lúmen.</span></p>
+              <p><b><span data-pt="Você sai sabendo" data-en="You leave able to">Você sai sabendo</span></b><span data-pt="Integrar sensores, lógica, registro e alarmes num projeto documentado." data-en="Integrate sensors, logic, logging and alarms in a documented project.">Integrar sensores, lógica, registro e alarmes num projeto documentado.</span></p>
+            </div>
+          </details>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="missao" class="bloco">
+    <div class="wrap">
+      <h2><small><span data-pt="Ciclo de jogo" data-en="Game loop">Ciclo de jogo</span></small><span data-pt="Como funciona uma missão" data-en="How a mission works">Como funciona uma missão</span></h2>
+      <ol class="ciclo" style="--passos:5"><li class="revela"><span class="c-n">01</span><b data-pt="Observar" data-en="Observe">Observar</b><span data-pt="Ler o caso e achar o problema." data-en="Read the case and spot the problem.">Ler o caso e achar o problema.</span></li><li class="revela"><span class="c-n">02</span><b data-pt="Prever" data-en="Predict">Prever</b><span data-pt="Dizer o que deve acontecer." data-en="Say what should happen.">Dizer o que deve acontecer.</span></li><li class="revela"><span class="c-n">03</span><b data-pt="Experimentar" data-en="Experiment">Experimentar</b><span data-pt="Montar e testar no simulador." data-en="Build and test in the simulator.">Montar e testar no simulador.</span></li><li class="revela"><span class="c-n">04</span><b data-pt="Interpretar" data-en="Interpret">Interpretar</b><span data-pt="Explicar o resultado e o limite." data-en="Explain the result and the limit.">Explicar o resultado e o limite.</span></li><li class="revela"><span class="c-n">05</span><b data-pt="Transferir" data-en="Transfer">Transferir</b><span data-pt="Resolver um caso novo com menos ajuda." data-en="Solve a new case with less help.">Resolver um caso novo com menos ajuda.</span></li></ol>
+
+      <div class="demo revela">
+        <div class="demo-cab"><span class="demo-tag"><span data-pt="Missão de exemplo" data-en="Sample mission">Missão de exemplo</span></span><h3 data-pt="O semáforo que não travava" data-en="The traffic light that didn&#x27;t freeze">O semáforo que não travava</h3></div>
+        <div class="demo-grade">
+          <div class="demo-passo"><h4 data-pt="A situação" data-en="The situation">A situação</h4><p data-pt="A trilha de Lúmen precisa de luz. Primeiro, um LED; depois, um semáforo que ainda responde ao botão de travessia." data-en="Lúmen&#x27;s trail needs light. First, an LED; then a traffic light that still responds to the crossing button.">A trilha de Lúmen precisa de luz. Primeiro, um LED; depois, um semáforo que ainda responde ao botão de travessia.</p></div>
+          <div class="demo-passo"><h4 data-pt="O que você faz" data-en="What you do">O que você faz</h4><p data-pt="Você acende um LED virtual com o resistor certo e uma saída digital, e depois programa o semáforo sem bloqueio, conferindo estados e intervalos." data-en="You light a virtual LED with the right resistor and a digital output, then program the traffic light without blocking, checking states and intervals.">Você acende um LED virtual com o resistor certo e uma saída digital, e depois programa o semáforo sem bloqueio, conferindo estados e intervalos.</p></div>
+          <div class="demo-passo ok"><h4 data-pt="Como sabe que acertou" data-en="How you know you got it">Como sabe que acertou</h4><p data-pt="O LED acende sem passar da corrente segura, o semáforo troca nos intervalos certos e o botão responde mesmo no meio de um ciclo." data-en="The LED lights without exceeding safe current, the traffic light changes at the right intervals and the button responds even mid-cycle.">O LED acende sem passar da corrente segura, o semáforo troca nos intervalos certos e o botão responde mesmo no meio de um ciclo.</p></div>
+          <div class="demo-passo"><h4 data-pt="E se mudar?" data-en="What if it changes?">E se mudar?</h4><p data-pt="Agora a placa é outra, com 3,3 V. O que muda no resistor e no código?" data-en="Now the board is a different one, at 3.3 V. What changes in the resistor and the code?">Agora a placa é outra, com 3,3 V. O que muda no resistor e no código?</p></div>
+        </div>
+        <svg viewBox="0 0 260 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<rect x="96" y="14" width="68" height="172" rx="20" fill="#05100a" stroke="#7fe08a" stroke-width="2.5"/>
+<circle class="vm" cx="130" cy="52" r="20" fill="#e05a3c"/><circle class="am" cx="130" cy="100" r="20" fill="#e9f54a"/><circle class="vd" cx="130" cy="148" r="20" fill="#3bd16f"/>
+<g font-family="Source Code Pro, monospace" font-size="11" font-weight="600" fill="#e9f54a"><text x="16" y="56">millis()</text><text x="180" y="104">sem</text><text x="180" y="118">delay</text></g>
+<g class="selo" transform="translate(212 170)"><circle r="16" fill="#7fe08a" stroke="#05100a" stroke-width="3"/><path d="m-7 0 5 5 9-10" fill="none" stroke="#05100a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>
+</svg>
+      </div>
+    </div>
+  </section>
+
+  <section id="personagens" class="bloco">
+    <div class="wrap">
+      <h2><small><span data-pt="Personagens" data-en="Characters">Personagens</span></small><span data-pt="Quem está com você em Lúmen" data-en="Who is with you in Lúmen">Quem está com você em Lúmen</span></h2>
+      <ul class="pers"><li class="revela" style="--c:#e9f54a">
+          <div class="p-rosto"><svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M36 18 C38 8 46 4 54 4M28 18 C26 8 30 2 36 0" fill="none" stroke="#05100a" stroke-width="3" stroke-linecap="round"/><circle cx="54" cy="4" r="3.5" fill="#e9f54a"/><circle cx="36" cy="2" r="3.5" fill="#e9f54a"/><ellipse cx="40" cy="64" rx="18" ry="12" fill="#e9f54a" stroke="#05100a" stroke-width="3"/><circle cx="40" cy="38" r="22" fill="#5b8f4f" stroke="#05100a" stroke-width="3.5"/><circle cx="32" cy="34" r="5.5" fill="#fff"/><circle cx="48" cy="34" r="5.5" fill="#fff"/><circle cx="33" cy="34" r="3" fill="#05100a"/><circle cx="49" cy="34" r="3" fill="#05100a"/><path d="M32 46 C36 50 44 50 48 46" fill="none" stroke="#05100a" stroke-width="3" stroke-linecap="round"/></svg></div>
+          <h3>Firefly</h3><p class="p-papel" data-pt="Guia · eletricista da floresta" data-en="Guide · forest electrician">Guia · eletricista da floresta</p><p data-pt="Acende quando acerta e pisca quando desconfia. Mostra o esquema do circuito e pergunta “e se a corrente passar daqui?”, mas a montagem é sua." data-en="Glows when she&#x27;s right and blinks when she&#x27;s unsure. She shows the circuit schematic and asks “what if the current goes over here?”, but the build is yours.">Acende quando acerta e pisca quando desconfia. Mostra o esquema do circuito e pergunta “e se a corrente passar daqui?”, mas a montagem é sua.</p>
+        </li><li class="revela" style="--c:#7fe08a">
+          <div class="p-rosto"><svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M14 74c2-16 12-24 26-24s24 8 26 24z" fill="#7fe08a" stroke="#05100a" stroke-width="3"/><circle cx="40" cy="35" r="17" fill="#e8b48c" stroke="#05100a" stroke-width="3"/><path d="M22 30c0-14 10-20 18-20s18 6 18 20l-6-6-6 4-6-6-6 6-6-4z" fill="#d1491f"/><circle cx="34" cy="37" r="2.6" fill="#05100a"/><circle cx="46" cy="37" r="2.6" fill="#05100a"/><path d="M33 44c4 4 10 4 14 0" fill="none" stroke="#05100a" stroke-width="2.5" stroke-linecap="round"/><path d="M58 52 l6 -10 l-2 8 h6 l-8 12 l2 -10z" fill="#e9f54a" stroke="#05100a" stroke-width="1.5"/></svg></div>
+          <h3>Zeca</h3><p class="p-papel" data-pt="Aprendiz · inventor curioso" data-en="Apprentice · curious inventor">Aprendiz · inventor curioso</p><p data-pt="Liga tudo direto no pino e espera dar certo. Os circuitos ousados dele são o ponto de partida das missões." data-en="Wires everything straight to the pin and hopes for the best. His daring circuits are where missions start.">Liga tudo direto no pino e espera dar certo. Os circuitos ousados dele são o ponto de partida das missões.</p>
+        </li><li class="revela" style="--c:#ffb86b">
+          <div class="p-rosto"><svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M12 74c2-16 12-24 28-24s26 8 28 24z" fill="#ffb86b" stroke="#05100a" stroke-width="3"/><circle cx="40" cy="14" r="8" fill="#e8e6e0" stroke="#05100a" stroke-width="2"/><circle cx="40" cy="36" r="16" fill="#8a5a3a" stroke="#05100a" stroke-width="3"/><path d="M24 30c2-10 30-10 32 0-6-4-26-4-32 0z" fill="#e8e6e0"/><g fill="none" stroke="#05100a" stroke-width="2.4"><circle cx="33" cy="37" r="5"/><circle cx="47" cy="37" r="5"/><path d="M38 37h4"/></g><path d="M35 46c3 2 7 2 10 0" fill="none" stroke="#05100a" stroke-width="2.5" stroke-linecap="round"/></svg></div>
+          <h3>Vó Dita</h3><p class="p-papel" data-pt="Mentora de campo · guarda da torre" data-en="Field mentor · tower keeper">Mentora de campo · guarda da torre</p><p data-pt="Conserta rádio desde antes de existir Arduino. Questiona cada resultado: mediu? E se a bateria fraquejar? Funciona na chuva?" data-en="Has fixed radios since before Arduino existed. She questions every result: did you measure it? What if the battery weakens? Does it work in the rain?">Conserta rádio desde antes de existir Arduino. Questiona cada resultado: mediu? E se a bateria fraquejar? Funciona na chuva?</p>
+        </li></ul>
+    </div>
+  </section>
+
+  <section id="projeto" class="bloco">
+    <div class="wrap final">
+      <div class="revela">
+        <h2><small><span data-pt="Projeto final" data-en="Final project">Projeto final</span></small><span data-pt="O observatório ambiental de Lúmen" data-en="Lúmen&#x27;s environmental observatory">O observatório ambiental de Lúmen</span></h2>
+        <p data-pt="Projetar um observatório ambiental simulado, com sensores, lógica, registro de dados, alarmes e a documentação dos testes." data-en="Design a simulated environmental observatory, with sensors, logic, data logging, alarms and test documentation.">Projetar um observatório ambiental simulado, com sensores, lógica, registro de dados, alarmes e a documentação dos testes.</p>
+        <ul class="rubrica"><li class="revela" style="--peso:25"><b data-pt="Reconhecer" data-en="Recognise">Reconhecer</b><span class="r-barra" aria-hidden="true"><i></i></span><span class="r-peso">1/4</span><span class="r-ev" data-pt="Identifica o conceito certo e separa exemplos de contraexemplos." data-en="Identifies the right concept and tells examples from counterexamples.">Identifica o conceito certo e separa exemplos de contraexemplos.</span></li><li class="revela" style="--peso:50"><b data-pt="Aplicar" data-en="Apply">Aplicar</b><span class="r-barra" aria-hidden="true"><i></i></span><span class="r-peso">2/4</span><span class="r-ev" data-pt="Resolve um problema guiado e confere o resultado." data-en="Solves a guided problem and checks the result.">Resolve um problema guiado e confere o resultado.</span></li><li class="revela" style="--peso:75"><b data-pt="Transferir" data-en="Transfer">Transferir</b><span class="r-barra" aria-hidden="true"><i></i></span><span class="r-peso">3/4</span><span class="r-ev" data-pt="Resolve uma situação inédita com critérios explícitos." data-en="Solves a new situation with explicit criteria.">Resolve uma situação inédita com critérios explícitos.</span></li><li class="revela" style="--peso:100"><b data-pt="Avaliar" data-en="Evaluate">Avaliar</b><span class="r-barra" aria-hidden="true"><i></i></span><span class="r-peso">4/4</span><span class="r-ev" data-pt="Justifica escolhas, limites, evidências e alternativas." data-en="Justifies choices, limits, evidence and alternatives.">Justifica escolhas, limites, evidências e alternativas.</span></li></ul>
+        <p class="nota" data-pt="O certificado depende das competências essenciais, e XP não substitui domínio. Não equivale a uma qualificação profissional regulamentada." data-en="The certificate depends on the essential competencies, and XP never replaces mastery. It is not a regulated professional qualification.">O certificado depende das competências essenciais, e XP não substitui domínio. Não equivale a uma qualificação profissional regulamentada.</p>
+      </div>
+      <div class="revela mvp">
+        <h2><small><span data-pt="Primeira versão" data-en="First version">Primeira versão</span></small><span data-pt="Por onde o jogo começa" data-en="Where the game starts">Por onde o jogo começa</span></h2>
+        <p data-pt="O primeiro recorte traz cinco mundos com uma placa Uno de referência e simulação visual, diagnóstico inicial, revisão espaçada e feedback em português e inglês." data-en="The first slice brings five worlds with a reference Uno board and visual simulation, an initial diagnostic, spaced review and feedback in Portuguese and English.">O primeiro recorte traz cinco mundos com uma placa Uno de referência e simulação visual, diagnóstico inicial, revisão espaçada e feedback em português e inglês.</p>
+        <ul class="chips"><li lang="en">Spark</li><li lang="en">Circuit</li><li lang="en">First Light</li><li lang="en">Signals</li><li lang="en">Time</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="principios" class="bloco">
+    <div class="wrap">
+      <h2><small><span data-pt="Princípios" data-en="Principles">Princípios</span></small><span data-pt="Segurança antes da faísca" data-en="Safety before the spark">Segurança antes da faísca</span></h2>
+      <ul class="princ"><li class="revela"><b data-pt="Só baixa tensão" data-en="Low voltage only">Só baixa tensão</b><span data-pt="Nada de rede elétrica, bateria perigosa ou montagem física sem orientação. O simulador cobre tudo." data-en="No mains power, dangerous batteries or physical builds without guidance. The simulator covers it all.">Nada de rede elétrica, bateria perigosa ou montagem física sem orientação. O simulador cobre tudo.</span></li><li class="revela"><b data-pt="Simulação honesta" data-en="Honest simulation">Simulação honesta</b><span data-pt="O jogo avisa onde a simulação difere de uma placa real e entre modelos de placa." data-en="The game flags where the simulation differs from a real board and between board models.">O jogo avisa onde a simulação difere de uma placa real e entre modelos de placa.</span></li><li class="revela"><b data-pt="Sem pressa artificial" data-en="No artificial rush">Sem pressa artificial</b><span data-pt="Sem cronômetro obrigatório, sem ranking, sem perder progresso por ficar dias fora." data-en="No mandatory timer, no ranking, no lost progress for being away for days.">Sem cronômetro obrigatório, sem ranking, sem perder progresso por ficar dias fora.</span></li><li class="revela"><b data-pt="Acessível" data-en="Accessible">Acessível</b><span data-pt="Teclado e foco visível, esquemas com alternativa em texto, movimento reduzido e feedback que não depende só de cor ou som." data-en="Keyboard and visible focus, schematics with a text alternative, reduced motion and feedback that never relies on colour or sound alone.">Teclado e foco visível, esquemas com alternativa em texto, movimento reduzido e feedback que não depende só de cor ou som.</span></li></ul>
+    </div>
+  </section>
+</main>
+
+<footer class="rodape">
+  <div class="wrap rodape-in">
+    <p><a class="marca" href="#inicio"><img src="img/favicon.svg" alt="" width="28" height="28"><span>Firefly<b>.ino</b></span></a></p>
+    <p data-pt="Firefly.ino faz parte da Code Fauna, uma coleção gratuita e open source de jogos para aprender tecnologia. O jogo ainda está em desenho: esta ementa vem do documento de design e pode mudar." data-en="Firefly.ino is part of Code Fauna, a free and open source collection of games to learn technology. The game is still being designed: this syllabus comes from the design document and may change.">Firefly.ino faz parte da Code Fauna, uma coleção gratuita e open source de jogos para aprender tecnologia. O jogo ainda está em desenho: esta ementa vem do documento de design e pode mudar.</p>
+    <p class="links"><a href="/code-fauna/"><span data-pt="Todos os jogos da Code Fauna" data-en="All Code Fauna games">Todos os jogos da Code Fauna</span></a><a href="https://github.com/YUCAVALCANTE/code-fauna/blob/main/docs/gdd/firefly-ino.md"><span data-pt="Documento de design (GDD)" data-en="Design document (GDD)">Documento de design (GDD)</span></a><a href="/code-fauna/privacidade/"><span data-pt="Privacidade" data-en="Privacy">Privacidade</span></a><a href="/code-fauna/termos/"><span data-pt="Termos de uso" data-en="Terms of use">Termos de uso</span></a></p>
+    <p class="licenca" data-pt="Código sob AGPL-3.0, conteúdo e arte sob CC BY-NC-SA 4.0." data-en="Code under AGPL-3.0, content and art under CC BY-NC-SA 4.0.">Código sob AGPL-3.0, conteúdo e arte sob CC BY-NC-SA 4.0.</p>
+  </div>
+</footer>
+<script src="js/site.js?v=1"></script>
+</body>
+</html>
