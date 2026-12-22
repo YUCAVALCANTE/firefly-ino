@@ -51,5 +51,11 @@ h1 { font-weight: 800; letter-spacing: -.02em; }
 .demo .selo { transform-box: fill-box; transform-origin: center; animation: carimbo 4.5s ease-in-out infinite; }
 @keyframes carimbo { 0%, 55% { transform: translate(212px, 170px) scale(0); } 65% { transform: translate(212px, 170px) scale(1.15); } 70%, 100% { transform: translate(212px, 170px) scale(1); } }
 
-.mundo details { border-radius: 18px; }
-.atos .num { border-radius: 50%; box-shadow: 0 0 18px rgba(233, 245, 74, .35); }
+/* ---------- Cenário (v2) ---------- */
+:root { --mapa-fundo: #0a1910; --trilha-base: rgba(233,245,74,.18); --trilha-luz: #e9f54a; --trilha-larg: 6; --trilha-dash: .012 .014;
+  --pulso: #ff8a3d; --no-fundo: #102519; --no-borda: #e9f54a; --no-raio: 22px; --no-icone: #effbe6; --rodape: #0f2419; --vidro: 88%; --raio-mapa: 32px; }
+.st-pisca { animation: st-pisca 3.2s ease-in-out infinite; }
+@keyframes st-pisca { 0%, 100% { opacity: .35; } 50% { opacity: 1; } }
+.st-flutua { animation: st-flutua 7s ease-in-out infinite; }
+@keyframes st-flutua { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+@media (prefers-reduced-motion: reduce) { .st-pisca, .st-flutua { animation: none; } }
