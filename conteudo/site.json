@@ -584,8 +584,8 @@
    "arte": "p-aprendiz",
    "cor": "#7fe08a",
    "papel": {
-    "pt": "Aprendiz · inventor curioso",
-    "en": "Apprentice · curious inventor"
+    "pt": "Aprendiz · grilo, inventor curioso",
+    "en": "Apprentice · cricket, curious inventor"
    },
    "desc": {
     "pt": "Liga tudo direto no pino e espera dar certo. Os circuitos ousados dele são o ponto de partida das missões.",
@@ -597,8 +597,8 @@
    "arte": "p-mentora",
    "cor": "#ffb86b",
    "papel": {
-    "pt": "Mentora de campo · guarda da torre",
-    "en": "Field mentor · tower keeper"
+    "pt": "Mentora de campo · mariposa, guarda da torre",
+    "en": "Field mentor · moth, tower keeper"
    },
    "desc": {
     "pt": "Conserta rádio desde antes de existir Arduino. Questiona cada resultado: mediu? E se a bateria fraquejar? Funciona na chuva?",
