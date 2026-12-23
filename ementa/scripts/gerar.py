@@ -194,6 +194,7 @@ pagina = f'''<!doctype html>
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: https://*.goatcounter.com; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://*.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <!-- Gerado por scripts/gerar.py a partir de conteudo/. Não edite à mão. -->
 <title>{e(S["seo"]["titulo"]["pt"])}</title>
