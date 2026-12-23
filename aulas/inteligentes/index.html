@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://*.goatcounter.com; font-src 'self'; connect-src 'self' https://*.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+<title>Dispositivos Inteligentes · Aula 17 de Arduino e eletrônica · Firefly.ino</title>
+<meta name="description" content="Mundo 17 do curso grátis de Arduino e eletrônica Firefly.ino: Bateria, sono profundo e decisões na borda, com privacidade.">
+<meta name="theme-color" content="#0b1f15">
+<link rel="canonical" href="https://yucavalcante.com/firefly-ino/aulas/inteligentes/">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Dispositivos Inteligentes · Aula 17 de Arduino e eletrônica · Firefly.ino">
+<meta property="og:description" content="Mundo 17 do curso grátis de Arduino e eletrônica Firefly.ino: Bateria, sono profundo e decisões na borda, com privacidade.">
+<meta property="og:url" content="https://yucavalcante.com/firefly-ino/aulas/inteligentes/">
+<meta property="og:image" content="https://yucavalcante.com/firefly-ino/img/og.png">
+<link rel="stylesheet" href="../../css/jogo.css?v=1">
+<script src="/code-fauna/js/medicao.js" defer></script>
+</head>
+<body class="aula-estatica">
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="topo"><div class="envelope topo-linha">
+  <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt;</span><span class="vt" aria-hidden="true"> Code Fauna</span></a>
+  <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="40" height="40"><span>Firefly<b>.ino</b></span></a>
+  <nav class="menu" aria-label="Principal"><a href="../../">Jogar</a><a href="../../aulas/">Aulas</a><a href="../../ementa/">Ementa</a></nav>
+</div></header>
+<main id="conteudo" class="envelope pagina">
+<figure class="palco aula-palco"><img src="../../img/palco-4.webp" alt="" width="1280" height="600"><img class="aula-ff" src="../../img/firefly-voo.svg" alt="" width="560" height="340"></figure>
+<p class="etiqueta-kicker">Ato IV · Torre · Mundo 17 de 18</p>
+<h1>Mundo 17 · Dispositivos Inteligentes</h1>
+<p class="lead">Bateria, sono profundo e decisões na borda, com privacidade.</p>
+<p>Aula de leitura do Mundo 17 do Firefly.ino, curso grátis de eletrônica e Arduino. No jogo, cada ideia vira exercício com circuito simulado, dicas e retorno na hora.</p>
+<p class="acoes"><a class="btn btn-luz" href="../../#/mundo/17">Jogar o Mundo 17</a> <a class="btn btn-papel" href="../">Todas as aulas</a></p>
+<section class="papel aula-licao" id="licao-17-1" aria-labelledby="t-17-1">
+  <p class="etiqueta-kicker">Lição 1 · 5 exercícios no jogo</p>
+  <h2 id="t-17-1">Energia e sono</h2>
+  <p class="lead">Consumo médio, bateria e dormir quase sempre.</p>
+  <h3>Acordar, medir, dormir</h3><p>Um ESP32 acordado com Wi-Fi gasta uns <strong>80 mA</strong>. Em <strong>deep sleep</strong> (sono profundo), uns <strong>0,01 mA</strong>. Uma estação que acorda 2 s por minuto, mede, envia e volta a dormir gasta muito menos que uma sempre ligada.</p><p><strong>Consumo médio</strong> = (corrente acordado × tempo acordado + corrente dormindo × tempo dormindo) ÷ tempo total.</p><h3>Quanto dura a bateria</h3><p>Bateria em <strong>mAh</strong>: 2000 mAh dá 2000 horas a 1 mA, ou 20 h a 100 mA. <strong>Autonomia ≈ capacidade ÷ consumo médio</strong>. Na prática, conte uma folga, porque o regulador e o frio roubam carga.</p>
+  <h3 class="aula-sub">Palavras novas</h3><dl><dt>Deep sleep</dt><dd>Sono profundo: o chip gasta quase nada.</dd><dt>mAh</dt><dd>Capacidade da bateria: mA que ela dá por uma hora.</dd><dt>Consumo médio</dt><dd>Média das correntes pesada pelo tempo de cada uma.</dd></dl>
+  <h3 class="aula-sub">Regra para o caderno</h3><p>Autonomia = capacidade ÷ consumo médio. Dormir quase sempre e acordar por evento.</p>
+</section><section class="papel aula-licao" id="licao-17-2" aria-labelledby="t-17-2">
+  <p class="etiqueta-kicker">Lição 2 · 5 exercícios no jogo</p>
+  <h2 id="t-17-2">Inteligência na borda</h2>
+  <p class="lead">Decidir no próprio aparelho, com dados e privacidade.</p>
+  <h3>Pensar perto do sensor</h3><p><strong>Computação de borda</strong> é decidir no próprio aparelho, sem mandar tudo para a nuvem. Em vez de enviar o áudio do microfone o dia inteiro, a placa envia só <strong>&quot;chuva forte às 15:42&quot;</strong>. Gasta menos dados, menos bateria e protege a <strong>privacidade</strong>.</p><h3>TinyML: aprendizado de máquina pequeno</h3><p>Com <strong>TinyML</strong>, um modelo pequeno roda num microcontrolador: reconhecer o som da chuva, um gesto, uma vibração estranha num motor. O caminho: <strong>coletar</strong> dados reais, <strong>rotular</strong>, <strong>treinar</strong> no computador, <strong>converter</strong> para um modelo pequeno, <strong>embarcar</strong> na placa e <strong>avaliar</strong> no mundo real.</p>
+  <h3 class="aula-sub">Palavras novas</h3><dl><dt>Computação de borda</dt><dd>Decidir no próprio aparelho, perto do sensor.</dd><dt>TinyML</dt><dd>Modelos de aprendizado de máquina pequenos em microcontroladores.</dd><dt>Privacidade</dt><dd>Enviar só o necessário, sem expor pessoas.</dd></dl>
+  <h3 class="aula-sub">Regra para o caderno</h3><p>Decida na borda, envie só eventos e treine com dados reais do lugar.</p>
+</section>
+<nav class="aula-nav" aria-label="Outros mundos"><a href="../embarcado/">← Mundo 16 · Embarcado</a><a href="../maker/">Mundo 18 · Maker →</a></nav>
+</main>
+<footer class="rodape-jogo envelope"><p>Firefly.ino faz parte da <a href="/code-fauna/">Code Fauna</a>. Gratuito e open source. <a href="../../ementa/">Ementa</a> · <a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos</a> · <a href="https://github.com/YUCAVALCANTE/firefly-ino">Código no GitHub</a></p></footer>
+</body>
+</html>

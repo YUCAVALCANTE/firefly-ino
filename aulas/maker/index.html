@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://*.goatcounter.com; font-src 'self'; connect-src 'self' https://*.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+<title>Maker · Aula 18 de Arduino e eletrônica · Firefly.ino</title>
+<meta name="description" content="Mundo 18 do curso grátis de Arduino e eletrônica Firefly.ino: Do problema ao protótipo: o observatório ambiental que junta tudo.">
+<meta name="theme-color" content="#0b1f15">
+<link rel="canonical" href="https://yucavalcante.com/firefly-ino/aulas/maker/">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Maker · Aula 18 de Arduino e eletrônica · Firefly.ino">
+<meta property="og:description" content="Mundo 18 do curso grátis de Arduino e eletrônica Firefly.ino: Do problema ao protótipo: o observatório ambiental que junta tudo.">
+<meta property="og:url" content="https://yucavalcante.com/firefly-ino/aulas/maker/">
+<meta property="og:image" content="https://yucavalcante.com/firefly-ino/img/og.png">
+<link rel="stylesheet" href="../../css/jogo.css?v=1">
+<script src="/code-fauna/js/medicao.js" defer></script>
+</head>
+<body class="aula-estatica">
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="topo"><div class="envelope topo-linha">
+  <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt;</span><span class="vt" aria-hidden="true"> Code Fauna</span></a>
+  <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="40" height="40"><span>Firefly<b>.ino</b></span></a>
+  <nav class="menu" aria-label="Principal"><a href="../../">Jogar</a><a href="../../aulas/">Aulas</a><a href="../../ementa/">Ementa</a></nav>
+</div></header>
+<main id="conteudo" class="envelope pagina">
+<figure class="palco aula-palco"><img src="../../img/palco-4.webp" alt="" width="1280" height="600"><img class="aula-ff" src="../../img/firefly-voo.svg" alt="" width="560" height="340"></figure>
+<p class="etiqueta-kicker">Ato IV · Torre · Mundo 18 de 18</p>
+<h1>Mundo 18 · Maker</h1>
+<p class="lead">Do problema ao protótipo: o observatório ambiental que junta tudo.</p>
+<p>Aula de leitura do Mundo 18 do Firefly.ino, curso grátis de eletrônica e Arduino. No jogo, cada ideia vira exercício com circuito simulado, dicas e retorno na hora.</p>
+<p class="acoes"><a class="btn btn-luz" href="../../#/mundo/18">Jogar o Mundo 18</a> <a class="btn btn-papel" href="../">Todas as aulas</a></p>
+<section class="papel aula-licao" id="licao-18-1" aria-labelledby="t-18-1">
+  <p class="etiqueta-kicker">Lição 1 · 5 exercícios no jogo</p>
+  <h2 id="t-18-1">Da ideia ao protótipo</h2>
+  <p class="lead">Requisitos, lista de peças, orçamento de energia e testar por partes.</p>
+  <h3>Começar pelo problema</h3><p>Todo projeto começa com <strong>requisitos</strong>: o que precisa fazer, onde vai ficar, quanto tempo sem tomada, quanto pode custar. Depois vem a <strong>lista de peças</strong> (BOM) e o <strong>orçamento de energia</strong>: quanto cada parte gasta.</p><p>Segurança: neste curso, só <strong>baixa tensão</strong> (pilhas, USB, até 12 V). Nada de ligar na tomada de 127/220 V.</p><h3>Uma parte de cada vez</h3><p>Montar tudo e ligar de uma vez é pedir para não saber onde está o defeito. <strong>Teste por partes</strong>: primeiro o sensor sozinho no serial, depois a tela, depois o cartão, depois o Wi-Fi. Só então junte.</p>
+  <h3 class="aula-sub">Palavras novas</h3><dl><dt>Requisitos</dt><dd>O que o projeto precisa fazer e em que condições.</dd><dt>Lista de peças (BOM)</dt><dd>Todas as peças, quantidades e custo.</dd><dt>Orçamento de energia</dt><dd>Soma do que cada parte gasta.</dd></dl>
+  <h3 class="aula-sub">Regra para o caderno</h3><p>Requisitos → peças → energia → testar por partes → juntar. E só baixa tensão.</p>
+</section><section class="papel aula-licao" id="licao-18-2" aria-labelledby="t-18-2">
+  <p class="etiqueta-kicker">Lição 2 · 6 exercícios no jogo</p>
+  <h2 id="t-18-2">Projeto final: observatório ambiental</h2>
+  <p class="lead">Tudo junto: sensores, tela, cartão, Wi-Fi e sono.</p>
+  <h3>O observatório</h3><p>Seu projeto final é uma estação para a clareira: <strong>ESP32</strong> + sensor <strong>BME280</strong> (temperatura, umidade e pressão, I2C 0x76) + <strong>LDR</strong> no divisor + <strong>OLED</strong> (0x3C) + <strong>cartão SD</strong> (SPI) + <strong>MQTT</strong>. A cada 10 minutos ela acorda, mede, mostra, grava, envia e volta a dormir.</p><h3>O firmware em estados</h3><p>O coração é uma máquina de estados: <strong>DORME → MEDE → GRAVA → ENVIA → DORME</strong>. Sem Wi-Fi, ela grava no cartão e volta a dormir; envia o que ficou pendente na próxima vez. Nada se perde, nada trava.</p>
+  <h3 class="aula-sub">Palavras novas</h3><dl><dt>Observatório ambiental</dt><dd>Estação que mede, mostra, grava e envia o clima do lugar.</dd><dt>Integração</dt><dd>Juntar partes já testadas num sistema que funciona.</dd></dl>
+  <h3 class="aula-sub">Regra para o caderno</h3><p>Projeto completo = partes testadas + máquina de estados + sono + dados que não se perdem.</p>
+</section>
+<nav class="aula-nav" aria-label="Outros mundos"><a href="../inteligentes/">← Mundo 17 · Dispositivos Inteligentes</a><a href="../">Todas as aulas</a></nav>
+</main>
+<footer class="rodape-jogo envelope"><p>Firefly.ino faz parte da <a href="/code-fauna/">Code Fauna</a>. Gratuito e open source. <a href="../../ementa/">Ementa</a> · <a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos</a> · <a href="https://github.com/YUCAVALCANTE/firefly-ino">Código no GitHub</a></p></footer>
+</body>
+</html>

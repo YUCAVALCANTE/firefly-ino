@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://*.goatcounter.com; font-src 'self'; connect-src 'self' https://*.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+<title>Robótica · Aula 14 de Arduino e eletrônica · Firefly.ino</title>
+<meta name="description" content="Mundo 14 do curso grátis de Arduino e eletrônica Firefly.ino: Sentir, pensar e agir: seguidor de linha, controle e comportamentos.">
+<meta name="theme-color" content="#0b1f15">
+<link rel="canonical" href="https://yucavalcante.com/firefly-ino/aulas/robotica/">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Robótica · Aula 14 de Arduino e eletrônica · Firefly.ino">
+<meta property="og:description" content="Mundo 14 do curso grátis de Arduino e eletrônica Firefly.ino: Sentir, pensar e agir: seguidor de linha, controle e comportamentos.">
+<meta property="og:url" content="https://yucavalcante.com/firefly-ino/aulas/robotica/">
+<meta property="og:image" content="https://yucavalcante.com/firefly-ino/img/og.png">
+<link rel="stylesheet" href="../../css/jogo.css?v=1">
+<script src="/code-fauna/js/medicao.js" defer></script>
+</head>
+<body class="aula-estatica">
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="topo"><div class="envelope topo-linha">
+  <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt;</span><span class="vt" aria-hidden="true"> Code Fauna</span></a>
+  <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="40" height="40"><span>Firefly<b>.ino</b></span></a>
+  <nav class="menu" aria-label="Principal"><a href="../../">Jogar</a><a href="../../aulas/">Aulas</a><a href="../../ementa/">Ementa</a></nav>
+</div></header>
+<main id="conteudo" class="envelope pagina">
+<figure class="palco aula-palco"><img src="../../img/palco-4.webp" alt="" width="1280" height="600"><img class="aula-ff" src="../../img/firefly-voo.svg" alt="" width="560" height="340"></figure>
+<p class="etiqueta-kicker">Ato IV · Torre · Mundo 14 de 18</p>
+<h1>Mundo 14 · Robótica</h1>
+<p class="lead">Sentir, pensar e agir: seguidor de linha, controle e comportamentos.</p>
+<p>Aula de leitura do Mundo 14 do Firefly.ino, curso grátis de eletrônica e Arduino. No jogo, cada ideia vira exercício com circuito simulado, dicas e retorno na hora.</p>
+<p class="acoes"><a class="btn btn-luz" href="../../#/mundo/14">Jogar o Mundo 14</a> <a class="btn btn-papel" href="../">Todas as aulas</a></p>
+<section class="papel aula-licao" id="licao-14-1" aria-labelledby="t-14-1">
+  <p class="etiqueta-kicker">Lição 1 · 5 exercícios no jogo</p>
+  <h2 id="t-14-1">Sentir, pensar, agir</h2>
+  <p class="lead">O ciclo de todo robô e o seguidor de linha.</p>
+  <h3>O ciclo do robô</h3><p>Todo robô repete três passos: <strong>sentir</strong> (ler sensores), <strong>pensar</strong> (decidir) e <strong>agir</strong> (mover motores). No Arduino, isso é o loop(): uma volta por ciclo, sem travar.</p><h3>Seguir a linha preta</h3><p>O <strong>seguidor de linha</strong> tem sensores infravermelhos embaixo: a fita preta reflete pouca luz, o chão claro reflete muita. Se o sensor da <strong>esquerda</strong> vê preto, a linha está à esquerda: o robô <strong>vira para a esquerda</strong> (motor esquerdo mais devagar).</p>
+  <h3 class="aula-sub">Palavras novas</h3><dl><dt>Sentir-pensar-agir</dt><dd>O ciclo que todo robô repete.</dd><dt>Seguidor de linha</dt><dd>Robô que lê o chão com infravermelho e corrige a direção.</dd></dl>
+  <h3 class="aula-sub">Regra para o caderno</h3><p>Robô = sentir, pensar, agir num loop rápido. Lembrar o último erro ajuda a se recuperar.</p>
+</section><section class="papel aula-licao" id="licao-14-2" aria-labelledby="t-14-2">
+  <p class="etiqueta-kicker">Lição 2 · 5 exercícios no jogo</p>
+  <h2 id="t-14-2">Controle proporcional</h2>
+  <p class="lead">Corrigir na medida do erro e trocar de comportamento.</p>
+  <h3>Corrigir na medida do erro</h3><p>Virar sempre com força total faz o robô ziguezaguear. No <strong>controle proporcional</strong>, a correção é <strong>Kp × erro</strong>: erro pequeno, correção pequena; erro grande, correção grande. O <strong>Kp</strong> é o quanto você reage.</p><p>Kp baixo demais: o robô é lento e sai nas curvas. Kp alto demais: <strong>oscila</strong> de um lado para o outro.</p><pre class="codigo" translate="no"><code>int erro = posicaoLinha - 0;        // 0 = centro
+int correcao = Kp * erro;
+analogWrite(MOTOR_E, base - correcao);
+analogWrite(MOTOR_D, base + correcao);</code></pre><h3>Comportamentos em estados</h3><p>Um robô de verdade tem modos: <strong>SEGUIR</strong> a linha, <strong>DESVIAR</strong> de um obstáculo, <strong>PARAR</strong> no fim. Cada modo é um estado, e eventos mudam o estado: obstáculo perto → DESVIAR; linha achada de novo → SEGUIR.</p>
+  <h3 class="aula-sub">Palavras novas</h3><dl><dt>Controle proporcional</dt><dd>Correção = Kp × erro.</dd><dt>Kp</dt><dd>Ganho: quanto o sistema reage ao erro.</dd><dt>Oscilação</dt><dd>Vai e volta causado por correção exagerada.</dd></dl>
+  <h3 class="aula-sub">Regra para o caderno</h3><p>Corrija na medida do erro (Kp × erro); se oscilar, baixe o Kp. Modos diferentes viram estados.</p>
+</section>
+<nav class="aula-nav" aria-label="Outros mundos"><a href="../memoria/">← Mundo 13 · Memória</a><a href="../conectado/">Mundo 15 · Conectado →</a></nav>
+</main>
+<footer class="rodape-jogo envelope"><p>Firefly.ino faz parte da <a href="/code-fauna/">Code Fauna</a>. Gratuito e open source. <a href="../../ementa/">Ementa</a> · <a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos</a> · <a href="https://github.com/YUCAVALCANTE/firefly-ino">Código no GitHub</a></p></footer>
+</body>
+</html>

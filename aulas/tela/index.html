@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://*.goatcounter.com; font-src 'self'; connect-src 'self' https://*.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+<title>Tela · Aula 11 de Arduino e eletrônica · Firefly.ino</title>
+<meta name="description" content="Mundo 11 do curso grátis de Arduino e eletrônica Firefly.ino: LCD e OLED: mostrar a informação certa, no lugar certo, sem piscar.">
+<meta name="theme-color" content="#0b1f15">
+<link rel="canonical" href="https://yucavalcante.com/firefly-ino/aulas/tela/">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Tela · Aula 11 de Arduino e eletrônica · Firefly.ino">
+<meta property="og:description" content="Mundo 11 do curso grátis de Arduino e eletrônica Firefly.ino: LCD e OLED: mostrar a informação certa, no lugar certo, sem piscar.">
+<meta property="og:url" content="https://yucavalcante.com/firefly-ino/aulas/tela/">
+<meta property="og:image" content="https://yucavalcante.com/firefly-ino/img/og.png">
+<link rel="stylesheet" href="../../css/jogo.css?v=1">
+<script src="/code-fauna/js/medicao.js" defer></script>
+</head>
+<body class="aula-estatica">
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="topo"><div class="envelope topo-linha">
+  <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt;</span><span class="vt" aria-hidden="true"> Code Fauna</span></a>
+  <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="40" height="40"><span>Firefly<b>.ino</b></span></a>
+  <nav class="menu" aria-label="Principal"><a href="../../">Jogar</a><a href="../../aulas/">Aulas</a><a href="../../ementa/">Ementa</a></nav>
+</div></header>
+<main id="conteudo" class="envelope pagina">
+<figure class="palco aula-palco"><img src="../../img/palco-3.webp" alt="" width="1280" height="600"><img class="aula-ff" src="../../img/firefly-voo.svg" alt="" width="560" height="340"></figure>
+<p class="etiqueta-kicker">Ato III · Mata · Mundo 11 de 18</p>
+<h1>Mundo 11 · Tela</h1>
+<p class="lead">LCD e OLED: mostrar a informação certa, no lugar certo, sem piscar.</p>
+<p>Aula de leitura do Mundo 11 do Firefly.ino, curso grátis de eletrônica e Arduino. No jogo, cada ideia vira exercício com circuito simulado, dicas e retorno na hora.</p>
+<p class="acoes"><a class="btn btn-luz" href="../../#/mundo/11">Jogar o Mundo 11</a> <a class="btn btn-papel" href="../">Todas as aulas</a></p>
+<section class="papel aula-licao" id="licao-11-1" aria-labelledby="t-11-1">
+  <p class="etiqueta-kicker">Lição 1 · 5 exercícios no jogo</p>
+  <h2 id="t-11-1">LCD de caracteres</h2>
+  <p class="lead">16 colunas, 2 linhas e o cursor.</p>
+  <h3>Uma grade de letras</h3><p>O <strong>LCD 16×2</strong> mostra 2 linhas de 16 caracteres. Com um módulo <strong>I2C</strong> atrás, bastam 4 fios: 5 V, GND, SDA e SCL.</p><p><strong>lcd.setCursor(coluna, linha)</strong> escolhe onde escrever, contando <strong>a partir de 0</strong>. <strong>lcd.print()</strong> escreve dali para a direita.</p><h3>Sobrou letra da conta anterior</h3><p>O LCD só troca o que você escreve por cima. Se antes estava <strong>1023</strong> e agora é <strong>87</strong>, a tela mostra <strong>8723</strong>: os dois últimos dígitos ficaram. Escreva espaços no fim, ou limpe a linha.</p>
+  <h3 class="aula-sub">Palavras novas</h3><dl><dt>LCD 16×2</dt><dd>Tela de 2 linhas com 16 caracteres cada.</dd><dt>setCursor(col, lin)</dt><dd>Posição de escrita, contando de 0.</dd></dl>
+  <h3 class="aula-sub">Regra para o caderno</h3><p>No LCD, posicione com setCursor(coluna, linha) contando de 0 e apague com espaços o que sobrar.</p>
+</section><section class="papel aula-licao" id="licao-11-2" aria-labelledby="t-11-2">
+  <p class="etiqueta-kicker">Lição 2 · 4 exercícios no jogo</p>
+  <h2 id="t-11-2">OLED e interface</h2>
+  <p class="lead">Pixels, memória de tela e atualizar só quando muda.</p>
+  <h3>Desenhar na memória, depois mostrar</h3><p>O <strong>OLED 128×64</strong> acende cada pixel sozinho, sem luz de fundo. A biblioteca desenha numa <strong>memória de tela</strong> (buffer) e só manda para o OLED quando você chama <strong>display()</strong>. Sem display(), nada aparece.</p><p>No barramento I2C, o OLED costuma ter o endereço <strong>0x3C</strong>.</p><h3>Tela que pisca cansa</h3><p>Limpar e redesenhar a tela inteira toda volta do loop faz piscar e gasta tempo. Melhor: <strong>atualizar só quando o valor mudar</strong>, ou a cada meio segundo com millis().</p><pre class="codigo" translate="no"><code>if (temp != tempMostrada) {
+  tela.clearDisplay();
+  tela.setCursor(0, 0);
+  tela.print(temp);
+  tela.display();
+  tempMostrada = temp;
+}</code></pre>
+  <h3 class="aula-sub">Palavras novas</h3><dl><dt>OLED</dt><dd>Tela de pixels que acendem sozinhos; 128×64 é comum.</dd><dt>Memória de tela (buffer)</dt><dd>Onde a biblioteca desenha antes de display().</dd></dl>
+  <h3 class="aula-sub">Regra para o caderno</h3><p>No OLED: limpar, desenhar, display(). E só redesenhe quando o valor mudar.</p>
+</section>
+<nav class="aula-nav" aria-label="Outros mundos"><a href="../movimento/">← Mundo 10 · Movimento</a><a href="../comunicacao/">Mundo 12 · Comunicação →</a></nav>
+</main>
+<footer class="rodape-jogo envelope"><p>Firefly.ino faz parte da <a href="/code-fauna/">Code Fauna</a>. Gratuito e open source. <a href="../../ementa/">Ementa</a> · <a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos</a> · <a href="https://github.com/YUCAVALCANTE/firefly-ino">Código no GitHub</a></p></footer>
+</body>
+</html>

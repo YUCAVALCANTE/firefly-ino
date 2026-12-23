@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://*.goatcounter.com; font-src 'self'; connect-src 'self' https://*.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+<title>Tempo · Aula 08 de Arduino e eletrônica · Firefly.ino</title>
+<meta name="description" content="Mundo 08 do curso grátis de Arduino e eletrônica Firefly.ino: millis() e código que não trava: semáforo, botão e tela ao mesmo tempo.">
+<meta name="theme-color" content="#0b1f15">
+<link rel="canonical" href="https://yucavalcante.com/firefly-ino/aulas/tempo/">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Tempo · Aula 08 de Arduino e eletrônica · Firefly.ino">
+<meta property="og:description" content="Mundo 08 do curso grátis de Arduino e eletrônica Firefly.ino: millis() e código que não trava: semáforo, botão e tela ao mesmo tempo.">
+<meta property="og:url" content="https://yucavalcante.com/firefly-ino/aulas/tempo/">
+<meta property="og:image" content="https://yucavalcante.com/firefly-ino/img/og.png">
+<link rel="stylesheet" href="../../css/jogo.css?v=1">
+<script src="/code-fauna/js/medicao.js" defer></script>
+</head>
+<body class="aula-estatica">
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="topo"><div class="envelope topo-linha">
+  <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt;</span><span class="vt" aria-hidden="true"> Code Fauna</span></a>
+  <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="40" height="40"><span>Firefly<b>.ino</b></span></a>
+  <nav class="menu" aria-label="Principal"><a href="../../">Jogar</a><a href="../../aulas/">Aulas</a><a href="../../ementa/">Ementa</a></nav>
+</div></header>
+<main id="conteudo" class="envelope pagina">
+<figure class="palco aula-palco"><img src="../../img/palco-2.webp" alt="" width="1280" height="600"><img class="aula-ff" src="../../img/firefly-voo.svg" alt="" width="560" height="340"></figure>
+<p class="etiqueta-kicker">Ato II · Riacho · Mundo 08 de 18</p>
+<h1>Mundo 08 · Tempo</h1>
+<p class="lead">millis() e código que não trava: semáforo, botão e tela ao mesmo tempo.</p>
+<p>Aula de leitura do Mundo 08 do Firefly.ino, curso grátis de eletrônica e Arduino. No jogo, cada ideia vira exercício com circuito simulado, dicas e retorno na hora.</p>
+<p class="acoes"><a class="btn btn-luz" href="../../#/mundo/8">Jogar o Mundo 08</a> <a class="btn btn-papel" href="../">Todas as aulas</a></p>
+<section class="papel aula-licao" id="licao-08-1" aria-labelledby="t-08-1">
+  <p class="etiqueta-kicker">Lição 1 · 4 exercícios no jogo</p>
+  <h2 id="t-08-1">O problema do delay</h2>
+  <p class="lead">Por que delay() trava tudo e como millis() resolve.</p>
+  <h3>Enquanto espera, a placa não escuta</h3><p><strong>delay(1000)</strong> congela a placa por um segundo: ela não lê botão, não atualiza tela, não faz mais nada. Se alguém apertar o botão nesse meio tempo, o aperto se perde.</p><p>Na linha do tempo, os blocos vermelhos são a placa travada. O aperto aos 300 ms cai bem no meio de um.</p><h3>Olhar o relógio em vez de dormir</h3><p><strong>millis()</strong> diz há quantos milissegundos a placa ligou. Em vez de esperar, o loop <strong>confere o relógio</strong>: se já passou o intervalo desde a última vez, faz a tarefa e anota a hora. Senão, segue adiante e cuida do resto.</p><pre class="codigo" translate="no"><code>unsigned long antes = 0;
+bool aceso = false;
+
+void loop() {
+  if (millis() - antes &gt;= 500) {   // já deu meio segundo?
+    antes = millis();
+    aceso = !aceso;
+    digitalWrite(13, aceso);
+  }
+  lerBotao();   // roda em toda volta, sem travar
+}</code></pre>
+  <h3 class="aula-sub">Palavras novas</h3><dl><dt>millis()</dt><dd>Milissegundos desde que a placa ligou (unsigned long).</dd><dt>Código não bloqueante</dt><dd>Confere o relógio em vez de esperar, e segue cuidando do resto.</dd><dt>delay()</dt><dd>Espera parada: a placa não faz mais nada.</dd></dl>
+  <h3 class="aula-sub">Regra para o caderno</h3><p>Sem travar: if (millis() − antes &gt;= intervalo) { antes = millis(); tarefa(); }</p>
+</section><section class="papel aula-licao" id="licao-08-2" aria-labelledby="t-08-2">
+  <p class="etiqueta-kicker">Lição 2 · 4 exercícios no jogo</p>
+  <h2 id="t-08-2">Semáforo sem travar</h2>
+  <p class="lead">Estados e tempos com millis(): duas tarefas ao mesmo tempo.</p>
+  <h3>Um semáforo é uma sequência de estados</h3><p>O semáforo da trilha tem três <strong>estados</strong>: VERDE, AMARELO e VERMELHO. Cada um dura um tempo e passa para o próximo. Guardamos o estado atual numa variável e a hora em que ele começou.</p><h3>Duas tarefas, um loop</h3><p>Com millis(), o mesmo loop cuida do semáforo <strong>e</strong> do botão de pedestre. Cada tarefa olha o próprio relógio; nenhuma espera parada.</p><pre class="codigo" translate="no"><code>void loop() {
+  if (estado == VERDE &amp;&amp; millis() - inicio &gt;= 5000) {
+    estado = AMARELO;
+    inicio = millis();
+  }
+  // ... AMARELO → VERMELHO → VERDE
+  if (digitalRead(BOTAO) == LOW) pedido = true;   // sempre atento
+}</code></pre>
+  <h3 class="aula-sub">Palavras novas</h3><dl><dt>Estado</dt><dd>Em que fase o sistema está agora.</dd><dt>Transição</dt><dd>Mudança de um estado para outro, por tempo ou evento.</dd><dt>Multitarefa cooperativa</dt><dd>Várias tarefas no mesmo loop, cada uma olhando seu relógio.</dd></dl>
+  <h3 class="aula-sub">Regra para o caderno</h3><p>Guarde o estado e a hora em que ele começou; troque quando millis() − inicio passar do tempo. Nada de delay.</p>
+</section>
+<nav class="aula-nav" aria-label="Outros mundos"><a href="../logica/">← Mundo 07 · Lógica</a><a href="../sensores/">Mundo 09 · Sensores →</a></nav>
+</main>
+<footer class="rodape-jogo envelope"><p>Firefly.ino faz parte da <a href="/code-fauna/">Code Fauna</a>. Gratuito e open source. <a href="../../ementa/">Ementa</a> · <a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos</a> · <a href="https://github.com/YUCAVALCANTE/firefly-ino">Código no GitHub</a></p></footer>
+</body>
+</html>

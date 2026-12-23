@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://*.goatcounter.com; font-src 'self'; connect-src 'self' https://*.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+<title>Movimento · Aula 10 de Arduino e eletrônica · Firefly.ino</title>
+<meta name="description" content="Mundo 10 do curso grátis de Arduino e eletrônica Firefly.ino: Motores, drivers, ponte H e servos: dar força sem queimar o pino.">
+<meta name="theme-color" content="#0b1f15">
+<link rel="canonical" href="https://yucavalcante.com/firefly-ino/aulas/movimento/">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Movimento · Aula 10 de Arduino e eletrônica · Firefly.ino">
+<meta property="og:description" content="Mundo 10 do curso grátis de Arduino e eletrônica Firefly.ino: Motores, drivers, ponte H e servos: dar força sem queimar o pino.">
+<meta property="og:url" content="https://yucavalcante.com/firefly-ino/aulas/movimento/">
+<meta property="og:image" content="https://yucavalcante.com/firefly-ino/img/og.png">
+<link rel="stylesheet" href="../../css/jogo.css?v=1">
+<script src="/code-fauna/js/medicao.js" defer></script>
+</head>
+<body class="aula-estatica">
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="topo"><div class="envelope topo-linha">
+  <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt;</span><span class="vt" aria-hidden="true"> Code Fauna</span></a>
+  <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="40" height="40"><span>Firefly<b>.ino</b></span></a>
+  <nav class="menu" aria-label="Principal"><a href="../../">Jogar</a><a href="../../aulas/">Aulas</a><a href="../../ementa/">Ementa</a></nav>
+</div></header>
+<main id="conteudo" class="envelope pagina">
+<figure class="palco aula-palco"><img src="../../img/palco-3.webp" alt="" width="1280" height="600"><img class="aula-ff" src="../../img/firefly-voo.svg" alt="" width="560" height="340"></figure>
+<p class="etiqueta-kicker">Ato III · Mata · Mundo 10 de 18</p>
+<h1>Mundo 10 · Movimento</h1>
+<p class="lead">Motores, drivers, ponte H e servos: dar força sem queimar o pino.</p>
+<p>Aula de leitura do Mundo 10 do Firefly.ino, curso grátis de eletrônica e Arduino. No jogo, cada ideia vira exercício com circuito simulado, dicas e retorno na hora.</p>
+<p class="acoes"><a class="btn btn-luz" href="../../#/mundo/10">Jogar o Mundo 10</a> <a class="btn btn-papel" href="../">Todas as aulas</a></p>
+<section class="papel aula-licao" id="licao-10-1" aria-labelledby="t-10-1">
+  <p class="etiqueta-kicker">Lição 1 · 4 exercícios no jogo</p>
+  <h2 id="t-10-1">Nunca direto no pino</h2>
+  <p class="lead">Corrente de motor, transistor como chave e o diodo de proteção.</p>
+  <h3>O pino é um fio fino</h3><p>Um pino do Uno fornece uns <strong>20 mA</strong>. Um motorzinho DC puxa <strong>centenas de mA</strong> ao partir. Ligado direto no pino, ele não gira direito e ainda pode danificar a placa.</p><p>A solução é um <strong>transistor</strong> (ou um <strong>driver</strong>) como chave: o pino só dá o sinal; a corrente forte vem de outra fonte e passa pelo transistor.</p><h3>O motor devolve um tranco</h3><p>Ao desligar, a bobina do motor solta um pico de tensão ao contrário. O <strong>diodo de roda livre</strong>, ligado em paralelo com o motor e ao contrário, dá um caminho para esse pico e protege o transistor.</p><p>Regra de ouro: as fontes podem ser separadas, mas o <strong>GND é comum</strong> a todas.</p>
+  <h3 class="aula-sub">Palavras novas</h3><dl><dt>Transistor como chave</dt><dd>Pino comanda; a corrente forte passa pelo transistor.</dd><dt>Diodo de roda livre</dt><dd>Diodo invertido junto da bobina para absorver o pico ao desligar.</dd><dt>GND comum</dt><dd>Todas as fontes ligadas pelo mesmo terra.</dd></dl>
+  <h3 class="aula-sub">Regra para o caderno</h3><p>Carga forte nunca no pino: transistor ou driver, fonte própria, diodo na bobina e GND comum.</p>
+</section><section class="papel aula-licao" id="licao-10-2" aria-labelledby="t-10-2">
+  <p class="etiqueta-kicker">Lição 2 · 4 exercícios no jogo</p>
+  <h2 id="t-10-2">Ponte H e direção</h2>
+  <p class="lead">Girar para os dois lados e controlar a velocidade.</p>
+  <h3>A ponte H inverte o motor</h3><p>A <strong>ponte H</strong> tem quatro chaves em volta do motor. Fechando um par, a corrente passa num sentido; fechando o outro, passa ao contrário e o motor <strong>gira para o outro lado</strong>. Drivers como o L298N ou o TB6612 já trazem a ponte pronta.</p><p>Dois pinos (<strong>IN1</strong> e <strong>IN2</strong>) dizem a direção; um pino PWM (<strong>EN</strong>) diz a velocidade.</p><h3>Tabela do driver</h3><p>IN1 HIGH e IN2 LOW: frente. IN1 LOW e IN2 HIGH: ré. Os dois iguais: o motor para. E <strong>analogWrite(EN, valor)</strong> regula a força de 0 a 255.</p><pre class="codigo" translate="no"><code>void frente(int velocidade) {
+  digitalWrite(IN1, HIGH);
+  digitalWrite(IN2, LOW);
+  analogWrite(EN, velocidade);
+}</code></pre>
+  <h3 class="aula-sub">Palavras novas</h3><dl><dt>Ponte H</dt><dd>Quatro chaves que invertem a corrente no motor.</dd><dt>IN1/IN2 e EN</dt><dd>Direção pelos dois pinos; velocidade pelo PWM no EN.</dd></dl>
+  <h3 class="aula-sub">Regra para o caderno</h3><p>Direção = IN1/IN2 opostos; velocidade = PWM no EN; motor e servo com fonte própria e GND comum.</p>
+</section>
+<nav class="aula-nav" aria-label="Outros mundos"><a href="../sensores/">← Mundo 09 · Sensores</a><a href="../tela/">Mundo 11 · Tela →</a></nav>
+</main>
+<footer class="rodape-jogo envelope"><p>Firefly.ino faz parte da <a href="/code-fauna/">Code Fauna</a>. Gratuito e open source. <a href="../../ementa/">Ementa</a> · <a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos</a> · <a href="https://github.com/YUCAVALCANTE/firefly-ino">Código no GitHub</a></p></footer>
+</body>
+</html>

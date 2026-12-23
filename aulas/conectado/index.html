@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://*.goatcounter.com; font-src 'self'; connect-src 'self' https://*.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+<title>Conectado · Aula 15 de Arduino e eletrônica · Firefly.ino</title>
+<meta name="description" content="Mundo 15 do curso grátis de Arduino e eletrônica Firefly.ino: ESP32, Wi-Fi e MQTT: medir aqui e ver no celular, sem vazar senha.">
+<meta name="theme-color" content="#0b1f15">
+<link rel="canonical" href="https://yucavalcante.com/firefly-ino/aulas/conectado/">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Conectado · Aula 15 de Arduino e eletrônica · Firefly.ino">
+<meta property="og:description" content="Mundo 15 do curso grátis de Arduino e eletrônica Firefly.ino: ESP32, Wi-Fi e MQTT: medir aqui e ver no celular, sem vazar senha.">
+<meta property="og:url" content="https://yucavalcante.com/firefly-ino/aulas/conectado/">
+<meta property="og:image" content="https://yucavalcante.com/firefly-ino/img/og.png">
+<link rel="stylesheet" href="../../css/jogo.css?v=1">
+<script src="/code-fauna/js/medicao.js" defer></script>
+</head>
+<body class="aula-estatica">
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="topo"><div class="envelope topo-linha">
+  <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt;</span><span class="vt" aria-hidden="true"> Code Fauna</span></a>
+  <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="40" height="40"><span>Firefly<b>.ino</b></span></a>
+  <nav class="menu" aria-label="Principal"><a href="../../">Jogar</a><a href="../../aulas/">Aulas</a><a href="../../ementa/">Ementa</a></nav>
+</div></header>
+<main id="conteudo" class="envelope pagina">
+<figure class="palco aula-palco"><img src="../../img/palco-4.webp" alt="" width="1280" height="600"><img class="aula-ff" src="../../img/firefly-voo.svg" alt="" width="560" height="340"></figure>
+<p class="etiqueta-kicker">Ato IV · Torre · Mundo 15 de 18</p>
+<h1>Mundo 15 · Conectado</h1>
+<p class="lead">ESP32, Wi-Fi e MQTT: medir aqui e ver no celular, sem vazar senha.</p>
+<p>Aula de leitura do Mundo 15 do Firefly.ino, curso grátis de eletrônica e Arduino. No jogo, cada ideia vira exercício com circuito simulado, dicas e retorno na hora.</p>
+<p class="acoes"><a class="btn btn-luz" href="../../#/mundo/15">Jogar o Mundo 15</a> <a class="btn btn-papel" href="../">Todas as aulas</a></p>
+<section class="papel aula-licao" id="licao-15-1" aria-labelledby="t-15-1">
+  <p class="etiqueta-kicker">Lição 1 · 5 exercícios no jogo</p>
+  <h2 id="t-15-1">ESP32 e Wi-Fi</h2>
+  <p class="lead">3,3 V, segredos fora do código e reconexão.</p>
+  <h3>Uma placa que fala Wi-Fi</h3><p>O <strong>ESP32</strong> programa igual ao Arduino, mas tem <strong>Wi-Fi e Bluetooth</strong>, dois núcleos e mais memória. Cuidado: os pinos trabalham em <strong>3,3 V</strong>. Um sensor que manda 5 V precisa de um <strong>divisor</strong> ou conversor de nível.</p><h3>Senha não vai para o GitHub</h3><p>O nome e a senha do Wi-Fi ficam num arquivo separado, como <strong>segredos.h</strong>, que entra no <strong>.gitignore</strong>. Assim você publica o projeto sem publicar a senha de casa.</p><p>E o Wi-Fi cai às vezes: o código precisa <strong>tentar reconectar sem travar</strong> o resto.</p><pre class="codigo" translate="no"><code>#include &quot;segredos.h&quot;   // REDE e SENHA, fora do Git
+
+void loop() {
+  if (WiFi.status() != WL_CONNECTED &amp;&amp; millis() - ultimaTentativa &gt; 5000) {
+    WiFi.reconnect();
+    ultimaTentativa = millis();
+  }
+  // o resto continua rodando
+}</code></pre>
+  <h3 class="aula-sub">Palavras novas</h3><dl><dt>ESP32</dt><dd>Placa com Wi-Fi e Bluetooth; pinos em 3,3 V.</dd><dt>Segredo</dt><dd>Senha ou chave que fica fora do repositório (.gitignore).</dd></dl>
+  <h3 class="aula-sub">Regra para o caderno</h3><p>ESP32: 3,3 V nos pinos, segredos fora do Git e reconexão sem travar.</p>
+</section><section class="papel aula-licao" id="licao-15-2" aria-labelledby="t-15-2">
+  <p class="etiqueta-kicker">Lição 2 · 5 exercícios no jogo</p>
+  <h2 id="t-15-2">MQTT</h2>
+  <p class="lead">Publicar, assinar e o broker no meio.</p>
+  <h3>Um correio de mensagens</h3><p>No <strong>MQTT</strong>, a placa <strong>publica</strong> mensagens num <strong>tópico</strong>, como <strong>casa/sala/temperatura</strong>. Um servidor, o <strong>broker</strong>, entrega para quem <strong>assinou</strong> aquele tópico: um painel, um celular, outra placa. Quem publica não precisa conhecer quem lê.</p><h3>Coringas nos tópicos</h3><p>Ao assinar, <strong>+</strong> vale um nível: <strong>casa/+/temperatura</strong> pega a sala e o quarto. <strong>#</strong> vale todos os níveis abaixo: <strong>casa/#</strong> pega tudo da casa. Para publicar, o tópico é sempre exato.</p><pre class="codigo" translate="no"><code>cliente.subscribe(&quot;casa/+/temperatura&quot;);
+cliente.publish(&quot;casa/sala/temperatura&quot;, &quot;24.5&quot;);</code></pre>
+  <h3 class="aula-sub">Palavras novas</h3><dl><dt>MQTT</dt><dd>Protocolo leve de publicar e assinar por tópicos.</dd><dt>Broker</dt><dd>Servidor que recebe e entrega as mensagens.</dd><dt>Tópico</dt><dd>Endereço da mensagem, em níveis: casa/sala/temperatura.</dd></dl>
+  <h3 class="aula-sub">Regra para o caderno</h3><p>MQTT: publique em tópico exato; assine com + (um nível) ou # (tudo abaixo); o broker entrega.</p>
+</section>
+<nav class="aula-nav" aria-label="Outros mundos"><a href="../robotica/">← Mundo 14 · Robótica</a><a href="../embarcado/">Mundo 16 · Embarcado →</a></nav>
+</main>
+<footer class="rodape-jogo envelope"><p>Firefly.ino faz parte da <a href="/code-fauna/">Code Fauna</a>. Gratuito e open source. <a href="../../ementa/">Ementa</a> · <a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos</a> · <a href="https://github.com/YUCAVALCANTE/firefly-ino">Código no GitHub</a></p></footer>
+</body>
+</html>

@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://*.goatcounter.com; font-src 'self'; connect-src 'self' https://*.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+<title>Sinais · Aula 04 de Arduino e eletrônica · Firefly.ino</title>
+<meta name="description" content="Mundo 04 do curso grátis de Arduino e eletrônica Firefly.ino: Entradas e saídas digitais: ler botões sem flutuar e contar cada aperto uma vez.">
+<meta name="theme-color" content="#0b1f15">
+<link rel="canonical" href="https://yucavalcante.com/firefly-ino/aulas/sinais/">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Sinais · Aula 04 de Arduino e eletrônica · Firefly.ino">
+<meta property="og:description" content="Mundo 04 do curso grátis de Arduino e eletrônica Firefly.ino: Entradas e saídas digitais: ler botões sem flutuar e contar cada aperto uma vez.">
+<meta property="og:url" content="https://yucavalcante.com/firefly-ino/aulas/sinais/">
+<meta property="og:image" content="https://yucavalcante.com/firefly-ino/img/og.png">
+<link rel="stylesheet" href="../../css/jogo.css?v=1">
+<script src="/code-fauna/js/medicao.js" defer></script>
+</head>
+<body class="aula-estatica">
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="topo"><div class="envelope topo-linha">
+  <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt;</span><span class="vt" aria-hidden="true"> Code Fauna</span></a>
+  <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="40" height="40"><span>Firefly<b>.ino</b></span></a>
+  <nav class="menu" aria-label="Principal"><a href="../../">Jogar</a><a href="../../aulas/">Aulas</a><a href="../../ementa/">Ementa</a></nav>
+</div></header>
+<main id="conteudo" class="envelope pagina">
+<figure class="palco aula-palco"><img src="../../img/palco-2.webp" alt="" width="1280" height="600"><img class="aula-ff" src="../../img/firefly-voo.svg" alt="" width="560" height="340"></figure>
+<p class="etiqueta-kicker">Ato II · Riacho · Mundo 04 de 18</p>
+<h1>Mundo 04 · Sinais</h1>
+<p class="lead">Entradas e saídas digitais: ler botões sem flutuar e contar cada aperto uma vez.</p>
+<p>Aula de leitura do Mundo 04 do Firefly.ino, curso grátis de eletrônica e Arduino. No jogo, cada ideia vira exercício com circuito simulado, dicas e retorno na hora.</p>
+<p class="acoes"><a class="btn btn-luz" href="../../#/mundo/4">Jogar o Mundo 04</a> <a class="btn btn-papel" href="../">Todas as aulas</a></p>
+<section class="papel aula-licao" id="licao-04-1" aria-labelledby="t-04-1">
+  <p class="etiqueta-kicker">Lição 1 · 4 exercícios no jogo</p>
+  <h2 id="t-04-1">Ler um botão</h2>
+  <p class="lead">digitalRead, pino flutuante e INPUT_PULLUP.</p>
+  <h3>O pino também escuta</h3><p>Um pino em <strong>INPUT</strong> mede a tensão e responde com <strong>digitalRead()</strong>: perto de 5 V vira <strong>HIGH</strong>, perto de 0 V vira <strong>LOW</strong>. Num ESP32, o alto é 3,3 V.</p><p>Ligando um botão entre o pino e o GND, apertar puxa o pino para 0 V. Mas e solto? O pino fica <strong>flutuando</strong>, sem ninguém dizendo a tensão dele, e lê HIGH e LOW ao acaso.</p><h3>O resistor de pull-up</h3><p>A solução é um resistor que puxa o pino para 5 V quando o botão está solto: o <strong>pull-up</strong>. Apertar liga o pino direto ao GND e ele lê LOW.</p><p>O Arduino tem esse resistor dentro do chip. Basta <strong>pinMode(2, INPUT_PULLUP)</strong>. Só lembre que a lógica fica invertida: <strong>apertado = LOW</strong>.</p>
+  <h3 class="aula-sub">Palavras novas</h3><dl><dt>digitalRead()</dt><dd>Lê HIGH ou LOW num pino de entrada.</dd><dt>Pino flutuante</dt><dd>Entrada sem tensão definida: lê ao acaso.</dd><dt>Pull-up</dt><dd>Resistor que puxa a entrada para o alto; com ele, apertado = LOW.</dd></dl>
+  <h3 class="aula-sub">Regra para o caderno</h3><p>Toda entrada precisa de um estado definido: use INPUT_PULLUP e trate apertado como LOW.</p>
+</section><section class="papel aula-licao" id="licao-04-2" aria-labelledby="t-04-2">
+  <p class="etiqueta-kicker">Lição 2 · 4 exercícios no jogo</p>
+  <h2 id="t-04-2">Quique e bordas</h2>
+  <p class="lead">O botão que quica e como contar um aperto uma vez só.</p>
+  <h3>O contato quica</h3><p>Os contatos de metal do botão <strong>quicam</strong> por alguns milissegundos ao fechar e abrir. Para a placa, que lê milhares de vezes por segundo, um aperto parece vários.</p><p>No osciloscópio dá para ver: o sinal pula entre HIGH e LOW antes de assentar.</p><h3>Contar a borda, não o nível</h3><p>Para contar apertos, compare a leitura de agora com a anterior: o aperto é a <strong>borda</strong> em que muda de HIGH para LOW. Depois, ignore mudanças pelos próximos ~30 ms: isso é o <strong>debounce</strong>.</p><pre class="codigo" translate="no"><code>int anterior = HIGH;
+
+void loop() {
+  int agora = digitalRead(2);
+  if (anterior == HIGH &amp;&amp; agora == LOW) {
+    apertos++;          // borda de descida
+    delay(30);          // espera o quique passar
+  }
+  anterior = agora;
+}</code></pre>
+  <h3 class="aula-sub">Palavras novas</h3><dl><dt>Quique (bounce)</dt><dd>Contato que pula entre aberto e fechado por alguns ms.</dd><dt>Borda</dt><dd>O instante em que o sinal muda de nível.</dd><dt>Debounce</dt><dd>Ignorar mudanças logo depois de uma borda.</dd></dl>
+  <h3 class="aula-sub">Regra para o caderno</h3><p>Para contar apertos: detecte a borda (HIGH → LOW) e ignore o quique por uns 30 ms.</p>
+</section>
+<nav class="aula-nav" aria-label="Outros mundos"><a href="../primeira-luz/">← Mundo 03 · Primeira Luz</a><a href="../analogico/">Mundo 05 · Analógico →</a></nav>
+</main>
+<footer class="rodape-jogo envelope"><p>Firefly.ino faz parte da <a href="/code-fauna/">Code Fauna</a>. Gratuito e open source. <a href="../../ementa/">Ementa</a> · <a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos</a> · <a href="https://github.com/YUCAVALCANTE/firefly-ino">Código no GitHub</a></p></footer>
+</body>
+</html>

@@ -1,0 +1,48 @@
+name: Testes
+
+# Roda a cada envio e a cada pull request. O job "conteudo" é o check obrigatório da proteção da main.
+# Confere se o conteúdo, as páginas geradas e a ementa estão em dia, a sintaxe do JavaScript, o simulador
+# de circuitos, a biblioteca de login, joga as 36 lições de ponta a ponta e roda a auditoria de
+# acessibilidade (axe, WCAG 2.2 AA) no computador, no celular e em 320 px.
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  conteudo:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
+      - name: Lições geradas a partir de ferramentas/conteudo (e cada laboratório conferido no simulador)
+        run: python3 ferramentas/gerar_conteudo.py --conferir
+      - name: Páginas de aula, texto para buscadores e sitemap
+        run: python3 ferramentas/gerar_paginas.py --conferir
+      - name: Ementa em dia com ementa/conteudo
+        run: python3 ementa/scripts/gerar.py --conferir
+      - name: Sintaxe do JavaScript
+        run: for f in js/jogo/*.js testes/*.mjs; do node --check "$f"; done
+      - name: Manifest e ruleset são JSON válido
+        run: |
+          python3 -m json.tool manifest.webmanifest > /dev/null
+          python3 -m json.tool docs/github/ruleset-firefly-ino.json > /dev/null
+      - name: Simulador de circuitos
+        run: node testes/sim.mjs
+      - name: Contador comum da Code Fauna (cópia vazia para os testes locais)
+        # As páginas carregam /code-fauna/js/medicao.js, servido pelo hub em produção.
+        run: mkdir -p code-fauna/js && printf '// vazio nos testes\n' > code-fauna/js/medicao.js
+      - name: Jogo no navegador
+        run: |
+          npm install --no-save --no-audit --no-fund playwright@1.66.0 axe-core@4
+          npx playwright install --with-deps chromium
+          python3 -m http.server 8765 >/dev/null 2>&1 &
+          sleep 1
+          node testes/conta.mjs http://localhost:8765/
+          node testes/jogo.mjs http://localhost:8765/
+          node testes/acessibilidade.mjs http://localhost:8765/

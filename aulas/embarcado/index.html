@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://*.goatcounter.com; font-src 'self'; connect-src 'self' https://*.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+<title>Embarcado · Aula 16 de Arduino e eletrônica · Firefly.ino</title>
+<meta name="description" content="Mundo 16 do curso grátis de Arduino e eletrônica Firefly.ino: Interrupções e máquinas de estados: firmware que responde na hora e não vira bagunça.">
+<meta name="theme-color" content="#0b1f15">
+<link rel="canonical" href="https://yucavalcante.com/firefly-ino/aulas/embarcado/">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Embarcado · Aula 16 de Arduino e eletrônica · Firefly.ino">
+<meta property="og:description" content="Mundo 16 do curso grátis de Arduino e eletrônica Firefly.ino: Interrupções e máquinas de estados: firmware que responde na hora e não vira bagunça.">
+<meta property="og:url" content="https://yucavalcante.com/firefly-ino/aulas/embarcado/">
+<meta property="og:image" content="https://yucavalcante.com/firefly-ino/img/og.png">
+<link rel="stylesheet" href="../../css/jogo.css?v=1">
+<script src="/code-fauna/js/medicao.js" defer></script>
+</head>
+<body class="aula-estatica">
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="topo"><div class="envelope topo-linha">
+  <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt;</span><span class="vt" aria-hidden="true"> Code Fauna</span></a>
+  <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="40" height="40"><span>Firefly<b>.ino</b></span></a>
+  <nav class="menu" aria-label="Principal"><a href="../../">Jogar</a><a href="../../aulas/">Aulas</a><a href="../../ementa/">Ementa</a></nav>
+</div></header>
+<main id="conteudo" class="envelope pagina">
+<figure class="palco aula-palco"><img src="../../img/palco-4.webp" alt="" width="1280" height="600"><img class="aula-ff" src="../../img/firefly-voo.svg" alt="" width="560" height="340"></figure>
+<p class="etiqueta-kicker">Ato IV · Torre · Mundo 16 de 18</p>
+<h1>Mundo 16 · Embarcado</h1>
+<p class="lead">Interrupções e máquinas de estados: firmware que responde na hora e não vira bagunça.</p>
+<p>Aula de leitura do Mundo 16 do Firefly.ino, curso grátis de eletrônica e Arduino. No jogo, cada ideia vira exercício com circuito simulado, dicas e retorno na hora.</p>
+<p class="acoes"><a class="btn btn-luz" href="../../#/mundo/16">Jogar o Mundo 16</a> <a class="btn btn-papel" href="../">Todas as aulas</a></p>
+<section class="papel aula-licao" id="licao-16-1" aria-labelledby="t-16-1">
+  <p class="etiqueta-kicker">Lição 1 · 5 exercícios no jogo</p>
+  <h2 id="t-16-1">Interrupções</h2>
+  <p class="lead">Responder na hora, com uma rotina curtinha.</p>
+  <h3>A placa para tudo e atende</h3><p>Uma <strong>interrupção</strong> faz a placa pausar o loop no meio, rodar uma função curta, a <strong>ISR</strong>, e voltar de onde parou. Serve para eventos rápidos que não podem ser perdidos: pulsos de um sensor de chuva, um encoder de roda.</p><p>No Uno, os pinos 2 e 3 têm interrupção: <strong>attachInterrupt(digitalPinToInterrupt(2), contar, FALLING)</strong>.</p><h3>Regras da ISR</h3><p>A ISR é <strong>curta</strong>: anota e sai. Nada de <strong>delay</strong>, nada de <strong>Serial</strong>. A variável que a ISR muda e o loop lê é <strong>volatile</strong>, para o compilador sempre buscar o valor atual.</p><pre class="codigo" translate="no"><code>volatile unsigned long pulsos = 0;
+
+void contar() {      // ISR: curtinha
+  pulsos++;
+}
+
+void setup() {
+  attachInterrupt(digitalPinToInterrupt(2), contar, FALLING);
+}</code></pre>
+  <h3 class="aula-sub">Palavras novas</h3><dl><dt>Interrupção</dt><dd>Pausa o loop para atender um evento na hora.</dd><dt>ISR</dt><dd>A função curta que atende a interrupção.</dd><dt>volatile</dt><dd>Avisa que a variável muda fora do fluxo normal.</dd></dl>
+  <h3 class="aula-sub">Regra para o caderno</h3><p>Evento rápido → interrupção. ISR curta, sem delay nem Serial, com variável volatile.</p>
+</section><section class="papel aula-licao" id="licao-16-2" aria-labelledby="t-16-2">
+  <p class="etiqueta-kicker">Lição 2 · 5 exercícios no jogo</p>
+  <h2 id="t-16-2">Máquina de estados</h2>
+  <p class="lead">enum, switch e um modo de cada vez.</p>
+  <h3>Um modo de cada vez</h3><p>Projeto grande vira bagunça de if. A <strong>máquina de estados</strong> organiza: o sistema está sempre em <strong>um estado</strong> (ESPERA, MEDINDO, REGANDO, ERRO) e <strong>eventos</strong> levam de um estado a outro. Cada seta tem uma condição clara.</p><h3>enum + switch</h3><p>Em C++, os estados viram um <strong>enum</strong> e o loop faz um <strong>switch</strong> no estado atual. Cada caso faz seu trabalho e decide se troca de estado. Nada trava: cada volta do loop é rápida.</p><pre class="codigo" translate="no"><code>enum Estado { ESPERA, MEDINDO, REGANDO, ERRO };
+Estado estado = ESPERA;
+
+void loop() {
+  switch (estado) {
+    case ESPERA:
+      if (millis() - ultima &gt; 600000) estado = MEDINDO;
+      break;
+    case MEDINDO:
+      estado = (umidade &lt; 30) ? REGANDO : ESPERA;
+      break;
+    // ...
+  }
+}</code></pre>
+  <h3 class="aula-sub">Palavras novas</h3><dl><dt>Máquina de estados</dt><dd>Um estado por vez, eventos levam de um a outro.</dd><dt>enum</dt><dd>Lista de nomes para os estados.</dd><dt>switch/case</dt><dd>Escolhe o trecho do estado atual.</dd></dl>
+  <h3 class="aula-sub">Regra para o caderno</h3><p>Desenhe estados e setas; no código, enum + switch, cada case curto e sem delay.</p>
+</section>
+<nav class="aula-nav" aria-label="Outros mundos"><a href="../conectado/">← Mundo 15 · Conectado</a><a href="../inteligentes/">Mundo 17 · Dispositivos Inteligentes →</a></nav>
+</main>
+<footer class="rodape-jogo envelope"><p>Firefly.ino faz parte da <a href="/code-fauna/">Code Fauna</a>. Gratuito e open source. <a href="../../ementa/">Ementa</a> · <a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos</a> · <a href="https://github.com/YUCAVALCANTE/firefly-ino">Código no GitHub</a></p></footer>
+</body>
+</html>

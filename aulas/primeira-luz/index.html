@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://*.goatcounter.com; font-src 'self'; connect-src 'self' https://*.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+<title>Primeira Luz · Aula 03 de Arduino e eletrônica · Firefly.ino</title>
+<meta name="description" content="Mundo 03 do curso grátis de Arduino e eletrônica Firefly.ino: A placa Arduino, o sketch, setup() e loop(): o primeiro LED que você programa.">
+<meta name="theme-color" content="#0b1f15">
+<link rel="canonical" href="https://yucavalcante.com/firefly-ino/aulas/primeira-luz/">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Primeira Luz · Aula 03 de Arduino e eletrônica · Firefly.ino">
+<meta property="og:description" content="Mundo 03 do curso grátis de Arduino e eletrônica Firefly.ino: A placa Arduino, o sketch, setup() e loop(): o primeiro LED que você programa.">
+<meta property="og:url" content="https://yucavalcante.com/firefly-ino/aulas/primeira-luz/">
+<meta property="og:image" content="https://yucavalcante.com/firefly-ino/img/og.png">
+<link rel="stylesheet" href="../../css/jogo.css?v=1">
+<script src="/code-fauna/js/medicao.js" defer></script>
+</head>
+<body class="aula-estatica">
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="topo"><div class="envelope topo-linha">
+  <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt;</span><span class="vt" aria-hidden="true"> Code Fauna</span></a>
+  <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="40" height="40"><span>Firefly<b>.ino</b></span></a>
+  <nav class="menu" aria-label="Principal"><a href="../../">Jogar</a><a href="../../aulas/">Aulas</a><a href="../../ementa/">Ementa</a></nav>
+</div></header>
+<main id="conteudo" class="envelope pagina">
+<figure class="palco aula-palco"><img src="../../img/palco-1.webp" alt="" width="1280" height="600"><img class="aula-ff" src="../../img/firefly-voo.svg" alt="" width="560" height="340"></figure>
+<p class="etiqueta-kicker">Ato I · Clareira · Mundo 03 de 18</p>
+<h1>Mundo 03 · Primeira Luz</h1>
+<p class="lead">A placa Arduino, o sketch, setup() e loop(): o primeiro LED que você programa.</p>
+<p>Aula de leitura do Mundo 03 do Firefly.ino, curso grátis de eletrônica e Arduino. No jogo, cada ideia vira exercício com circuito simulado, dicas e retorno na hora.</p>
+<p class="acoes"><a class="btn btn-luz" href="../../#/mundo/3">Jogar o Mundo 03</a> <a class="btn btn-papel" href="../">Todas as aulas</a></p>
+<section class="papel aula-licao" id="licao-03-1" aria-labelledby="t-03-1">
+  <p class="etiqueta-kicker">Lição 1 · 4 exercícios no jogo</p>
+  <h2 id="t-03-1">A placa e o sketch</h2>
+  <p class="lead">Microcontrolador, pinos, setup() e loop().</p>
+  <h3>Um computador pequenino que liga pinos</h3><p>O <strong>Arduino Uno</strong> é uma placa com um <strong>microcontrolador</strong> (o chip ATmega328P): um computador pequeno que lê e controla os <strong>pinos</strong>. Cada pino digital pode virar 5 V (<strong>HIGH</strong>) ou 0 V (<strong>LOW</strong>).</p><p>Você escreve o programa, chamado <strong>sketch</strong>, no computador e envia pela USB. A placa guarda o sketch e roda sozinha toda vez que liga. O pino 13 já tem um LED na própria placa, marcado <strong>L</strong>.</p><h3>setup() uma vez, loop() para sempre</h3><p>Todo sketch tem duas partes. <strong>setup()</strong> roda <strong>uma vez</strong>, quando a placa liga: é onde se diz o que cada pino faz. <strong>loop()</strong> roda <strong>de novo e de novo</strong>, enquanto houver energia.</p><p>Este é o famoso <strong>Blink</strong>: acende o LED, espera um segundo, apaga, espera, e repete.</p><pre class="codigo" translate="no"><code>void setup() {
+  pinMode(13, OUTPUT);   // o pino 13 vai mandar energia
+}
+
+void loop() {
+  digitalWrite(13, HIGH); // liga: 5 V no pino
+  delay(1000);            // espera 1000 ms
+  digitalWrite(13, LOW);  // desliga: 0 V
+  delay(1000);
+}</code></pre>
+  <h3 class="aula-sub">Palavras novas</h3><dl><dt>Microcontrolador</dt><dd>Chip que roda o programa e controla os pinos.</dd><dt>Sketch</dt><dd>O programa do Arduino.</dd><dt>setup() e loop()</dt><dd>Uma vez ao ligar; repetido para sempre.</dd><dt>HIGH e LOW</dt><dd>5 V e 0 V num pino digital do Uno.</dd></dl>
+  <h3 class="aula-sub">Regra para o caderno</h3><p>Configure os pinos em setup(); o que precisa se repetir vai em loop().</p>
+</section><section class="papel aula-licao" id="licao-03-2" aria-labelledby="t-03-2">
+  <p class="etiqueta-kicker">Lição 2 · 4 exercícios no jogo</p>
+  <h2 id="t-03-2">Pisca-pisca no seu LED</h2>
+  <p class="lead">delay(), um LED externo e o resistor certo para 5 V.</p>
+  <h3>Um LED de verdade no pino 8</h3><p>Para um LED fora da placa, ligue: <strong>pino → resistor → anodo do LED</strong>, e o <strong>catodo ao GND</strong> (o − da placa). O pino dá 5 V quando está em HIGH.</p><p>Um pino do Uno aguenta uns <strong>20 mA</strong> com folga (40 mA é o limite que não se deve encostar). O resistor protege o LED <strong>e</strong> o pino.</p><h3>delay() conta em milissegundos</h3><p><strong>delay(500)</strong> faz a placa esperar 500 ms, meio segundo, sem fazer mais nada. Um ciclo de pisca é: liga, espera, desliga, espera.</p><pre class="codigo" translate="no"><code>void loop() {
+  digitalWrite(8, HIGH);
+  delay(250);
+  digitalWrite(8, LOW);
+  delay(250);
+}</code></pre>
+  <h3 class="aula-sub">Palavras novas</h3><dl><dt>GND</dt><dd>O terra da placa: o − comum de tudo.</dd><dt>delay(ms)</dt><dd>Pausa a placa pelo tempo pedido, em milissegundos.</dd><dt>Limite do pino</dt><dd>Uns 20 mA com folga num pino do Uno; nunca encostar em 40 mA.</dd></dl>
+  <h3 class="aula-sub">Regra para o caderno</h3><p>LED externo: pino → resistor → anodo; catodo no GND. Com 5 V, 220 Ω dá uns 14 mA.</p>
+</section>
+<nav class="aula-nav" aria-label="Outros mundos"><a href="../circuito/">← Mundo 02 · Circuito</a><a href="../sinais/">Mundo 04 · Sinais →</a></nav>
+</main>
+<footer class="rodape-jogo envelope"><p>Firefly.ino faz parte da <a href="/code-fauna/">Code Fauna</a>. Gratuito e open source. <a href="../../ementa/">Ementa</a> · <a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos</a> · <a href="https://github.com/YUCAVALCANTE/firefly-ino">Código no GitHub</a></p></footer>
+</body>
+</html>

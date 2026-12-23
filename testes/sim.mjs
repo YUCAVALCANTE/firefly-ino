@@ -1,0 +1,32 @@
+// Testes do simulador (node testes/sim.mjs)
+import assert from 'node:assert/strict';
+import * as S from '../js/jogo/sim.js';
+
+const c = S.circuitoLed({ v: 5, r: 220, cor: 'vermelho' });
+assert.equal(c.estado, 'aceso'); assert.ok(Math.abs(c.i - 13.6) < .1);
+assert.equal(S.circuitoLed({ v: 5, r: 0, cor: 'vermelho' }).estado, 'queimado');
+assert.equal(S.circuitoLed({ v: 5, r: 47, cor: 'vermelho' }).estado, 'queimado');
+assert.equal(S.circuitoLed({ v: 5, r: 10000, cor: 'vermelho' }).estado, 'fraco');
+assert.equal(S.circuitoLed({ v: 1.5, r: 100, cor: 'vermelho' }).estado, 'apagado');
+assert.equal(S.circuitoLed({ v: 3, r: 100, cor: 'vermelho', aberto: true }).motivo, 'aberto');
+assert.equal(S.circuitoLed({ v: 3, r: 47, cor: 'vermelho' }).estado, 'aceso');
+assert.equal(S.comercialAcima(150), 150);
+assert.equal(S.comercialAcima(160), 180);
+assert.equal(S.comercialAcima(1.5 / 0.015), 100);
+assert.deepEqual(S.faixas(220), [2, 2, 1]);
+assert.deepEqual(S.faixas(10000), [1, 0, 3]);
+assert.deepEqual(S.faixas(4700), [4, 7, 2]);
+assert.equal(S.valorFaixas([1, 0, 2]), 1000);
+assert.equal(S.adc(2.5), 512);
+assert.equal(S.adc(5), 1023);
+assert.equal(S.adc(0), 0);
+assert.equal(S.mapa(512, 0, 1023, 0, 255), 127);
+assert.ok(Math.abs(S.pwmMedia(64) - 1.25) < .01);
+assert.equal(S.divisor(5, 10000, 10000), 2.5);
+assert.equal(S.serie(100, 220), 320);
+assert.equal(Math.round(S.paralelo(100, 100)), 50);
+assert.equal(S.passou(1500, 1000, 500), true);
+assert.equal(S.passouU32(100, 4294967196, 150), true);
+assert.equal(S.bytesPorSegundo(9600), 960);
+assert.equal(S.autonomiaHoras(2000, 20), 100);
+console.log('sim: ok');
