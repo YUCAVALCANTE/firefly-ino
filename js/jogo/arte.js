@@ -707,6 +707,12 @@ function esquema(fig, ato) {
     T('M200 154 H400'), s('circle', { cx: 200, cy: 154, r: 4, fill: '#e9efe0' }), silk(470, 158, fig.saida || 'Vout → A0', 'middle', 'silk valor'));
   if (t === 'pullup') el.push(silk(240, 52, '5 V', 'middle', 'silk'), T('M240 60 V84'), ...res(240, 114, true, fig.r || '10 kΩ'), T('M240 144 V160 H420'), s('circle', { cx: 240, cy: 160, r: 4, fill: '#e9efe0' }), silk(470, 164, L('pino 2', 'pin 2'), 'middle', 'silk valor'),
     T('M240 160 V176 M228 176 l24 -10 M240 186 V224 M224 224 H256'), silk(270, 186, 'S1', 'start', 'silk'), silk(240, 246, 'GND', 'middle', 'silk'));
+  // motor com transistor: o pino só comanda a porta; a corrente vem da fonte e o diodo fica em paralelo com o motor
+  if (t === 'motor') el.push(silk(330, 48, L('fonte 6 V', '6 V supply'), 'middle', 'silk'), T('M330 54 V80 M330 120 V160'), T('M350 100 a20 20 0 1 1 -40 0 a20 20 0 1 1 40 0'), silk(330, 105, 'M', 'middle', 'silk'), silk(286, 104, L('motor', 'motor'), 'middle', 'silk'),
+    fig.destaque === 'diodo' ? brilho(420, 100, 34) : null,
+    s('circle', { cx: 330, cy: 66, r: 4, fill: '#e9efe0' }), s('circle', { cx: 330, cy: 138, r: 4, fill: '#e9efe0' }), T('M330 66 H420 V90 M408 90 H432 M420 90 L408 112 H432 Z M420 112 V138 H330'), silk(480, 105, L('diodo', 'diode'), 'middle', 'silk'),
+    T('M330 160 H312 M312 154 V166 M312 174 V186 M312 194 V206 M312 200 H330 V180 H314 M320 175 L314 180 L320 185 M330 200 V222 M314 222 H346 M320 228 H340 M326 234 H334 M304 156 V204 M304 180 H190'), silk(400, 184, 'MOSFET', 'middle', 'silk'), silk(140, 184, L('pino 9', 'pin 9'), 'middle', 'silk valor'),
+    silk(440, 232, L('GND comum à placa', 'GND shared with the board'), 'middle', 'silk'));
   return palco(fig, ato, ...el);
 }
 
@@ -776,7 +782,7 @@ export function descrever(fig) {
     case 'robo': return L('Robô de duas rodas', 'Two-wheeled robot') + (fig.sensorLinha ? L(' com sensor de linha', ' with a line sensor') : '') + (fig.obstaculo ? L(' diante de um obstáculo', ' facing an obstacle') : '') + '.';
     case 'resistor': return L('Resistor de perto, com as faixas: ', 'Close-up resistor with bands: ') + S.faixas(fig.r).slice(0, 3).map((c, i) => i === 2 && c < 0 ? (c === -1 ? L('dourado', 'gold') : L('prateado', 'silver')) : L(S.CORES[c], ['black', 'brown', 'red', 'orange', 'yellow', 'green', 'blue', 'violet', 'grey', 'white'][c])).join(', ') + L(', dourado.', ', gold.');
     case 'protoboard': return L('Protoboard com furos em colunas ligadas por dentro.', 'Breadboard with holes in internally connected columns.');
-    case 'esquema': return L('Esquema elétrico ', 'Schematic ') + ({ serie: L('em série: pilha, resistor e LED', 'in series: battery, resistor and LED'), paralelo: L('em paralelo: dois ramos com resistor e LED', 'in parallel: two branches with resistor and LED'), divisor: L('de divisor de tensão', 'of a voltage divider'), pullup: L('de botão com resistor de pull-up', 'of a button with a pull-up resistor') }[fig.modelo || 'serie']) + '.';
+    case 'esquema': return L('Esquema elétrico ', 'Schematic ') + ({ serie: L('em série: pilha, resistor e LED', 'in series: battery, resistor and LED'), paralelo: L('em paralelo: dois ramos com resistor e LED', 'in parallel: two branches with resistor and LED'), divisor: L('de divisor de tensão', 'of a voltage divider'), motor: L('de motor com fonte própria: o pino 9 comanda um MOSFET, o MOSFET liga o motor ao GND, e um diodo invertido fica em paralelo com o motor', 'of a motor with its own supply: pin 9 drives a MOSFET, the MOSFET connects the motor to GND, and a reversed diode sits in parallel with the motor'), pullup: L('de botão com resistor de pull-up', 'of a button with a pull-up resistor') }[fig.modelo || 'serie']) + '.';
     default: return L('Cena da mata de placa de circuito.', 'Scene of the circuit-board forest.');
   }
 }

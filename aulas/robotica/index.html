@@ -42,10 +42,10 @@
   <p class="etiqueta-kicker">Lição 2 · 5 exercícios no jogo</p>
   <h2 id="t-14-2">Controle proporcional</h2>
   <p class="lead">Corrigir na medida do erro e trocar de comportamento.</p>
-  <h3>Corrigir na medida do erro</h3><p>Virar sempre com força total faz o robô ziguezaguear. No <strong>controle proporcional</strong>, a correção é <strong>Kp × erro</strong>: erro pequeno, correção pequena; erro grande, correção grande. O <strong>Kp</strong> é o quanto você reage.</p><p>Kp baixo demais: o robô é lento e sai nas curvas. Kp alto demais: <strong>oscila</strong> de um lado para o outro.</p><pre class="codigo" translate="no"><code>int erro = posicaoLinha - 0;        // 0 = centro
+  <h3>Corrigir na medida do erro</h3><p>Virar sempre com força total faz o robô ziguezaguear. No <strong>controle proporcional</strong>, a correção é <strong>Kp × erro</strong>: erro pequeno, correção pequena; erro grande, correção grande. O <strong>Kp</strong> é o quanto você reage.</p><p>Kp baixo demais: o robô é lento e sai nas curvas. Kp alto demais: <strong>oscila</strong> de um lado para o outro.</p><p>Combine o sinal antes de programar: aqui, erro <strong>positivo</strong> quer dizer linha à <strong>esquerda</strong>, então o motor esquerdo perde velocidade e o robô vira para ela. E o PWM só vai de 0 a 255: o <strong>constrain</strong> segura a conta nesse limite. Sem ele, um valor negativo vira um número alto e o motor dispara.</p><pre class="codigo" translate="no"><code>int erro = posicaoLinha;     // 0 = centro, + = linha à esquerda
 int correcao = Kp * erro;
-analogWrite(MOTOR_E, base - correcao);
-analogWrite(MOTOR_D, base + correcao);</code></pre><h3>Comportamentos em estados</h3><p>Um robô de verdade tem modos: <strong>SEGUIR</strong> a linha, <strong>DESVIAR</strong> de um obstáculo, <strong>PARAR</strong> no fim. Cada modo é um estado, e eventos mudam o estado: obstáculo perto → DESVIAR; linha achada de novo → SEGUIR.</p>
+analogWrite(MOTOR_E, constrain(base - correcao, 0, 255));
+analogWrite(MOTOR_D, constrain(base + correcao, 0, 255));</code></pre><h3>Comportamentos em estados</h3><p>Um robô de verdade tem modos: <strong>SEGUIR</strong> a linha, <strong>DESVIAR</strong> de um obstáculo, <strong>PARAR</strong> no fim. Cada modo é um estado, e eventos mudam o estado: obstáculo perto → DESVIAR; linha achada de novo → SEGUIR.</p>
   <h3 class="aula-sub">Palavras novas</h3><dl><dt>Controle proporcional</dt><dd>Correção = Kp × erro.</dd><dt>Kp</dt><dd>Ganho: quanto o sistema reage ao erro.</dd><dt>Oscilação</dt><dd>Vai e volta causado por correção exagerada.</dd></dl>
   <h3 class="aula-sub">Regra para o caderno</h3><p>Corrija na medida do erro (Kp × erro); se oscilar, baixe o Kp. Modos diferentes viram estados.</p>
 </section>

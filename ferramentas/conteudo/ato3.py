@@ -15,8 +15,8 @@ m09l1 = licao("09-1", ("Sensores de ambiente", "Environment sensors"),
        "Before trusting it, read the **datasheet**: **range** (the DHT22 goes from −40 to 80 °C) and **accuracy** (±0.5 °C). Outside that, the number isn't worth much."),
     ], fig=ARD([{"pino": "4", "peca": "dht", "nome": "DHT22"}], {"4": 1})),
     ideia(("Leitura estranha é pista", "A strange reading is a clue"), [
-      ("Valores impossíveis contam histórias: **85 °C** fixo, **−127**, **0** sempre ou **NaN** (não é número) costumam ser fio solto, sensor sem alimentação, biblioteca errada ou leitura rápida demais. O DHT22 só aguenta **uma leitura a cada 2 s**.",
-       "Impossible values tell stories: a fixed **85 °C**, **−127**, always **0** or **NaN** (not a number) usually mean a loose wire, an unpowered sensor, the wrong library or reading too fast. The DHT22 only handles **one reading every 2 s**."),
+      ("Valores impossíveis contam histórias: **0** sempre ou **NaN** (não é número), como no DHT22, e **85 °C** fixo ou **−127**, típicos do **DS18B20** (outro sensor digital de temperatura), costumam ser fio solto, sensor sem alimentação, biblioteca errada ou leitura rápida demais. O DHT22 só aguenta **uma leitura a cada 2 s**.",
+       "Impossible values tell stories: always **0** or **NaN** (not a number), as with the DHT22, and a fixed **85 °C** or **−127**, typical of the **DS18B20** (another digital temperature sensor), usually mean a loose wire, an unpowered sensor, the wrong library or reading too fast. The DHT22 only handles **one reading every 2 s**."),
     ], fig=SER(["Temperatura: 24.5 C", "Temperatura: 24.6 C", "Temperatura: nan", "Temperatura: nan"]), quem="dita"),
     numero(("O LM35 dá 10 mV por °C. Com 0,25 V na saída, qual a temperatura?", "The LM35 gives 10 mV per °C. With 0.25 V at the output, what's the temperature?"), 25,
       ("0,25 V = 250 mV; 250 ÷ 10 = 25 °C.", "0.25 V = 250 mV; 250 ÷ 10 = 25 °C."),
@@ -96,7 +96,7 @@ m09l2 = licao("09-2", ("Distância e presença", "Distance and presence"),
 M09 = mundo(9, ("Sensores", "Sensors"), ("Temperatura, umidade, distância e presença: ler o mundo e desconfiar do número estranho.", "Temperature, humidity, distance and presence: reading the world and doubting the odd number."), [m09l1, m09l2], "sensores")
 
 # ---------------- Mundo 10 · Movimento ----------------
-MOTOR_DRV = ARD([{"pino": "9", "peca": "driver", "nome": "PONTE H"}, {"pino": "10", "peca": "motor"}], {"9": 1, "10": 1})
+MOTOR_DRV = {"tipo": "esquema", "modelo": "motor"}
 m10l1 = licao("10-1", ("Nunca direto no pino", "Never straight to the pin"),
   ("Corrente de motor, transistor como chave e o diodo de proteção.", "Motor current, the transistor as a switch and the protection diode."),
   [
@@ -110,7 +110,7 @@ m10l1 = licao("10-1", ("Nunca direto no pino", "Never straight to the pin"),
       ("Ao desligar, a bobina do motor solta um pico de tensão ao contrário. O **diodo de roda livre**, ligado em paralelo com o motor e ao contrário, dá um caminho para esse pico e protege o transistor.",
        "When switched off, the motor's coil releases a reverse voltage spike. The **flyback diode**, wired in parallel with the motor and reversed, gives that spike a path and protects the transistor."),
       ("Regra de ouro: as fontes podem ser separadas, mas o **GND é comum** a todas.", "Golden rule: supplies can be separate, but **GND is shared** by all."),
-    ], fig={"tipo": "circuito", "pilhas": 4, "pecas": [{"p": "chave"}, {"p": "motor"}]}, quem="dita"),
+    ], fig={"tipo": "esquema", "modelo": "motor", "destaque": "diodo"}, quem="dita"),
     numero(("O motor puxa 200 mA e o pino fornece uns 20 mA. Quantas vezes o motor pede mais?", "The motor draws 200 mA and the pin supplies about 20 mA. How many times more does the motor ask for?"), 10,
       ("200 ÷ 20 = 10 vezes.", "200 ÷ 20 = 10 times."), [("Divida a corrente do motor pela do pino.", "Divide the motor current by the pin current."), ("200 ÷ 20.", "200 ÷ 20.")]),
     escolha(("Para que serve o diodo ligado ao contrário, junto do motor?", "What's the reversed diode next to the motor for?"), [

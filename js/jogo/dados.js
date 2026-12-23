@@ -3,7 +3,7 @@ import * as E from './estado.js';
 
 let MUNDOS = null;
 const cache = new Map();
-const V = '1';
+const V = '2';
 export async function carregarMundos() {
   if (MUNDOS) return MUNDOS;
   const r = await fetch(`conteudo/mundos.json?v=${V}`);
