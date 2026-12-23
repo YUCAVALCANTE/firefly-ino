@@ -48,7 +48,7 @@ m04l1 = licao("04-1", ("Ler um botão", "Reading a button"),
   [rev(("Com INPUT_PULLUP, o botão apertado lê:", "With INPUT_PULLUP, a pressed button reads:"), [("LOW", "LOW"), ("HIGH", "HIGH"), ("512", "512")], 0, ("O botão liga o pino ao GND.", "The button connects the pin to GND.")),
    rev(("Um pino de entrada sem resistor e sem nada ligado:", "An input pin with no resistor and nothing connected:"), [("lê sempre LOW", "always reads LOW"), ("flutua e lê ao acaso", "floats and reads at random"), ("queima", "burns out")], 1, ("Sem tensão definida, ele flutua.", "With no defined voltage, it floats."))])
 
-QUIQUE = {"tipo": "sinal", "forma": "digital", "bits": "1111101010000000000101011111", "vmax": "5 V", "legenda": "digitalRead(2)"}
+QUIQUE = {"tipo": "sinal", "forma": "digital", "bits": "11111010100000000001111111", "vmax": "5 V", "legenda": "digitalRead(2)"}
 m04l2 = licao("04-2", ("Quique e bordas", "Bounce and edges"),
   ("O botão que quica e como contar um aperto uma vez só.", "The bouncing button and how to count a press only once."),
   [
@@ -63,7 +63,7 @@ m04l2 = licao("04-2", ("Quique e bordas", "Bounce and edges"),
     ], codigo="int anterior = HIGH;\n\nvoid loop() {\n  int agora = digitalRead(2);\n  if (anterior == HIGH && agora == LOW) {\n    apertos++;          // borda de descida\n    delay(30);          // espera o quique passar\n  }\n  anterior = agora;\n}"),
     escolha(("Contando cada mudança para LOW, quantos apertos o código ingênuo contaria neste sinal?", "Counting every change to LOW, how many presses would the naive code count in this signal?"), [
       op(("3", "3"), mono=True), op(("1", "1"), ("1 é o certo para a pessoa, mas o código ingênuo vê cada quique.", "1 is right for the person, but the naive code sees each bounce."), mono=True), op(("8", "8"), ("Conte só as passagens de HIGH para LOW.", "Count only the HIGH-to-LOW transitions."), mono=True)],
-      0, ("O sinal desce três vezes antes de assentar. Um aperto virou três: é o quique.", "The signal drops three times before settling. One press became three: that's bounce."),
+      0, ("O sinal desce três vezes antes de assentar. Um aperto virou três: é o quique. Aqui, ao soltar, ele subiu limpo; às vezes quica também.", "The signal drops three times before settling. One press became three: that's bounce. Here it rose cleanly on release; sometimes it bounces there too."),
       [("Procure cada degrau que desce.", "Look for each step that goes down."), ("Ignore as subidas.", "Ignore the rises.")], fig=QUIQUE),
     ordenar(("Ordene a lógica de debounce dentro do loop().", "Order the debounce logic inside loop()."), [
       ("Ler o pino agora", "Read the pin now"),

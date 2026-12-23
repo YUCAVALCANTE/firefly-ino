@@ -35,23 +35,37 @@
   <p class="etiqueta-kicker">Lição 1 · 5 exercícios no jogo</p>
   <h2 id="t-16-1">Interrupções</h2>
   <p class="lead">Responder na hora, com uma rotina curtinha.</p>
-  <h3>A placa para tudo e atende</h3><p>Uma <strong>interrupção</strong> faz a placa pausar o loop no meio, rodar uma função curta, a <strong>ISR</strong>, e voltar de onde parou. Serve para eventos rápidos que não podem ser perdidos: pulsos de um sensor de chuva, um encoder de roda.</p><p>No Uno, os pinos 2 e 3 têm interrupção: <strong>attachInterrupt(digitalPinToInterrupt(2), contar, FALLING)</strong>.</p><h3>Regras da ISR</h3><p>A ISR é <strong>curta</strong>: anota e sai. Nada de <strong>delay</strong>, nada de <strong>Serial</strong>. A variável que a ISR muda e o loop lê é <strong>volatile</strong>, para o compilador sempre buscar o valor atual.</p><pre class="codigo" translate="no"><code>volatile unsigned long pulsos = 0;
+  <h3>A placa para tudo e atende</h3><p>Uma <strong>interrupção</strong> faz a placa pausar o loop no meio, rodar uma função curta, a <strong>ISR</strong>, e voltar de onde parou. Serve para eventos rápidos que não podem ser perdidos: pulsos de um sensor de chuva, um encoder de roda.</p><p>No Uno, os pinos 2 e 3 têm interrupção: <strong>attachInterrupt(digitalPinToInterrupt(2), contar, FALLING)</strong>.</p><h3>Regras da ISR</h3><p>A ISR é <strong>curta</strong>: anota e sai. Nada de <strong>delay</strong>, nada de <strong>Serial</strong>. A variável que a ISR muda e o loop lê é <strong>volatile</strong>, para o compilador sempre buscar o valor atual.</p><p><strong>volatile</strong> não basta para números grandes: o Uno lê 1 byte por vez, e um unsigned long tem 4. Se a ISR rodar no meio da leitura, o valor sai misturado. Por isso o loop copia o número entre <strong>noInterrupts()</strong> e <strong>interrupts()</strong>. E o contato do sensor de chuva também quica: a ISR só aceita um pulso novo depois de 10 ms.</p><pre class="codigo" translate="no"><code>volatile unsigned long pulsos = 0;
+unsigned long ultimoPulso = 0;  // só a ISR usa
 
-void contar() {      // ISR: curtinha
-  pulsos++;
+void contar() {                 // ISR: curtinha
+  unsigned long agora = millis();
+  if (agora - ultimoPulso &gt; 10) { // ignora o quique
+    pulsos++;
+    ultimoPulso = agora;
+  }
 }
 
 void setup() {
+  pinMode(2, INPUT_PULLUP);
   attachInterrupt(digitalPinToInterrupt(2), contar, FALLING);
+}
+
+void loop() {
+  noInterrupts();
+  unsigned long copia = pulsos; // cópia segura
+  interrupts();
+  // daqui em diante, use só a copia
 }</code></pre>
   <h3 class="aula-sub">Palavras novas</h3><dl><dt>Interrupção</dt><dd>Pausa o loop para atender um evento na hora.</dd><dt>ISR</dt><dd>A função curta que atende a interrupção.</dd><dt>volatile</dt><dd>Avisa que a variável muda fora do fluxo normal.</dd></dl>
-  <h3 class="aula-sub">Regra para o caderno</h3><p>Evento rápido → interrupção. ISR curta, sem delay nem Serial, com variável volatile.</p>
+  <h3 class="aula-sub">Regra para o caderno</h3><p>Evento rápido → interrupção. ISR curta, sem delay nem Serial, com variável volatile, copiada no loop com as interrupções pausadas.</p>
 </section><section class="papel aula-licao" id="licao-16-2" aria-labelledby="t-16-2">
   <p class="etiqueta-kicker">Lição 2 · 5 exercícios no jogo</p>
   <h2 id="t-16-2">Máquina de estados</h2>
   <p class="lead">enum, switch e um modo de cada vez.</p>
-  <h3>Um modo de cada vez</h3><p>Projeto grande vira bagunça de if. A <strong>máquina de estados</strong> organiza: o sistema está sempre em <strong>um estado</strong> (ESPERA, MEDINDO, REGANDO, ERRO) e <strong>eventos</strong> levam de um estado a outro. Cada seta tem uma condição clara.</p><h3>enum + switch</h3><p>Em C++, os estados viram um <strong>enum</strong> e o loop faz um <strong>switch</strong> no estado atual. Cada caso faz seu trabalho e decide se troca de estado. Nada trava: cada volta do loop é rápida.</p><pre class="codigo" translate="no"><code>enum Estado { ESPERA, MEDINDO, REGANDO, ERRO };
+  <h3>Um modo de cada vez</h3><p>Projeto grande vira bagunça de if. A <strong>máquina de estados</strong> organiza: o sistema está sempre em <strong>um estado</strong> (ESPERA, MEDINDO, REGANDO, ERRO) e <strong>eventos</strong> levam de um estado a outro. Cada seta tem uma condição clara.</p><h3>enum + switch</h3><p>Em C++, os estados viram um <strong>enum</strong> e o loop faz um <strong>switch</strong> no estado atual. Cada caso faz seu trabalho e decide se troca de estado. Nada trava: cada volta do loop é rápida. Ao trocar de estado, <strong>anote a hora</strong> que o próximo estado vai usar: sem inicioRega, a bomba desligaria na hora; sem ultima, a placa mediria sem parar.</p><pre class="codigo" translate="no"><code>enum Estado { ESPERA, MEDINDO, REGANDO, ERRO };
 Estado estado = ESPERA;
+unsigned long ultima = 0, inicioRega = 0;
 
 void loop() {
   switch (estado) {
@@ -59,7 +73,13 @@ void loop() {
       if (millis() - ultima &gt; 600000) estado = MEDINDO;
       break;
     case MEDINDO:
-      estado = (umidade &lt; 30) ? REGANDO : ESPERA;
+      ultima = millis();       // a próxima espera conta daqui
+      if (umidade &lt; 30) {
+        inicioRega = millis(); // a rega conta daqui
+        estado = REGANDO;
+      } else {
+        estado = ESPERA;
+      }
       break;
     // ...
   }
