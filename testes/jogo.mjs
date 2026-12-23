@@ -29,7 +29,7 @@ async function responder(passo) {
   const tipo = passo.tipo;
   if (tipo === 'escolha') await p.locator('.opcao').nth(passo.certa).click();
   else if (tipo === 'numero') await p.locator('.numero-campo input').fill(String(passo.resposta).replace('.', ','));
-  else if (tipo === 'lacunas') { const s = p.locator('.lacunas select'); for (let k = 0; k < passo.lacunas.length; k++) await s.nth(k).selectOption(String(passo.lacunas[k].certa)); }
+  else if (tipo === 'lacunas') { const s = p.locator('.lacunas select'); for (let k = 0; k < passo.lacunas.length; k++) await s.nth(k).selectOption({ value: String(passo.lacunas[k].certa) }); }
   else if (tipo === 'ordenar') {
     const alvo = passo.itens.map(i => i.pt);
     for (let k = 0; k < alvo.length; k++) {

@@ -80,6 +80,46 @@ def conferir_passo(onde, p):
     else:
         erro(onde, f"tipo desconhecido {t}")
 
+# Posição da resposta certa: o autor escreve a certa onde quiser (quase sempre a primeira);
+# o gerador gira as opções para que a certa caia em cada posição com a mesma frequência.
+# Assim ninguém acerta "chutando a primeira". O tamanho das opções é conferido em conferir_vies().
+POS = {"n": 0}
+def _girar(opcoes, certa):
+    alvo = POS["n"] % len(opcoes); POS["n"] += 1
+    d = (alvo - certa) % len(opcoes)
+    return opcoes[-d:] + opcoes[:-d] if d else list(opcoes), alvo
+
+def posicionar(L):
+    for p in L["passos"] + [L["transf"]] + L["revisao"]:
+        if "opcoes" in p and isinstance(p.get("certa"), int):
+            p["opcoes"], p["certa"] = _girar(p["opcoes"], p["certa"])
+        elif p.get("tipo") == "peca":
+            k = next(i for i, o in enumerate(p["opcoes"]) if peca_certa(p, o))
+            p["opcoes"], _ = _girar(p["opcoes"], k)
+        elif p.get("tipo") == "lacunas":
+            for l in p["lacunas"]:
+                l["opcoes"], l["certa"] = _girar(l["opcoes"], l["certa"])
+
+def peca_certa(p, o):
+    f = json.loads(json.dumps(p["fig"]))
+    f["pecas"] = [o["peca"] if q["p"] == "vaga" else q for q in f["pecas"]]
+    est, i_ = circuito(f)
+    lo, hi = p.get("faixa") or (0, math.inf)
+    return est == p.get("alvo", "aceso") and lo <= i_ <= hi
+
+def conferir_vies(licoes):
+    """A certa não pode ser previsível: nem sempre na mesma posição, nem quase sempre a mais longa."""
+    pos, longa, n = {}, 0, 0
+    for L in licoes.values():
+        for p in L["passos"] + [L["transf"]] + L["revisao"]:
+            if "opcoes" not in p or not isinstance(p.get("certa"), int) or p.get("tipo") == "lacunas": continue
+            n += 1; pos[p["certa"]] = pos.get(p["certa"], 0) + 1
+            tam = [len(o["t"]["pt"]) for o in p["opcoes"]]
+            outras = max(tam[:p["certa"]] + tam[p["certa"] + 1:])
+            if tam[p["certa"]] > outras + 3: longa += 1
+    if n and max(pos.values()) > n * 0.45: erro("viés", f"a certa cai demais numa posição: {pos}")
+    if n and longa > n * 0.4: erro("viés", f"a certa é a opção mais longa em {longa} de {n} perguntas (máximo 40%)")
+
 def limpar(x):
     if isinstance(x, dict): return {k: limpar(v) for k, v in x.items() if v is not None}
     if isinstance(x, list): return [limpar(v) for v in x]
@@ -115,8 +155,10 @@ def main():
                 if not 0 <= q["certa"] < len(q["opcoes"]): erro(f"{onde}.rev{k}", "certa fora")
                 for j, o in enumerate(q["opcoes"]): bil(f"{onde}.rev{k}.op{j}", o["t"])
             ent["licoes"].append({"id": L["id"], "titulo": L["titulo"], "resumo": L["resumo"]})
+            L = json.loads(json.dumps(L)); posicionar(L)
             licoes[L["id"]] = limpar({k: v for k, v in L.items()})
         saida.append(limpar(ent))
+    conferir_vies(licoes)
     if ERROS:
         print("\n".join(ERROS)); sys.exit(1)
     arquivos = {os.path.join(RAIZ, "conteudo", "mundos.json"): saida}

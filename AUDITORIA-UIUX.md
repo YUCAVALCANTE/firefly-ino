@@ -35,6 +35,15 @@ Este documento registra como o jogo montado foi revisado antes de ir ao ar: o qu
 | 4 | Circuito ilegível em 320 px | Até 440 px o circuito aparece ampliado numa moldura que desliza de lado (também pelo teclado), e a faixa do céu é recortada |
 | 5 | Dica aberta e opções do laboratório escondidas atrás do "Verificar" | A dica rola para a área visível; o recorte do circuito deixa as opções à vista |
 
+## Viés nas respostas
+
+Uma conferência das perguntas de múltipla escolha mostrou que a resposta certa estava na primeira posição em 158 de 165 perguntas e era a opção mais longa em 103. Dava para acertar sem ler. Duas mudanças corrigem isso:
+
+- **Posição.** O gerador (`ferramentas/gerar_conteudo.py`) gira as opções de cada pergunta, inclusive as do laboratório e das lacunas, para que a certa caia em cada posição com a mesma frequência. Hoje a distribuição é 56, 55 e 54.
+- **Tamanho.** As opções erradas foram reescritas para ficarem plausíveis e do mesmo tamanho, e algumas certas foram encurtadas, com a explicação indo para o retorno. Hoje a certa é claramente a mais longa em 44 de 165 perguntas, perto do acaso.
+
+O `gerar_conteudo.py --conferir`, que roda no CI, falha se a certa cair em mais de 45% das vezes na mesma posição ou se for a mais longa em mais de 40% das perguntas.
+
 ## Como ficou
 
 | Computador | Celular | 320 px |
