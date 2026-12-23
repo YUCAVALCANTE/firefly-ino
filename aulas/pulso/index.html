@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://*.goatcounter.com; font-src 'self'; connect-src 'self' https://*.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+<title>Pulso · Aula 06 de Arduino e eletrônica · Firefly.ino</title>
+<meta name="description" content="Mundo 06 do curso grátis de Arduino e eletrônica Firefly.ino: PWM, brilho, fade e servo: o pino que liga e desliga rápido para parecer meio termo.">
+<meta name="theme-color" content="#0b1f15">
+<link rel="canonical" href="https://yucavalcante.com/firefly-ino/aulas/pulso/">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Pulso · Aula 06 de Arduino e eletrônica · Firefly.ino">
+<meta property="og:description" content="Mundo 06 do curso grátis de Arduino e eletrônica Firefly.ino: PWM, brilho, fade e servo: o pino que liga e desliga rápido para parecer meio termo.">
+<meta property="og:url" content="https://yucavalcante.com/firefly-ino/aulas/pulso/">
+<meta property="og:image" content="https://yucavalcante.com/firefly-ino/img/og.png">
+<link rel="stylesheet" href="../../css/jogo.css?v=1">
+<script src="/code-fauna/js/medicao.js" defer></script>
+</head>
+<body class="aula-estatica">
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="topo"><div class="envelope topo-linha">
+  <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt;</span><span class="vt" aria-hidden="true"> Code Fauna</span></a>
+  <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="40" height="40"><span>Firefly<b>.ino</b></span></a>
+  <nav class="menu" aria-label="Principal"><a href="../../">Jogar</a><a href="../../aulas/">Aulas</a><a href="../../ementa/">Ementa</a></nav>
+</div></header>
+<main id="conteudo" class="envelope pagina">
+<figure class="palco aula-palco"><img src="../../img/palco-2.webp" alt="" width="1280" height="600"><img class="aula-ff" src="../../img/firefly-voo.svg" alt="" width="560" height="340"></figure>
+<p class="etiqueta-kicker">Ato II · Riacho · Mundo 06 de 18</p>
+<h1>Mundo 06 · Pulso</h1>
+<p class="lead">PWM, brilho, fade e servo: o pino que liga e desliga rápido para parecer meio termo.</p>
+<p>Aula de leitura do Mundo 06 do Firefly.ino, curso grátis de eletrônica e Arduino. No jogo, cada ideia vira exercício com circuito simulado, dicas e retorno na hora.</p>
+<p class="acoes"><a class="btn btn-luz" href="../../#/mundo/6">Jogar o Mundo 06</a> <a class="btn btn-papel" href="../">Todas as aulas</a></p>
+<section class="papel aula-licao" id="licao-06-1" aria-labelledby="t-06-1">
+  <p class="etiqueta-kicker">Lição 1 · 4 exercícios no jogo</p>
+  <h2 id="t-06-1">Meio aceso</h2>
+  <p class="lead">PWM: ligar e desligar rápido para parecer meio termo.</p>
+  <h3>Liga, desliga, liga, desliga</h3><p>Um pino digital só dá 0 V ou 5 V. Para o LED brilhar pela metade, a placa liga e desliga <strong>centenas de vezes por segundo</strong>. O olho vê a média: é o <strong>PWM</strong>.</p><p>O <strong>ciclo de trabalho</strong> (duty cycle) é a fração do tempo ligado. <strong>analogWrite(pino, valor)</strong> vai de 0 (sempre desligado) a 255 (sempre ligado), e só funciona nos pinos com <strong>~</strong> (no Uno: 3, 5, 6, 9, 10 e 11).</p><h3>A média é que importa</h3><p>Com 25 % do tempo ligado a 5 V, a tensão <strong>média</strong> é 5 × 0,25 = 1,25 V. Um LED, um motor ou um alto-falante respondem a essa média.</p>
+  <h3 class="aula-sub">Palavras novas</h3><dl><dt>PWM</dt><dd>Liga e desliga rápido; a média define o efeito.</dd><dt>Ciclo de trabalho</dt><dd>Fração do tempo em que o pino fica ligado.</dd><dt>analogWrite()</dt><dd>PWM de 0 a 255 nos pinos ~.</dd></dl>
+  <h3 class="aula-sub">Regra para o caderno</h3><p>PWM: valor ÷ 255 é a fração ligada; tensão média = 5 V × fração. Só nos pinos ~.</p>
+</section><section class="papel aula-licao" id="licao-06-2" aria-labelledby="t-06-2">
+  <p class="etiqueta-kicker">Lição 2 · 4 exercícios no jogo</p>
+  <h2 id="t-06-2">Fade e servo</h2>
+  <p class="lead">Um laço que acende devagar e um motor que vai ao ângulo pedido.</p>
+  <h3>Acender devagar</h3><p>Um <strong>for</strong> que sobe o valor do PWM aos pouquinhos faz o LED acender suave. O delay curto em cada passo define a velocidade do fade.</p><pre class="codigo" translate="no"><code>for (int brilho = 0; brilho &lt;= 255; brilho++) {
+  analogWrite(9, brilho);
+  delay(4);   // 256 passos x 4 ms ≈ 1 s
+}</code></pre><h3>O servo entende pulsos</h3><p>O <strong>servo</strong> é um motor com engrenagem e sensor de posição. Ele recebe um pulso a cada 20 ms (50 Hz): pulso de ~1 ms vai para um lado, ~2 ms para o outro, 1,5 ms fica no meio.</p><p>A biblioteca <strong>Servo</strong> cuida dos pulsos: <strong>servo.write(90)</strong> manda para 90°.</p>
+  <h3 class="aula-sub">Palavras novas</h3><dl><dt>Fade</dt><dd>Mudar o PWM aos poucos num laço.</dd><dt>Servo</dt><dd>Motor que vai a um ângulo (0° a 180°) comandado por pulsos.</dd><dt>Laço for</dt><dd>Repete com um contador: início, condição, passo.</dd></dl>
+  <h3 class="aula-sub">Regra para o caderno</h3><p>Movimento suave = passos pequenos com pausa curta. Servo: servo.write(ângulo) de 0 a 180.</p>
+</section>
+<nav class="aula-nav" aria-label="Outros mundos"><a href="../analogico/">← Mundo 05 · Analógico</a><a href="../logica/">Mundo 07 · Lógica →</a></nav>
+</main>
+<footer class="rodape-jogo envelope"><p>Firefly.ino faz parte da <a href="/code-fauna/">Code Fauna</a>. Gratuito e open source. <a href="../../ementa/">Ementa</a> · <a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos</a> · <a href="https://github.com/YUCAVALCANTE/firefly-ino">Código no GitHub</a></p></footer>
+</body>
+</html>

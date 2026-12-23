@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://*.goatcounter.com; font-src 'self'; connect-src 'self' https://*.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+<title>Memória · Aula 13 de Arduino e eletrônica · Firefly.ino</title>
+<meta name="description" content="Mundo 13 do curso grátis de Arduino e eletrônica Firefly.ino: RAM, EEPROM, cartão SD e relógio: registrar dados que dá para confiar.">
+<meta name="theme-color" content="#0b1f15">
+<link rel="canonical" href="https://yucavalcante.com/firefly-ino/aulas/memoria/">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Memória · Aula 13 de Arduino e eletrônica · Firefly.ino">
+<meta property="og:description" content="Mundo 13 do curso grátis de Arduino e eletrônica Firefly.ino: RAM, EEPROM, cartão SD e relógio: registrar dados que dá para confiar.">
+<meta property="og:url" content="https://yucavalcante.com/firefly-ino/aulas/memoria/">
+<meta property="og:image" content="https://yucavalcante.com/firefly-ino/img/og.png">
+<link rel="stylesheet" href="../../css/jogo.css?v=1">
+<script src="/code-fauna/js/medicao.js" defer></script>
+</head>
+<body class="aula-estatica">
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="topo"><div class="envelope topo-linha">
+  <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt;</span><span class="vt" aria-hidden="true"> Code Fauna</span></a>
+  <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="40" height="40"><span>Firefly<b>.ino</b></span></a>
+  <nav class="menu" aria-label="Principal"><a href="../../">Jogar</a><a href="../../aulas/">Aulas</a><a href="../../ementa/">Ementa</a></nav>
+</div></header>
+<main id="conteudo" class="envelope pagina">
+<figure class="palco aula-palco"><img src="../../img/palco-3.webp" alt="" width="1280" height="600"><img class="aula-ff" src="../../img/firefly-voo.svg" alt="" width="560" height="340"></figure>
+<p class="etiqueta-kicker">Ato III · Mata · Mundo 13 de 18</p>
+<h1>Mundo 13 · Memória</h1>
+<p class="lead">RAM, EEPROM, cartão SD e relógio: registrar dados que dá para confiar.</p>
+<p>Aula de leitura do Mundo 13 do Firefly.ino, curso grátis de eletrônica e Arduino. No jogo, cada ideia vira exercício com circuito simulado, dicas e retorno na hora.</p>
+<p class="acoes"><a class="btn btn-luz" href="../../#/mundo/13">Jogar o Mundo 13</a> <a class="btn btn-papel" href="../">Todas as aulas</a></p>
+<section class="papel aula-licao" id="licao-13-1" aria-labelledby="t-13-1">
+  <p class="etiqueta-kicker">Lição 1 · 4 exercícios no jogo</p>
+  <h2 id="t-13-1">Guardar medições</h2>
+  <p class="lead">RAM, EEPROM e cartão SD: o que fica e o que some.</p>
+  <h3>Três lugares para guardar</h3><p>A <strong>RAM</strong> guarda as variáveis, mas <strong>apaga ao desligar</strong>. A <strong>EEPROM</strong> do Uno (1 KB) <strong>fica</strong> sem energia, mas aguenta cerca de <strong>100 mil gravações</strong> por posição. O <strong>cartão SD</strong> guarda muito e é ótimo para <strong>registros</strong> (logs).</p><p>Um registro simples é um arquivo <strong>CSV</strong>: uma linha por medição, valores separados por vírgula.</p><h3>Abrir, escrever, fechar</h3><p>No SD, o que você escreve fica numa memória intermediária até o arquivo ser <strong>fechado</strong> ou receber <strong>flush()</strong>. Se a energia cair antes, a linha se perde.</p><pre class="codigo" translate="no"><code>File arq = SD.open(&quot;log.csv&quot;, FILE_WRITE);
+if (arq) {
+  arq.print(hora); arq.print(&#x27;,&#x27;);
+  arq.println(temp);
+  arq.close();          // grava de verdade
+}</code></pre>
+  <h3 class="aula-sub">Palavras novas</h3><dl><dt>RAM</dt><dd>Memória das variáveis; apaga ao desligar.</dd><dt>EEPROM</dt><dd>Memória que fica sem energia; ~100 mil gravações por posição.</dd><dt>CSV</dt><dd>Texto com valores separados por vírgula, uma linha por registro.</dd></dl>
+  <h3 class="aula-sub">Regra para o caderno</h3><p>RAM some; EEPROM fica mas se gasta; SD para logs (abrir, escrever, fechar).</p>
+</section><section class="papel aula-licao" id="licao-13-2" aria-labelledby="t-13-2">
+  <p class="etiqueta-kicker">Lição 2 · 4 exercícios no jogo</p>
+  <h2 id="t-13-2">Registro confiável</h2>
+  <p class="lead">Hora certa, falhas visíveis e desgaste da memória.</p>
+  <h3>Cada linha com a hora</h3><p>millis() zera a cada religada. Para saber <strong>quando</strong> algo aconteceu, use um <strong>relógio de tempo real</strong> (RTC), como o DS3231, que tem bateria própria e fala I2C no endereço 0x68.</p><h3>O buraco no gráfico conta uma história</h3><p>No gráfico, entre as 2 linhas marcadas, a temperatura pulou de 21,3 para 23,9 °C. Olhando as horas do log, faltam 3 horas. Foi uma <strong>queda de energia</strong>: o registro mostra o problema em vez de escondê-lo.</p>
+  <h3 class="aula-sub">Palavras novas</h3><dl><dt>RTC</dt><dd>Relógio de tempo real com bateria (DS3231, endereço 0x68).</dd><dt>Desgaste (wear)</dt><dd>Limite de gravações de uma memória como a EEPROM.</dd></dl>
+  <h3 class="aula-sub">Regra para o caderno</h3><p>Registro confiável: hora real em cada linha, gravar com cuidado e deixar as falhas visíveis.</p>
+</section>
+<nav class="aula-nav" aria-label="Outros mundos"><a href="../comunicacao/">← Mundo 12 · Comunicação</a><a href="../robotica/">Mundo 14 · Robótica →</a></nav>
+</main>
+<footer class="rodape-jogo envelope"><p>Firefly.ino faz parte da <a href="/code-fauna/">Code Fauna</a>. Gratuito e open source. <a href="../../ementa/">Ementa</a> · <a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos</a> · <a href="https://github.com/YUCAVALCANTE/firefly-ino">Código no GitHub</a></p></footer>
+</body>
+</html>

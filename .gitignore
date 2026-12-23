@@ -1,2 +1,7 @@
 node_modules/
 __pycache__/
+*.pyc
+.DS_Store
+
+# cópia vazia do contador do hub, só para testes locais
+/code-fauna/

@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://*.goatcounter.com; font-src 'self'; connect-src 'self' https://*.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+<title>Lógica · Aula 07 de Arduino e eletrônica · Firefly.ino</title>
+<meta name="description" content="Mundo 07 do curso grátis de Arduino e eletrônica Firefly.ino: C/C++ do Arduino: tipos, decisões, repetições e funções.">
+<meta name="theme-color" content="#0b1f15">
+<link rel="canonical" href="https://yucavalcante.com/firefly-ino/aulas/logica/">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Lógica · Aula 07 de Arduino e eletrônica · Firefly.ino">
+<meta property="og:description" content="Mundo 07 do curso grátis de Arduino e eletrônica Firefly.ino: C/C++ do Arduino: tipos, decisões, repetições e funções.">
+<meta property="og:url" content="https://yucavalcante.com/firefly-ino/aulas/logica/">
+<meta property="og:image" content="https://yucavalcante.com/firefly-ino/img/og.png">
+<link rel="stylesheet" href="../../css/jogo.css?v=1">
+<script src="/code-fauna/js/medicao.js" defer></script>
+</head>
+<body class="aula-estatica">
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="topo"><div class="envelope topo-linha">
+  <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt;</span><span class="vt" aria-hidden="true"> Code Fauna</span></a>
+  <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="40" height="40"><span>Firefly<b>.ino</b></span></a>
+  <nav class="menu" aria-label="Principal"><a href="../../">Jogar</a><a href="../../aulas/">Aulas</a><a href="../../ementa/">Ementa</a></nav>
+</div></header>
+<main id="conteudo" class="envelope pagina">
+<figure class="palco aula-palco"><img src="../../img/palco-2.webp" alt="" width="1280" height="600"><img class="aula-ff" src="../../img/firefly-voo.svg" alt="" width="560" height="340"></figure>
+<p class="etiqueta-kicker">Ato II · Riacho · Mundo 07 de 18</p>
+<h1>Mundo 07 · Lógica</h1>
+<p class="lead">C/C++ do Arduino: tipos, decisões, repetições e funções.</p>
+<p>Aula de leitura do Mundo 07 do Firefly.ino, curso grátis de eletrônica e Arduino. No jogo, cada ideia vira exercício com circuito simulado, dicas e retorno na hora.</p>
+<p class="acoes"><a class="btn btn-luz" href="../../#/mundo/7">Jogar o Mundo 07</a> <a class="btn btn-papel" href="../">Todas as aulas</a></p>
+<section class="papel aula-licao" id="licao-07-1" aria-labelledby="t-07-1">
+  <p class="etiqueta-kicker">Lição 1 · 4 exercícios no jogo</p>
+  <h2 id="t-07-1">Variáveis e tipos</h2>
+  <p class="lead">int, long, float, bool e os limites de cada um no Uno.</p>
+  <h3>Caixinhas com tamanho</h3><p>Uma <strong>variável</strong> guarda um valor com nome. No Uno, <strong>int</strong> tem 16 bits: vai de <strong>−32768 a 32767</strong>. <strong>long</strong> tem 32 bits. <strong>float</strong> guarda números com vírgula. <strong>bool</strong> guarda true ou false.</p><p><strong>unsigned</strong> tira o sinal e dobra o topo: <strong>unsigned long</strong> vai de 0 a mais de 4 bilhões. É o tipo de <strong>millis()</strong>.</p><pre class="codigo" translate="no"><code>const int LED = 13;          // não muda: const
+int leituras = 0;            // -32768 a 32767
+float temperatura = 24.5;    // com vírgula (ponto no código)
+bool alarme = false;
+unsigned long antes = 0;     // para guardar millis()</code></pre><h3>= guarda, == compara</h3><p><strong>=</strong> coloca um valor na variável. <strong>==</strong> pergunta se dois valores são iguais. Trocar um pelo outro dentro de um <strong>if</strong> é um dos erros mais comuns: <strong>if (x = 5)</strong> guarda 5 em x e é sempre verdadeiro.</p>
+  <h3 class="aula-sub">Palavras novas</h3><dl><dt>Variável</dt><dd>Nome que guarda um valor de um tipo.</dd><dt>Estouro (overflow)</dt><dd>Passar do limite do tipo e dar a volta.</dd><dt>const</dt><dd>Valor que não muda depois de declarado.</dd></dl>
+  <h3 class="aula-sub">Regra para o caderno</h3><p>Escolha o tipo pelo tamanho do valor: int até 32767 no Uno, unsigned long para millis(). Compare com ==.</p>
+</section><section class="papel aula-licao" id="licao-07-2" aria-labelledby="t-07-2">
+  <p class="etiqueta-kicker">Lição 2 · 4 exercícios no jogo</p>
+  <h2 id="t-07-2">Decidir e repetir</h2>
+  <p class="lead">if/else, for, funções e switch.</p>
+  <h3>Funções dão nome a um pedaço</h3><p>Uma <strong>função</strong> junta passos com um nome. Em vez de repetir quatro linhas, você chama <strong>piscar()</strong>. Ela pode receber <strong>parâmetros</strong>, como quantas vezes piscar.</p><pre class="codigo" translate="no"><code>void piscar(int vezes) {
+  for (int i = 0; i &lt; vezes; i++) {
+    digitalWrite(13, HIGH);
+    delay(200);
+    digitalWrite(13, LOW);
+    delay(200);
+  }
+}
+
+void loop() {
+  piscar(3);
+  delay(2000);
+}</code></pre><h3>switch escolhe entre vários casos</h3><p>Quando uma variável pode ter vários valores, <strong>switch</strong> fica mais claro que muitos if. Cada <strong>case</strong> termina com <strong>break</strong>, senão a execução cai no próximo.</p><pre class="codigo" translate="no"><code>switch (modo) {
+  case 0: digitalWrite(13, LOW);  break;
+  case 1: digitalWrite(13, HIGH); break;
+  case 2: piscar(1);              break;
+}</code></pre>
+  <h3 class="aula-sub">Palavras novas</h3><dl><dt>Função</dt><dd>Passos agrupados com nome, que podem receber parâmetros.</dd><dt>switch/case</dt><dd>Escolhe um bloco pelo valor de uma variável; break encerra cada caso.</dd><dt>for</dt><dd>Repete com contador.</dd></dl>
+  <h3 class="aula-sub">Regra para o caderno</h3><p>for (i = 0; i &lt; n; i++) roda n vezes. Em switch, termine cada case com break.</p>
+</section>
+<nav class="aula-nav" aria-label="Outros mundos"><a href="../pulso/">← Mundo 06 · Pulso</a><a href="../tempo/">Mundo 08 · Tempo →</a></nav>
+</main>
+<footer class="rodape-jogo envelope"><p>Firefly.ino faz parte da <a href="/code-fauna/">Code Fauna</a>. Gratuito e open source. <a href="../../ementa/">Ementa</a> · <a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos</a> · <a href="https://github.com/YUCAVALCANTE/firefly-ino">Código no GitHub</a></p></footer>
+</body>
+</html>

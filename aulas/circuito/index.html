@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://*.goatcounter.com; font-src 'self'; connect-src 'self' https://*.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+<title>Circuito · Aula 02 de Arduino e eletrônica · Firefly.ino</title>
+<meta name="description" content="Mundo 02 do curso grátis de Arduino e eletrônica Firefly.ino: Protoboard, esquemas, série e paralelo: montar sem solda e ler o mapa do circuito.">
+<meta name="theme-color" content="#0b1f15">
+<link rel="canonical" href="https://yucavalcante.com/firefly-ino/aulas/circuito/">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Circuito · Aula 02 de Arduino e eletrônica · Firefly.ino">
+<meta property="og:description" content="Mundo 02 do curso grátis de Arduino e eletrônica Firefly.ino: Protoboard, esquemas, série e paralelo: montar sem solda e ler o mapa do circuito.">
+<meta property="og:url" content="https://yucavalcante.com/firefly-ino/aulas/circuito/">
+<meta property="og:image" content="https://yucavalcante.com/firefly-ino/img/og.png">
+<link rel="stylesheet" href="../../css/jogo.css?v=1">
+<script src="/code-fauna/js/medicao.js" defer></script>
+</head>
+<body class="aula-estatica">
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="topo"><div class="envelope topo-linha">
+  <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt;</span><span class="vt" aria-hidden="true"> Code Fauna</span></a>
+  <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="40" height="40"><span>Firefly<b>.ino</b></span></a>
+  <nav class="menu" aria-label="Principal"><a href="../../">Jogar</a><a href="../../aulas/">Aulas</a><a href="../../ementa/">Ementa</a></nav>
+</div></header>
+<main id="conteudo" class="envelope pagina">
+<figure class="palco aula-palco"><img src="../../img/palco-1.webp" alt="" width="1280" height="600"><img class="aula-ff" src="../../img/firefly-voo.svg" alt="" width="560" height="340"></figure>
+<p class="etiqueta-kicker">Ato I · Clareira · Mundo 02 de 18</p>
+<h1>Mundo 02 · Circuito</h1>
+<p class="lead">Protoboard, esquemas, série e paralelo: montar sem solda e ler o mapa do circuito.</p>
+<p>Aula de leitura do Mundo 02 do Firefly.ino, curso grátis de eletrônica e Arduino. No jogo, cada ideia vira exercício com circuito simulado, dicas e retorno na hora.</p>
+<p class="acoes"><a class="btn btn-luz" href="../../#/mundo/2">Jogar o Mundo 02</a> <a class="btn btn-papel" href="../">Todas as aulas</a></p>
+<section class="papel aula-licao" id="licao-02-1" aria-labelledby="t-02-1">
+  <p class="etiqueta-kicker">Lição 1 · 4 exercícios no jogo</p>
+  <h2 id="t-02-1">A protoboard por dentro</h2>
+  <p class="lead">Montar sem solda: o que está ligado com o quê.</p>
+  <h3>Furos que conversam em grupos</h3><p>A <strong>protoboard</strong> deixa montar circuitos sem solda. Por dentro, cada <strong>coluna de 5 furos</strong> (a até e) é uma tira de metal: tudo espetado nela fica ligado. A metade de baixo (f até j) tem as próprias tiras.</p><p>As faixas de cima, vermelha e azul, são os <strong>trilhos de alimentação</strong>: correm na horizontal e levam + e − para a placa toda.</p><h3>Esquema: o mapa do circuito</h3><p>Um <strong>esquema</strong> desenha o circuito com símbolos, sem se preocupar com a posição real das peças. A pilha são traços de tamanhos diferentes (o maior é o +), o resistor é um zigue-zague e o LED é um triângulo com uma barra e duas setinhas de luz.</p><p>A ponta do triângulo aponta para o <strong>catodo</strong>: é o sentido em que a corrente passa.</p>
+  <h3 class="aula-sub">Palavras novas</h3><dl><dt>Protoboard</dt><dd>Placa de montagem sem solda, com tiras de 5 furos ligados.</dd><dt>Trilho de alimentação</dt><dd>Linhas horizontais de + e − ao longo da protoboard.</dd><dt>Curto-circuito</dt><dd>Caminho sem resistência que desvia a corrente da peça.</dd><dt>Esquema</dt><dd>Desenho do circuito com símbolos.</dd></dl>
+  <h3 class="aula-sub">Regra para o caderno</h3><p>Na protoboard, cada coluna de 5 furos é um ponto só. Cada perna de uma peça vai num ponto diferente.</p>
+</section><section class="papel aula-licao" id="licao-02-2" aria-labelledby="t-02-2">
+  <p class="etiqueta-kicker">Lição 2 · 5 exercícios no jogo</p>
+  <h2 id="t-02-2">Série e paralelo</h2>
+  <p class="lead">Como a corrente e a tensão se dividem quando há mais de um caminho.</p>
+  <h3>Em série: um caminho só</h3><p>Em <strong>série</strong>, as peças ficam uma depois da outra. A <strong>mesma corrente</strong> passa por todas, e as resistências <strong>somam</strong>: 100 Ω + 220 Ω = 320 Ω.</p><p>Se uma peça em série abre, o caminho inteiro para. É o pisca-pisca antigo que apagava todo quando uma lâmpada queimava.</p><h3>Em paralelo: caminhos lado a lado</h3><p>Em <strong>paralelo</strong>, cada ramo liga direto na fonte. Todos recebem a <strong>mesma tensão</strong>, e as correntes dos ramos <strong>somam</strong> na pilha.</p><p>Cada LED em paralelo precisa do <strong>próprio resistor</strong>. Se um ramo abre, os outros continuam acesos.</p>
+  <h3 class="aula-sub">Palavras novas</h3><dl><dt>Série</dt><dd>Peças uma depois da outra: mesma corrente, resistências somam.</dd><dt>Paralelo</dt><dd>Ramos lado a lado: mesma tensão, correntes somam.</dd></dl>
+  <h3 class="aula-sub">Regra para o caderno</h3><p>Série: mesma corrente, resistências somam. Paralelo: mesma tensão, correntes somam; cada LED com o seu resistor.</p>
+</section>
+<nav class="aula-nav" aria-label="Outros mundos"><a href="../faisca/">← Mundo 01 · Faísca</a><a href="../primeira-luz/">Mundo 03 · Primeira Luz →</a></nav>
+</main>
+<footer class="rodape-jogo envelope"><p>Firefly.ino faz parte da <a href="/code-fauna/">Code Fauna</a>. Gratuito e open source. <a href="../../ementa/">Ementa</a> · <a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos</a> · <a href="https://github.com/YUCAVALCANTE/firefly-ino">Código no GitHub</a></p></footer>
+</body>
+</html>

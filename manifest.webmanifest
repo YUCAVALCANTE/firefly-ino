@@ -1,16 +1,16 @@
 {
-  "name": "Firefly.ino · Code Fauna",
+  "name": "Firefly.ino · Eletrônica e Arduino",
   "short_name": "Firefly.ino",
-  "start_url": "/firefly-ino/",
-  "scope": "/firefly-ino/",
+  "description": "Curso de eletrônica e Arduino grátis, jogando, do zero.",
+  "start_url": "./",
+  "scope": "./",
   "display": "standalone",
-  "background_color": "#0a1910",
-  "theme_color": "#0a1910",
+  "background_color": "#0b1f15",
+  "theme_color": "#0b1f15",
+  "lang": "pt-BR",
   "icons": [
-    {
-      "src": "img/favicon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml"
-    }
+    { "src": "img/icone.svg", "sizes": "any", "type": "image/svg+xml" },
+    { "src": "img/icone-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "img/icone-512.png", "sizes": "512x512", "type": "image/png" }
   ]
 }

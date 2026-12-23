@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://*.goatcounter.com; font-src 'self'; connect-src 'self' https://*.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+<title>Sensores · Aula 09 de Arduino e eletrônica · Firefly.ino</title>
+<meta name="description" content="Mundo 09 do curso grátis de Arduino e eletrônica Firefly.ino: Temperatura, umidade, distância e presença: ler o mundo e desconfiar do número estranho.">
+<meta name="theme-color" content="#0b1f15">
+<link rel="canonical" href="https://yucavalcante.com/firefly-ino/aulas/sensores/">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Sensores · Aula 09 de Arduino e eletrônica · Firefly.ino">
+<meta property="og:description" content="Mundo 09 do curso grátis de Arduino e eletrônica Firefly.ino: Temperatura, umidade, distância e presença: ler o mundo e desconfiar do número estranho.">
+<meta property="og:url" content="https://yucavalcante.com/firefly-ino/aulas/sensores/">
+<meta property="og:image" content="https://yucavalcante.com/firefly-ino/img/og.png">
+<link rel="stylesheet" href="../../css/jogo.css?v=1">
+<script src="/code-fauna/js/medicao.js" defer></script>
+</head>
+<body class="aula-estatica">
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="topo"><div class="envelope topo-linha">
+  <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt;</span><span class="vt" aria-hidden="true"> Code Fauna</span></a>
+  <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="40" height="40"><span>Firefly<b>.ino</b></span></a>
+  <nav class="menu" aria-label="Principal"><a href="../../">Jogar</a><a href="../../aulas/">Aulas</a><a href="../../ementa/">Ementa</a></nav>
+</div></header>
+<main id="conteudo" class="envelope pagina">
+<figure class="palco aula-palco"><img src="../../img/palco-3.webp" alt="" width="1280" height="600"><img class="aula-ff" src="../../img/firefly-voo.svg" alt="" width="560" height="340"></figure>
+<p class="etiqueta-kicker">Ato III · Mata · Mundo 09 de 18</p>
+<h1>Mundo 09 · Sensores</h1>
+<p class="lead">Temperatura, umidade, distância e presença: ler o mundo e desconfiar do número estranho.</p>
+<p>Aula de leitura do Mundo 09 do Firefly.ino, curso grátis de eletrônica e Arduino. No jogo, cada ideia vira exercício com circuito simulado, dicas e retorno na hora.</p>
+<p class="acoes"><a class="btn btn-luz" href="../../#/mundo/9">Jogar o Mundo 09</a> <a class="btn btn-papel" href="../">Todas as aulas</a></p>
+<section class="papel aula-licao" id="licao-09-1" aria-labelledby="t-09-1">
+  <p class="etiqueta-kicker">Lição 1 · 5 exercícios no jogo</p>
+  <h2 id="t-09-1">Sensores de ambiente</h2>
+  <p class="lead">Do fenômeno ao número: faixa, precisão e leituras suspeitas.</p>
+  <h3>Sensor traduz o mundo em sinal</h3><p>Um <strong>sensor</strong> transforma algo físico (calor, luz, umidade) em sinal elétrico. Uns dão <strong>tensão analógica</strong>, como o <strong>LM35</strong>: 10 mV por °C. Outros mandam o número pronto por um <strong>protocolo digital</strong>, como o <strong>DHT22</strong>, que mede temperatura e umidade num fio só.</p><p>Antes de confiar, leia a <strong>folha de dados</strong> (datasheet): <strong>faixa</strong> (o DHT22 vai de −40 a 80 °C) e <strong>precisão</strong> (±0,5 °C). Fora disso, o número não vale.</p><h3>Leitura estranha é pista</h3><p>Valores impossíveis contam histórias: <strong>85 °C</strong> fixo, <strong>−127</strong>, <strong>0</strong> sempre ou <strong>NaN</strong> (não é número) costumam ser fio solto, sensor sem alimentação, biblioteca errada ou leitura rápida demais. O DHT22 só aguenta <strong>uma leitura a cada 2 s</strong>.</p>
+  <h3 class="aula-sub">Palavras novas</h3><dl><dt>Folha de dados</dt><dd>Documento do fabricante com faixa, precisão e ligações.</dd><dt>Precisão</dt><dd>Quanto a leitura pode errar, como ±0,5 °C.</dd><dt>Calibração</dt><dd>Comparar com referência e ajustar o desvio.</dd></dl>
+  <h3 class="aula-sub">Regra para o caderno</h3><p>Leitura impossível é pista: confira energia, fio, biblioteca, intervalo e referência, nessa ordem.</p>
+</section><section class="papel aula-licao" id="licao-09-2" aria-labelledby="t-09-2">
+  <p class="etiqueta-kicker">Lição 2 · 5 exercícios no jogo</p>
+  <h2 id="t-09-2">Distância e presença</h2>
+  <p class="lead">Ultrassom, eco, ruído e filtro.</p>
+  <h3>O eco mede a distância</h3><p>O <strong>HC-SR04</strong> solta um apito de ultrassom e mede quanto tempo o <strong>eco</strong> leva para voltar. O som anda uns <strong>343 m/s</strong> (0,0343 cm por microssegundo) e faz ida e volta, então: <strong>distância = tempo × 0,0343 ÷ 2</strong>.</p><h3>Um ponto fora da curva</h3><p>Sensores erram de vez em quando: um eco perdido, um reflexo torto. No gráfico, um pico de 180 cm no meio de leituras de 32 cm. Em vez de confiar em uma leitura, use a <strong>mediana</strong> das últimas 5: o pico some.</p>
+  <h3 class="aula-sub">Palavras novas</h3><dl><dt>Eco</dt><dd>O som que volta depois de bater no obstáculo.</dd><dt>Mediana</dt><dd>O valor do meio depois de ordenar; resiste a picos.</dd><dt>PIR</dt><dd>Sensor de movimento por infravermelho do calor.</dd></dl>
+  <h3 class="aula-sub">Regra para o caderno</h3><p>Distância por eco: µs × 0,0343 ÷ 2. Leitura com picos: use a mediana de várias.</p>
+</section>
+<nav class="aula-nav" aria-label="Outros mundos"><a href="../tempo/">← Mundo 08 · Tempo</a><a href="../movimento/">Mundo 10 · Movimento →</a></nav>
+</main>
+<footer class="rodape-jogo envelope"><p>Firefly.ino faz parte da <a href="/code-fauna/">Code Fauna</a>. Gratuito e open source. <a href="../../ementa/">Ementa</a> · <a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos</a> · <a href="https://github.com/YUCAVALCANTE/firefly-ino">Código no GitHub</a></p></footer>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://*.goatcounter.com; font-src 'self'; connect-src 'self' https://*.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+<title>Faísca · Aula 01 de Arduino e eletrônica · Firefly.ino</title>
+<meta name="description" content="Mundo 01 do curso grátis de Arduino e eletrônica Firefly.ino: Tensão, corrente e resistência: o que faz um LED acender e o que o faz queimar.">
+<meta name="theme-color" content="#0b1f15">
+<link rel="canonical" href="https://yucavalcante.com/firefly-ino/aulas/faisca/">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Faísca · Aula 01 de Arduino e eletrônica · Firefly.ino">
+<meta property="og:description" content="Mundo 01 do curso grátis de Arduino e eletrônica Firefly.ino: Tensão, corrente e resistência: o que faz um LED acender e o que o faz queimar.">
+<meta property="og:url" content="https://yucavalcante.com/firefly-ino/aulas/faisca/">
+<meta property="og:image" content="https://yucavalcante.com/firefly-ino/img/og.png">
+<link rel="stylesheet" href="../../css/jogo.css?v=1">
+<script src="/code-fauna/js/medicao.js" defer></script>
+</head>
+<body class="aula-estatica">
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="topo"><div class="envelope topo-linha">
+  <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt;</span><span class="vt" aria-hidden="true"> Code Fauna</span></a>
+  <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="40" height="40"><span>Firefly<b>.ino</b></span></a>
+  <nav class="menu" aria-label="Principal"><a href="../../">Jogar</a><a href="../../aulas/">Aulas</a><a href="../../ementa/">Ementa</a></nav>
+</div></header>
+<main id="conteudo" class="envelope pagina">
+<figure class="palco aula-palco"><img src="../../img/palco-1.webp" alt="" width="1280" height="600"><img class="aula-ff" src="../../img/firefly-voo.svg" alt="" width="560" height="340"></figure>
+<p class="etiqueta-kicker">Ato I · Clareira · Mundo 01 de 18</p>
+<h1>Mundo 01 · Faísca</h1>
+<p class="lead">Tensão, corrente e resistência: o que faz um LED acender e o que o faz queimar.</p>
+<p>Aula de leitura do Mundo 01 do Firefly.ino, curso grátis de eletrônica e Arduino. No jogo, cada ideia vira exercício com circuito simulado, dicas e retorno na hora.</p>
+<p class="acoes"><a class="btn btn-luz" href="../../#/mundo/1">Jogar o Mundo 01</a> <a class="btn btn-papel" href="../">Todas as aulas</a></p>
+<section class="papel aula-licao" id="licao-01-1" aria-labelledby="t-01-1">
+  <p class="etiqueta-kicker">Lição 1 · 5 exercícios no jogo</p>
+  <h2 id="t-01-1">Pressão, fluxo e freio</h2>
+  <p class="lead">Tensão, corrente, resistência e o circuito fechado.</p>
+  <h3>A luz precisa de um caminho</h3><p>A mata apagou. Para um LED acender, a eletricidade precisa sair da pilha, passar por ele e <strong>voltar para a pilha</strong>. Esse caminho completo se chama <strong>circuito fechado</strong>.</p><p>Veja os dois circuitos: são iguais, menos a <strong>chave</strong>. Com a chave fechada, o caminho existe e o LED acende. Com a chave aberta, o caminho se rompe e nada passa.</p><h3>Três palavras para o resto da jornada</h3><p>Pense num riacho descendo a encosta. A <strong>tensão</strong> (volts, V) é o desnível: o empurrão. A <strong>corrente</strong> (ampères, A) é quanta água passa por segundo. A <strong>resistência</strong> (ohms, Ω) é um estreitamento que freia o fluxo.</p><p>Uma pilha AA dá <strong>1,5 V</strong>. Duas pilhas em série, com o + de uma encostado no − da outra, somam: <strong>3 V</strong>. Num LED, a corrente costuma ser pequena, medida em <strong>miliampères</strong> (mA): 1 A = 1000 mA.</p>
+  <h3 class="aula-sub">Palavras novas</h3><dl><dt>Tensão (V)</dt><dd>O empurrão que faz a corrente andar; o desnível do riacho.</dd><dt>Corrente (A, mA)</dt><dd>Quanta carga passa por segundo; 1 A = 1000 mA.</dd><dt>Resistência (Ω)</dt><dd>O quanto uma peça freia a corrente.</dd><dt>Circuito fechado</dt><dd>Caminho completo do + ao −, passando pelas peças.</dd></dl>
+  <h3 class="aula-sub">Regra para o caderno</h3><p>Sem caminho fechado do + ao −, não há corrente. Pilhas em série somam as tensões.</p>
+</section><section class="papel aula-licao" id="licao-01-2" aria-labelledby="t-01-2">
+  <p class="etiqueta-kicker">Lição 2 · 4 exercícios no jogo</p>
+  <h2 id="t-01-2">A lei de Ohm e o resistor do LED</h2>
+  <p class="lead">V = R × I na prática: o resistor certo para o LED não queimar.</p>
+  <h3>V = R × I</h3><p>A <strong>lei de Ohm</strong> liga as três palavras: <strong>tensão = resistência × corrente</strong>. Mantendo a tensão, mais resistência quer dizer menos corrente.</p><p>Exemplo: 3 V sobre um resistor de 150 Ω dão I = V ÷ R = 3 ÷ 150 = 0,02 A, ou seja, <strong>20 mA</strong>.</p><h3>O LED gasta uma parte da tensão</h3><p>O LED tem <strong>polaridade</strong>: a perna comprida (dobrada) é o <strong>anodo (+)</strong>; o lado chato do corpo marca o <strong>catodo (−)</strong>. Ao contrário, ele não acende.</p><p>Aceso, um LED vermelho segura cerca de <strong>2 V</strong> para ele. O resto da tensão fica no resistor, que limita a corrente. Sem resistor, a corrente dispara e o LED <strong>queima</strong>.</p><p>Para 3 V e um LED vermelho a 20 mA: R = (3 − 2) ÷ 0,02 = <strong>50 Ω</strong>. Como resistor vem em valores comerciais, escolhemos o próximo acima: <strong>68 Ω</strong>.</p>
+  <h3 class="aula-sub">Palavras novas</h3><dl><dt>Lei de Ohm</dt><dd>V = R × I; também I = V ÷ R e R = V ÷ I.</dd><dt>Anodo e catodo</dt><dd>Perna + (comprida, dobrada) e perna − (lado chato) do LED.</dd><dt>Resistor limitador</dt><dd>Resistor em série que segura a corrente do LED.</dd></dl>
+  <h3 class="aula-sub">Regra para o caderno</h3><p>Resistor do LED: R = (tensão da fonte − tensão do LED) ÷ corrente. Arredonde para o valor comercial acima.</p>
+</section>
+<nav class="aula-nav" aria-label="Outros mundos"><a href="../">Todas as aulas</a><a href="../circuito/">Mundo 02 · Circuito →</a></nav>
+</main>
+<footer class="rodape-jogo envelope"><p>Firefly.ino faz parte da <a href="/code-fauna/">Code Fauna</a>. Gratuito e open source. <a href="../../ementa/">Ementa</a> · <a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos</a> · <a href="https://github.com/YUCAVALCANTE/firefly-ino">Código no GitHub</a></p></footer>
+</body>
+</html>

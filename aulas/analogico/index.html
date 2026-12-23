@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://*.goatcounter.com; font-src 'self'; connect-src 'self' https://*.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+<title>Analógico · Aula 05 de Arduino e eletrônica · Firefly.ino</title>
+<meta name="description" content="Mundo 05 do curso grátis de Arduino e eletrônica Firefly.ino: Do mundo contínuo ao número: analogRead, divisores de tensão e sensores resistivos.">
+<meta name="theme-color" content="#0b1f15">
+<link rel="canonical" href="https://yucavalcante.com/firefly-ino/aulas/analogico/">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Analógico · Aula 05 de Arduino e eletrônica · Firefly.ino">
+<meta property="og:description" content="Mundo 05 do curso grátis de Arduino e eletrônica Firefly.ino: Do mundo contínuo ao número: analogRead, divisores de tensão e sensores resistivos.">
+<meta property="og:url" content="https://yucavalcante.com/firefly-ino/aulas/analogico/">
+<meta property="og:image" content="https://yucavalcante.com/firefly-ino/img/og.png">
+<link rel="stylesheet" href="../../css/jogo.css?v=1">
+<script src="/code-fauna/js/medicao.js" defer></script>
+</head>
+<body class="aula-estatica">
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="topo"><div class="envelope topo-linha">
+  <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt;</span><span class="vt" aria-hidden="true"> Code Fauna</span></a>
+  <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="40" height="40"><span>Firefly<b>.ino</b></span></a>
+  <nav class="menu" aria-label="Principal"><a href="../../">Jogar</a><a href="../../aulas/">Aulas</a><a href="../../ementa/">Ementa</a></nav>
+</div></header>
+<main id="conteudo" class="envelope pagina">
+<figure class="palco aula-palco"><img src="../../img/palco-2.webp" alt="" width="1280" height="600"><img class="aula-ff" src="../../img/firefly-voo.svg" alt="" width="560" height="340"></figure>
+<p class="etiqueta-kicker">Ato II · Riacho · Mundo 05 de 18</p>
+<h1>Mundo 05 · Analógico</h1>
+<p class="lead">Do mundo contínuo ao número: analogRead, divisores de tensão e sensores resistivos.</p>
+<p>Aula de leitura do Mundo 05 do Firefly.ino, curso grátis de eletrônica e Arduino. No jogo, cada ideia vira exercício com circuito simulado, dicas e retorno na hora.</p>
+<p class="acoes"><a class="btn btn-luz" href="../../#/mundo/5">Jogar o Mundo 05</a> <a class="btn btn-papel" href="../">Todas as aulas</a></p>
+<section class="papel aula-licao" id="licao-05-1" aria-labelledby="t-05-1">
+  <p class="etiqueta-kicker">Lição 1 · 4 exercícios no jogo</p>
+  <h2 id="t-05-1">De tensão a número</h2>
+  <p class="lead">analogRead, 10 bits e o map().</p>
+  <h3>Uma régua de 1024 degraus</h3><p>Os pinos <strong>A0 a A5</strong> do Uno medem tensão com um <strong>conversor analógico-digital</strong> de <strong>10 bits</strong>: 0 V vira <strong>0</strong> e 5 V vira <strong>1023</strong>. São 1024 degraus de uns 4,9 mV.</p><p>O <strong>potenciômetro</strong> é um resistor com um cursor: as pontas vão a 5 V e GND, e o pino do meio entrega qualquer tensão entre os dois.</p><h3>Converter a leitura com map()</h3><p><strong>map(valor, 0, 1023, 0, 100)</strong> leva a leitura para outra escala, aqui de 0 a 100 %. Atenção: map() faz conta <strong>inteira</strong> e corta as casas decimais.</p><pre class="codigo" translate="no"><code>int leitura = analogRead(A0);          // 0 a 1023
+int porcento = map(leitura, 0, 1023, 0, 100);
+float volts = leitura * 5.0 / 1023;</code></pre>
+  <h3 class="aula-sub">Palavras novas</h3><dl><dt>analogRead()</dt><dd>Lê a tensão do pino como número de 0 a 1023 (10 bits).</dd><dt>Conversor AD</dt><dd>Transforma tensão em número.</dd><dt>map()</dt><dd>Muda a escala de um valor, com conta inteira.</dd></dl>
+  <h3 class="aula-sub">Regra para o caderno</h3><p>No Uno, analogRead vai de 0 (0 V) a 1023 (5 V). Volts = leitura × 5 ÷ 1023.</p>
+</section><section class="papel aula-licao" id="licao-05-2" aria-labelledby="t-05-2">
+  <p class="etiqueta-kicker">Lição 2 · 4 exercícios no jogo</p>
+  <h2 id="t-05-2">Divisor de tensão e LDR</h2>
+  <p class="lead">Transformar resistência em tensão para o Arduino ler.</p>
+  <h3>Dois resistores dividem a tensão</h3><p>Dois resistores em série entre 5 V e GND formam um <strong>divisor de tensão</strong>. No ponto do meio: <strong>Vout = Vin × R2 ÷ (R1 + R2)</strong>. Com dois iguais, sai metade.</p><h3>O LDR muda com a luz</h3><p>O <strong>LDR</strong> é um resistor que muda com a luz: no escuro passa de centenas de kΩ, no claro cai para poucos kΩ. Ele não gera tensão: precisa de um divisor para virar algo que o pino leia.</p><p>Com o LDR em cima (no 5 V) e 10 kΩ embaixo, mais luz → LDR menor → <strong>mais tensão</strong> em A0.</p>
+  <h3 class="aula-sub">Palavras novas</h3><dl><dt>Divisor de tensão</dt><dd>Dois resistores em série; no meio, Vout = Vin × R2 ÷ (R1 + R2).</dd><dt>LDR</dt><dd>Resistor que diminui com a luz.</dd><dt>NTC</dt><dd>Termistor que diminui com o calor.</dd></dl>
+  <h3 class="aula-sub">Regra para o caderno</h3><p>Sensor que muda de resistência entra num divisor para virar tensão; a posição dele define se a leitura sobe ou desce.</p>
+</section>
+<nav class="aula-nav" aria-label="Outros mundos"><a href="../sinais/">← Mundo 04 · Sinais</a><a href="../pulso/">Mundo 06 · Pulso →</a></nav>
+</main>
+<footer class="rodape-jogo envelope"><p>Firefly.ino faz parte da <a href="/code-fauna/">Code Fauna</a>. Gratuito e open source. <a href="../../ementa/">Ementa</a> · <a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos</a> · <a href="https://github.com/YUCAVALCANTE/firefly-ino">Código no GitHub</a></p></footer>
+</body>
+</html>

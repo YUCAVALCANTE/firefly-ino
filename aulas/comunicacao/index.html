@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://*.goatcounter.com; font-src 'self'; connect-src 'self' https://*.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+<title>Comunicação · Aula 12 de Arduino e eletrônica · Firefly.ino</title>
+<meta name="description" content="Mundo 12 do curso grátis de Arduino e eletrônica Firefly.ino: UART, I2C e SPI: fazer placas, sensores e telas conversarem.">
+<meta name="theme-color" content="#0b1f15">
+<link rel="canonical" href="https://yucavalcante.com/firefly-ino/aulas/comunicacao/">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Comunicação · Aula 12 de Arduino e eletrônica · Firefly.ino">
+<meta property="og:description" content="Mundo 12 do curso grátis de Arduino e eletrônica Firefly.ino: UART, I2C e SPI: fazer placas, sensores e telas conversarem.">
+<meta property="og:url" content="https://yucavalcante.com/firefly-ino/aulas/comunicacao/">
+<meta property="og:image" content="https://yucavalcante.com/firefly-ino/img/og.png">
+<link rel="stylesheet" href="../../css/jogo.css?v=1">
+<script src="/code-fauna/js/medicao.js" defer></script>
+</head>
+<body class="aula-estatica">
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="topo"><div class="envelope topo-linha">
+  <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt;</span><span class="vt" aria-hidden="true"> Code Fauna</span></a>
+  <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="40" height="40"><span>Firefly<b>.ino</b></span></a>
+  <nav class="menu" aria-label="Principal"><a href="../../">Jogar</a><a href="../../aulas/">Aulas</a><a href="../../ementa/">Ementa</a></nav>
+</div></header>
+<main id="conteudo" class="envelope pagina">
+<figure class="palco aula-palco"><img src="../../img/palco-3.webp" alt="" width="1280" height="600"><img class="aula-ff" src="../../img/firefly-voo.svg" alt="" width="560" height="340"></figure>
+<p class="etiqueta-kicker">Ato III · Mata · Mundo 12 de 18</p>
+<h1>Mundo 12 · Comunicação</h1>
+<p class="lead">UART, I2C e SPI: fazer placas, sensores e telas conversarem.</p>
+<p>Aula de leitura do Mundo 12 do Firefly.ino, curso grátis de eletrônica e Arduino. No jogo, cada ideia vira exercício com circuito simulado, dicas e retorno na hora.</p>
+<p class="acoes"><a class="btn btn-luz" href="../../#/mundo/12">Jogar o Mundo 12</a> <a class="btn btn-papel" href="../">Todas as aulas</a></p>
+<section class="papel aula-licao" id="licao-12-1" aria-labelledby="t-12-1">
+  <p class="etiqueta-kicker">Lição 1 · 4 exercícios no jogo</p>
+  <h2 id="t-12-1">Serial (UART)</h2>
+  <p class="lead">TX, RX, GND comum e a mesma velocidade dos dois lados.</p>
+  <h3>Dois fios cruzados</h3><p>A <strong>UART</strong> manda bytes por um fio, um bit de cada vez. O <strong>TX</strong> (transmite) de um vai no <strong>RX</strong> (recebe) do outro, cruzado, e os <strong>GND</strong> se juntam.</p><p>Os dois lados precisam combinar a velocidade, o <strong>baud</strong>. Em 9600 baud, cada byte leva 10 bits (8 de dado + início + fim): <strong>960 bytes por segundo</strong>.</p><h3>Lixo na tela é baud errado</h3><p>Se o monitor serial mostra símbolos sem sentido, quase sempre a velocidade está diferente: o código pede <strong>Serial.begin(115200)</strong> e o monitor está em 9600.</p>
+  <h3 class="aula-sub">Palavras novas</h3><dl><dt>UART / serial</dt><dd>Envio bit a bit por TX e RX, cruzados, com GND comum.</dd><dt>Baud</dt><dd>Velocidade combinada; 9600 baud ≈ 960 bytes/s.</dd><dt>Nível lógico</dt><dd>A tensão do HIGH: 5 V no Uno, 3,3 V em muitos módulos.</dd></dl>
+  <h3 class="aula-sub">Regra para o caderno</h3><p>Serial: TX no RX (cruzado), GND comum, baud igual e níveis compatíveis.</p>
+</section><section class="papel aula-licao" id="licao-12-2" aria-labelledby="t-12-2">
+  <p class="etiqueta-kicker">Lição 2 · 4 exercícios no jogo</p>
+  <h2 id="t-12-2">I2C e SPI</h2>
+  <p class="lead">Vários dispositivos em poucos fios: endereços e seleção.</p>
+  <h3>I2C: dois fios, cada um com seu endereço</h3><p>No <strong>I2C</strong>, todos ficam nos mesmos dois fios: <strong>SDA</strong> (dados) e <strong>SCL</strong> (relógio). Cada dispositivo tem um <strong>endereço</strong>: o sensor BME280 é <strong>0x76</strong> (ou 0x77), o OLED <strong>0x3C</strong>, o relógio DS3231 <strong>0x68</strong>. A placa chama pelo endereço.</p><p>As linhas precisam de <strong>resistores de pull-up</strong> (muitos módulos já trazem). O programa <strong>scanner I2C</strong> lista os endereços encontrados.</p><h3>SPI: mais fios, mais rápido</h3><p>O <strong>SPI</strong> usa MOSI, MISO e SCK em comum e <strong>um fio CS</strong> (seleção) para cada dispositivo. É mais rápido que o I2C; cartões SD e telas grandes costumam usar SPI.</p>
+  <h3 class="aula-sub">Palavras novas</h3><dl><dt>I2C</dt><dd>Dois fios (SDA, SCL); cada dispositivo com um endereço.</dd><dt>SPI</dt><dd>MOSI, MISO e SCK em comum, um CS por dispositivo; mais rápido.</dd><dt>Endereço I2C</dt><dd>Número que identifica o dispositivo no barramento, como 0x76.</dd></dl>
+  <h3 class="aula-sub">Regra para o caderno</h3><p>I2C: endereços diferentes nos mesmos 2 fios. SPI: um CS para cada. Nada responde? Comece pelo físico.</p>
+</section>
+<nav class="aula-nav" aria-label="Outros mundos"><a href="../tela/">← Mundo 11 · Tela</a><a href="../memoria/">Mundo 13 · Memória →</a></nav>
+</main>
+<footer class="rodape-jogo envelope"><p>Firefly.ino faz parte da <a href="/code-fauna/">Code Fauna</a>. Gratuito e open source. <a href="../../ementa/">Ementa</a> · <a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos</a> · <a href="https://github.com/YUCAVALCANTE/firefly-ino">Código no GitHub</a></p></footer>
+</body>
+</html>
