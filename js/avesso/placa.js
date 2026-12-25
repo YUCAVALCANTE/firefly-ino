@@ -306,6 +306,7 @@ export function novaPlaca(cfg = {}) {
         if (!lig()) { M.avanca(5000); return 0; }
         if (!temBroker()) { M.avanca(1e6); return 0; }
         if (o.porta === 8883 && !o.net.seg) { M.avanca(3e5); suspeita('porta', 'A porta 8883 espera TLS: use WiFiClientSecure com o certificado.', 'Port 8883 expects TLS: use WiFiClientSecure with the certificate.'); return 0; }
+        if (o.net.seg && o.porta === 1883) { M.avanca(3e5); suspeita('porta', 'O cliente fala TLS e a porta 1883 do broker espera texto aberto: use a 8883.', 'The client speaks TLS and broker port 1883 expects plain text: use 8883.'); return 0; }
         if (o.net.seg && !o.net.ca && !o.net.inseguro) { M.avanca(3e5); suspeita('semca', 'WiFiClientSecure sem `setCACert`: a placa não tem como conferir o servidor e recusa.', 'WiFiClientSecure without `setCACert`: the board cannot verify the server and refuses.'); return 0; }
         if (R.senha && s !== R.senha) { M.avanca(2e5); suspeita('senha', 'O broker recusou o usuário ou a senha.', 'The broker refused the user or password.'); return 0; }
         M.avanca(o.net.seg ? 9e5 : 1.5e5); if (!temBroker()) return 0; o.con = true; o.adeus = false; o.subs = []; x.ok = true; B.sessoes.push({ t: M.t, id, tls: !!o.net.seg, conferido: !!o.net.ca, will: o.will }); return 1;
