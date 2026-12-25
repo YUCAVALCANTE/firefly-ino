@@ -11,7 +11,9 @@ export function sorteio(semente) {
 }
 // «português|english» dentro do código: o mesmo sketch com nomes e comentários no idioma da tela
 export const noIdioma = (codigo, lang) => String(codigo).replace(/«([^|»]*)\|([^»]*)»/g, (_, p, e) => lang === 'en' ? e : p);
-export const tr = (x, lang) => Array.isArray(x) ? x[lang === 'en' ? 1 : 0] : x;
+export const tr = (x, lang) => { const y = Array.isArray(x) ? x[lang === 'en' ? 1 : 0] : x; return typeof y === 'string' ? noIdioma(y, lang) : y; };
+// ruído que se repete igual para a mesma semente: de -1 a 1, muda a cada chamada de instante diferente
+export const ruido = (s = 1) => t => { const x = Math.sin((Math.floor(t * 20) + 1) * 12.9898 + s * 78.233) * 43758.5453; return (x - Math.floor(x)) * 2 - 1; };
 
 // ---------- leitura do que aconteceu ----------
 // trocas de um pino: [[ms, valor]...]
@@ -20,6 +22,12 @@ export const em = (r, p, ms) => { let v = 0; for (const [t, x] of r.pinos.get(p)
 export const subidas = (r, p) => { const o = []; let a = 0; for (const [t, v] of r.pinos.get(p) || []) { if (v > 0 && a === 0) o.push(t / 1000); a = v; } return o; };
 export const descidas = (r, p) => { const o = []; let a = 0; for (const [t, v] of r.pinos.get(p) || []) { if (v === 0 && a > 0) o.push(t / 1000); a = v; } return o; };
 export const ligado = (r, p, a, b) => { let s = 0, v = 0, t0 = a; for (const [tu, x] of r.pinos.get(p) || []) { const t = tu / 1000; if (t <= a) { v = x; continue; } if (t >= b) break; s += v * (t - t0); t0 = t; v = x; } return s + v * (b - t0); };
+// vários pinos juntos: [{ a, b, v:'010' }] em ms; os instantes entre um digitalWrite e o seguinte (menos de 2 ms) somem
+export const fases = (r, pinos, dur = r.t) => {
+  const ts = [...new Set(pinos.flatMap(p => (r.pinos.get(p) || []).map(([t]) => t / 1000)))].sort((x, y) => x - y).concat(dur), o = []; let a = 0;
+  for (const t of ts) { const v = pinos.map(p => em(r, p, a) > 0 ? 1 : 0).join(''); if (t - a >= 2) { const u = o[o.length - 1]; if (u && u.v === v) u.b = t; else o.push({ a: u ? u.b : a, b: t, v }); } a = t; }
+  return o;
+};
 export const n1 = (x, lang, d = 1) => { const s = (Math.round(x * 10 ** d) / 10 ** d).toString(); return lang === 'en' ? s : s.replace('.', ','); };
 
 const TOLERA_SEMPRE = new Set([]);

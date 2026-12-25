@@ -388,12 +388,12 @@ export function montar(fonte, M) {
   const copia = v => Array.isArray(v) ? v.map(copia) : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, copia(x)])) : v;
   function zero(t) {
     if (t.k === 'arr') return Array.from({ length: t.n }, () => zero(t.de));
-    if (t.k === 'struct') return Object.fromEntries(t.campos.map(c => [c.nome, zero(c.t)]));
+    if (t.k === 'struct') return Object.fromEntries(t.campos.map(c => [c.nome, c.iniF ? c.iniF([]) : zero(c.t)]));
     return t.k === 'str' || t.k === 'cstr' ? '' : 0;
   }
   function vazio(t) { // local sem valor inicial: ler antes de gravar é erro
     if (t.k === 'arr') return Array.from({ length: t.n }, () => vazio(t.de));
-    if (t.k === 'struct') return Object.fromEntries(t.campos.map(c => [c.nome, c.ini ? null : vazio(c.t)]));
+    if (t.k === 'struct') return Object.fromEntries(t.campos.map(c => [c.nome, c.iniF ? c.iniF([]) : vazio(c.t)]));
     return t.k === 'str' ? '' : undefined;
   }
   const cteDe = (e, S) => { const x = ex(e, S); if (x.cte === undefined) erro(e.l, 'O tamanho precisa ser um número fixo ou uma constante (`const`).', 'The size must be a fixed number or a constant (`const`).'); return x.cte; };
