@@ -260,7 +260,7 @@ export function novaPlaca(cfg = {}) {
   }
   if (uno) {
     const cel = (e, l) => { if (e < 0 || e >= 1024) falhaRodando(l, `A EEPROM do Uno vai de 0 a 1023; o endereço ${e} não existe.`, `The Uno EEPROM goes from 0 to 1023; address ${e} does not exist.`); return e; };
-    const poe = (e, b) => { if (M.emISR) naISR('EEPROM'); M.desgaste[e]++; log.eepromGrava++; M.avanca(3300); eeprom[e] = b & 255; }; // 3,3 ms por byte; se faltar energia antes do fim, o byte não muda
+    const poe = (e, b) => { if (M.emISR) naISR('EEPROM'); M.desgaste[e]++; log.eepromGrava++; if (cfg.quedaNoByte?.includes(log.eepromGrava)) { M.avanca(1500); eeprom[e] = b & 255 ^ 0xA5; log.resets.push({ t: M.t, por: 'energia' }); throw RESET; }  M.avanca(3300); eeprom[e] = b & 255; }; // 3,3 ms por byte; quedaNoByte corta a energia no meio de um byte, que fica estragado
     M.objetos.EEPROM = O('EEPROM', { length: f('int', [], () => 1024), read: f(T.u8, ['int'], (M, [e], l) => eeprom[cel(e, l)]), write: f(T.void, ['int', T.u8], (M, [e, b], l) => poe(cel(e, l), b)), update: f(T.void, ['int', T.u8], (M, [e, b], l) => { if (eeprom[cel(e, l)] !== b) poe(e, b); }),
       put: f(T.void, ['int', Q.any], (M, [e, a], l) => { const bs = emBytes(a.t, a.v); cel(e, l); cel(e + bs.length - 1, l); bs.forEach((b, i) => { if (eeprom[e + i] !== b) poe(e + i, b); }); }),
       get: f(T.void, ['int', Q.ref], (M, [e, r], l) => { const n = bytesDe(r.t); cel(e, l); cel(e + n - 1, l); r.s(deBytes(r.t, eeprom.slice(e, e + n))); }) });
