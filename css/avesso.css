@@ -99,7 +99,7 @@
 .av-etapa { display: grid; gap: 18px 24px; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); grid-template-areas: "enun res" "prat res"; grid-template-rows: auto 1fr; align-items: start; }
 .av-etapa.comfig { grid-template-areas: "enun lig" "prat res"; }
 .av-enun { grid-area: enun; } .av-prat { grid-area: prat; min-width: 0; } .av-res { grid-area: res; min-width: 0; scroll-margin-top: 10px; } .av-ligacao { grid-area: lig; align-self: center; }
-.av-enun h1 { font-size: 1.45rem; } .av-enun p { font-size: 1.05rem; } .av-enun p:last-child { margin-bottom: 0; }
+.av-enun h1 { font-size: 1.45rem; } .av-enun p { font-size: 1.05rem; } .av-enun ol { margin: 0 0 .8em; padding-left: 1.5em; font-size: 1.04rem; } .av-enun li { margin-bottom: 4px; } .av-enun p:last-child { margin-bottom: 0; }
 .av-fig { width: min(100%, 520px); margin-inline: auto; }
 .av-res:focus-visible { outline: 0; }
 .av-res > .retorno { margin: 0 0 14px; } .av-res .retorno .btn { margin: 4px 6px 10px; } .av-res .retorno p { font-size: 1.04rem; } .av-res .retorno.ok p:not(.retorno-titulo) { font-weight: 500; color: var(--tinta); }

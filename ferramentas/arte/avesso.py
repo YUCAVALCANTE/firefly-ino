@@ -5,11 +5,15 @@ Gera img/avesso/mapa-pc.webp, mapa-cel.webp e uma cena por missão (a01.webp ...
 Uso: python3 ferramentas/arte/avesso.py PASTA_TEMPORARIA   (precisa de node com playwright e do Pillow)
 As posições das tocas ficam em js/avesso/tocas.js, escrito por este programa."""
 import json, math, os, random, subprocess, sys
-from papel import defs, camada, fino, brilho, fio, paisagem, arvore, palmeira, samambaia
+from papel import defs as defs_papel, camada, fino, brilho, fio, paisagem, arvore, palmeira, samambaia
 
 RAIZ = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 CREME, CREME2, KRAFT, COBRE, LUZ = "#efe4c2", "#d9cb9a", "#a27a4a", "#d08a4a", "#e8f060"
 PRETO, METAL, PLACA, AGUA, VERM = "#1b1712", "#aeb8b0", "#14573a", "#3f7f86", "#b8482e"
+
+def defs(k, sombra):
+    """Os filtros da mata, com folga para a sombra das peças pequenas não sair cortada."""
+    return defs_papel(k, sombra).replace('x="-12%" y="-12%" width="130%" height="135%"', 'x="-40%" y="-40%" width="180%" height="190%"').replace('x="-20%" y="-20%" width="140%" height="150%"', 'x="-40%" y="-40%" width="180%" height="190%"')
 
 # ---------- peças de papel (desenhadas em torno de 0,0; cabem em 200 x 130) ----------
 def r(x, y, w, h, c, rx=3, ex=""): return f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{rx}" fill="{c}" {ex}/>'

@@ -80,7 +80,7 @@ const pisca = base3.replace('    case TRAVESSIA: if (passou >= 7000) entra(LIMPA
 const mundo = () => ({ volta: 1000, pecas: [...P.map((p, i) => ({ t: 'led', pino: p, r: 330, cor: ['vermelho', 'amarelo', 'verde', 'vermelho', 'verde'][i] })), { t: 'botao', pino: 2, toques: [] }] });
 const bt = (S, toques) => [...mundo().pecas.slice(0, 5), { t: 'botao', pino: 2, sem: S.int(1, 9), toques }];
 const sinais = [[12, ['vermelho', 'red']], [11, ['amarelo', 'yellow']], [10, ['verde', 'green']], [9, ['ped. vermelho', 'ped. red']], [8, ['ped. verde', 'ped. green']], ['d2', ['botão', 'button']]];
-const fig = { tipo: 'arduino', ligacoes: [{ pino: '12', peca: 'led' }, { pino: '11', peca: 'led' }, { pino: '10', peca: 'led' }, { pino: '9', peca: 'led' }, { pino: '8', peca: 'led' }, { pino: '2', peca: 'botao' }] };
+const fig = { tipo: 'arduino', ligacoes: [{ pino: '12', peca: 'led' }, { pino: '11', peca: 'led', cor: 'amarelo' }, { pino: '10', peca: 'led', cor: 'verde' }, { pino: '9', peca: 'led' }, { pino: '8', peca: 'led', cor: 'verde' }, { pino: '2', peca: 'botao' }] };
 export default {
   id: 'a06', n: 6, mundo: 8, min: 55, peca: 'semaforo',
   titulo: ['O cruzamento da escola', 'The school crossing'],
