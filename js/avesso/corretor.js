@@ -1,5 +1,6 @@
 // Firefly.ino, o avesso da placa: a prova. Roda o sketch ou resolve o circuito em mundos que o aluno não vê,
 // com valores sorteados, e olha o COMPORTAMENTO (pinos, tempos, textos, tensões). Nenhum texto do código é comparado.
+import { NOMES } from './nomes.js';
 import { rodar, prepararFuncao } from './placa.js';
 import { resolver, noTempo, falhas as queimas } from './circuito.js';
 
@@ -9,9 +10,12 @@ export function sorteio(semente) {
   r.int = (x, y) => x + Math.floor(r() * (y - x + 1)); r.um = l => l[Math.floor(r() * l.length)]; r.entre = (x, y) => x + r() * (y - x);
   return r;
 }
-// «português|english» dentro do código: o mesmo sketch com nomes e comentários no idioma da tela
-export const noIdioma = (codigo, lang) => String(codigo).replace(/«([^|»]*)\|([^»]*)»/g, (_, p, e) => lang === 'en' ? e : p);
-export const tr = (x, lang) => { const y = Array.isArray(x) ? x[lang === 'en' ? 1 : 0] : x; return typeof y === 'string' ? noIdioma(y, lang) : y; };
+// «português|english» dentro do código: o mesmo sketch com nomes, textos e comentários no idioma da tela
+const troca = s => s.replace(/[A-Za-z_]\w*/g, w => Object.hasOwn(NOMES, w) ? NOMES[w] : w);
+const marcas = (x, lang) => String(x).replace(/«([^|»]*)\|([^»]*)»/g, (_, p, e) => lang === 'en' ? e : p);
+export const noIdioma = (codigo, lang) => { const c = marcas(codigo, lang); return lang === 'en' ? c.replace(/("(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'|\/\/[^\n]*|#include[^\n]*)|([A-Za-z_]\w*)/g, (_, fica, nome) => fica ?? troca(nome)) : c; };
+// textos: em inglês, os nomes entre crases seguem os do código (tópicos com barra ficam como estão)
+export const tr = (x, lang) => { const y = Array.isArray(x) ? x[lang === 'en' ? 1 : 0] : x; if (typeof y !== 'string') return y; const z = marcas(y, lang); return lang === 'en' ? z.replace(/`[^`]*`/g, m => /["/=]/.test(m) ? m : troca(m)) : z; };
 // ruído que se repete igual para a mesma semente: de -1 a 1, muda a cada chamada de instante diferente
 export const ruido = (s = 1) => t => { const x = Math.sin((Math.floor(t * 20) + 1) * 12.9898 + s * 78.233) * 43758.5453; return (x - Math.floor(x)) * 2 - 1; };
 
@@ -51,14 +55,14 @@ export function corrigirSketch(etapa, codigo, lang = 'pt', semente = Date.now() 
   if (etapa.funcao) {
     const h = prepararFuncao(codigo, { placa: etapa.placa });
     if (h.erro) return { ok: false, tipo: h.erro.tipo, linha: h.erro.linha, msg: h.erro.msg, provas: etapa.provas.map(p => ({ nome: p.nome, ok: false })), avisos: [] };
-    const nome = tr(etapa.funcao.nome, lang), as = h.P.assinatura(nome);
+    const nome = noIdioma(tr(etapa.funcao.nome, lang), lang), as = h.P.assinatura(nome);
     if (!as) return { ok: false, tipo: 'compila', msg: [`Não achei a função \`${nome}\`. Mantenha o nome dela.`, `I couldn't find the function \`${nome}\`. Keep its name.`], provas: etapa.provas.map(p => ({ nome: p.nome, ok: false })), avisos: h.avisos };
     if (as.ps.length !== etapa.funcao.n) return { ok: false, tipo: 'compila', msg: [`\`${nome}\` precisa de ${etapa.funcao.n} parâmetro(s), como no começo.`, `\`${nome}\` needs ${etapa.funcao.n} parameter(s), as at the start.`], provas: etapa.provas.map(p => ({ nome: p.nome, ok: false })), avisos: h.avisos };
     let primeira = null;
     etapa.provas.forEach((p, i) => {
       const S = sorteio(semente + i * 101); let falhou = null; h.P.inicia(true);
       const f = (...a) => { const x = h.chama(nome, ...a); if (x.erro) { falhou = { ok: false, tipo: 'roda', linha: x.erro.linha, msg: x.erro.msg }; throw falhou; } return x.valor; };
-      f.zera = () => h.P.inicia(true); f.outra = (nm, ...a) => { const x = h.chama(tr(nm, lang), ...a); if (x.erro) { falhou = { ok: false, tipo: 'roda', linha: x.erro.linha, msg: x.erro.msg }; throw falhou; } return x.valor; };
+      f.zera = () => h.P.inicia(true); f.outra = (nm, ...a) => { const x = h.chama(noIdioma(nm, lang), ...a); if (x.erro) { falhou = { ok: false, tipo: 'roda', linha: x.erro.linha, msg: x.erro.msg }; throw falhou; } return x.valor; };
       let res; try { const m = p.confere(f, S, h.M); res = m ? { ok: false, tipo: 'comportamento', msg: m } : { ok: true }; } catch (e) { if (!falhou) throw e; res = falhou; }
       provas.push({ nome: p.nome, ok: res.ok, msg: res.msg }); if (!res.ok && !primeira) primeira = res;
     });
