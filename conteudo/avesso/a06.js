@@ -107,7 +107,7 @@ export default {
         ['A pessoa aperta por um instante e solta. Se o programa só olhar o botão quando já pode fechar, o pedido se perde. Guarde numa variável, `pedido = true`, e apague **depois de atender**.', 'People press for an instant and let go. If the program only looks at the button when it is allowed to close, the request is lost. Store it in a variable, `request = true`, and clear it **after serving**.'],
         ['Pela mesma razão, o loop não pode ter `delay`: durante a espera, ninguém ouve o botão.', 'For the same reason, the loop cannot contain `delay`: during the wait, nobody listens to the button.'],
       ],
-      lado: { fig: { tipo: 'estados', estados: [['L', 'LIVRE'], ['A', 'ATENÇÃO'], ['T', 'TRAVESSIA']], setas: [['L', 'A', 'pedido'], ['A', 'T', '4 s'], ['T', 'L', '8 s']] } } },
+      lado: { fig: { tipo: 'estados', nos: [['LIVRE', 'FREE'], ['ATENÇÃO', 'CAUTION'], ['TRAVESSIA', 'CROSSING']], setas: [[0, 1, ['pedido', 'request']], [1, 2, '4 s'], [2, 0, '8 s']] } } },
   ],
   etapas: [
     { id: 'e1', tipo: 'numeros', titulo: ['Quanto deve durar', 'How long should it last'],

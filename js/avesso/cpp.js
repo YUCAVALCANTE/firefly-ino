@@ -206,7 +206,7 @@ export function ler(fonte, { classes = {}, uno = true } = {}) {
     if (t.v === '(' && t.t === 's') { p++; const e = expr(); quer(')'); return { n: 'par', a: e, l: t.l }; }
     if (t.t === 'id') {
       if (t.v === 'true' || t.v === 'false') { p++; return { n: 'num', v: t.v === 'true' ? 1 : 0, bool: true, l: t.l }; }
-      if ((BASE[t.v] || structs.has(t.v)) && tk(1).v === '(') { const ty = tipo(); quer('('); const a = args(); return a.length ? { n: 'conv', t: ty.t, a: a[0], l: t.l } : { n: 'txt', v: '', l: t.l }; }
+      if ((BASE[t.v] || structs.has(t.v)) && tk(1).v === '(') { const ty = tipo(); quer('('); const a = args(); if (t.v === 'String') return { n: 'cham', f: { n: 'id', v: 'String', l: t.l }, args: a, l: t.l }; return a.length ? { n: 'conv', t: ty.t, a: a[0], l: t.l } : { n: 'txt', v: '', l: t.l }; }
       if (structs.has(t.v) && tk(1).v === '{') { p++; const li = lista(); li.t = structs.get(t.v); return li; }
       if (RESERV.has(t.v)) erro(t.l, `Não esperava \`${t.v}\` aqui.`, `Did not expect \`${t.v}\` here.`);
       p++;

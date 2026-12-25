@@ -37,7 +37,7 @@ export default {
         ['Falhou? Espere **1 s**. Falhou de novo? **2, 4, 8, 16, 32**, até um teto de **60 s**. Conectou, volte a espera para 1 s. O servidor respira, e quem caiu por um instante volta rápido.', 'Failed? Wait **1 s**. Failed again? **2, 4, 8, 16, 32**, up to a ceiling of **60 s**. Once connected, reset the wait to 1 s. The server breathes, and whoever dropped for an instant returns fast.'],
         ['Some um sorteio pequeno a cada espera. Sem ele, 300 placas que caíram juntas tentam juntas para sempre.', 'Add a small random amount to each wait. Without it, 300 boards that dropped together retry together forever.'],
       ],
-      lado: { fig: { tipo: 'tempo', dur: 32, linhas: [{ rotulo: 'connect', v: [[0, 1], [1, 0], [2, 1], [3, 0], [5, 1], [6, 0], [10, 1], [11, 0], [19, 1], [20, 0]] }] } } },
+      lado: { fig: { tipo: 'tempo', total: 20000, faixas: [{ nome: 'connect', blocos: [[0, 700, ''], [1700, 2400, ''], [4400, 5100, ''], [9100, 9800, ''], [17800, 18500, '']] }, { nome: ['espera', 'wait'], blocos: [[700, 1700, '1'], [2400, 4400, '2 s'], [5100, 9100, '4 s'], [9800, 17800, '8 s']].map(b => [...b, 'luz']) }] } } },
     { h: ['Só apague depois de confirmado', 'Delete only once confirmed'],
       p: [
         ['Com **QoS 0** a mensagem é lançada e pronto: numa conexão que morreu sem avisar, `publish` ainda devolve verdadeiro. Com **QoS 1** o broker confirma, e `publish` só devolve verdadeiro com a confirmação na mão.', 'With **QoS 0** the message is thrown and that is it: on a connection that died silently, `publish` still returns true. With **QoS 1** the broker confirms, and `publish` only returns true with the confirmation in hand.'],

@@ -223,7 +223,7 @@ export function novaPlaca(cfg = {}) {
     bitRead: f('int', [ulong, 'int'], (M, [x, b]) => x >>> b & 1), bit: f(ulong, ['int'], (M, [b]) => (1 << b) >>> 0),
     bitSet: f(T.void, [Q.ref, 'int'], (M, [r, b]) => r.s(enrola(r.t, r.g() | 1 << b))), bitClear: f(T.void, [Q.ref, 'int'], (M, [r, b]) => r.s(enrola(r.t, r.g() & ~(1 << b)))), bitWrite: f(T.void, [Q.ref, 'int', 'int'], (M, [r, b, v]) => r.s(enrola(r.t, v ? r.g() | 1 << b : r.g() & ~(1 << b)))),
     isnan: f(T.bool, [T.dbl], (M, [x]) => Number.isNaN(x) ? 1 : 0),
-    String: f(T.str, [Q.any, 'int'], (M, [a, n]) => a.t.k === 'arr' ? lerChars(a.v) : imprimivel(a, n), { min: 0 }),
+    String: f(T.str, [Q.any, 'int'], (M, [a, n]) => !a ? '' : a.t.k === 'arr' ? lerChars(a.v) : imprimivel(a, n), { min: 0 }),
     F: f(T.cstr, [Q.texto], (M, [s]) => s),
     strcmp: f('int', [Q.texto, Q.texto], (M, [a, b]) => a < b ? -1 : a > b ? 1 : 0), strlen: f('int', [Q.texto], (M, [a]) => a.length), atoi: f('int', [Q.texto], (M, [a]) => parseInt(a, 10) || 0), atof: f(flt, [Q.texto], (M, [a]) => parseFloat(a) || 0),
     snprintf: f('int', [Q.vet, 'int', Q.texto], (M, [buf, n, fmt, ...r], l) => { if (n > buf.length) falhaRodando(l, `snprintf recebeu tamanho ${n} e o vetor tem ${buf.length}. Use \`sizeof(vetor)\`.`, `snprintf got size ${n} and the array has ${buf.length}. Use \`sizeof(array)\`.`); const s = formata(fmt, r, l); for (let i = 0; i < n; i++) buf[i] = i < n - 1 ? s.charCodeAt(i) || 0 : 0; return s.length; }, { resto: true, min: 3 }),
