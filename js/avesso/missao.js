@@ -151,7 +151,8 @@ export async function abrirMissao(raiz, id) {
         r.ok ? h('button', { type: 'button', class: 'btn btn-luz', onclick: () => { somClique(); ir(seg); } }, seg === 'fim' ? L('Acender a toca', 'Light the burrow') : ps + 1 && seg === seguinte(e.id) ? L('Próxima etapa', 'Next step') : L('Ir para a etapa que falta', 'Go to the missing step')) : null)), extra);
       setTimeout(() => ff.reagir(r.ok ? 'feliz' : 'pensa'), 60);
       pintaNav(); ajudas(); anunciar(`${tit}. ${txt ? T(txt).replace(/[*`]/g, '') : ''}`);
-      if (foca && matchMedia('(max-width: 959px)').matches) res.scrollIntoView({ block: 'start', behavior: suave() });
+      // no celular o resultado fica abaixo; no computador, ele pode ter ficado para cima de quem rolou o código
+      if (foca && (matchMedia('(max-width: 959px)').matches || res.getBoundingClientRect().top < 0)) res.scrollIntoView({ block: 'start', behavior: suave() });
     }
     const barra = (bt, ...mais) => h('div', { class: 'av-barra' }, bt, mais);
     const recomeca = (faz) => { let conf = false; const b = h('button', { type: 'button', class: 'btn btn-placa mini', onclick: () => { if (!conf) { conf = true; b.textContent = L('Apagar e recomeçar?', 'Erase and restart?'); setTimeout(() => { conf = false; b.textContent = rot; }, 4000); return; } conf = false; b.textContent = rot; faz(); } }); const rot = L('Recomeçar', 'Restart'); b.textContent = rot; return b; };
@@ -167,7 +168,7 @@ export async function abrirMissao(raiz, id) {
         rodando = false; bt.removeAttribute('aria-disabled'); bt.textContent = L('Gravar na placa', 'Upload to the board');
         if (r && atual === e.id) { ed.marcar(r.ok ? 0 : r.linha); mostra(r, medidas(r)); }
       } }, L('Gravar na placa', 'Upload to the board'));
-      prat.append(barra(bt, recomeca(() => ed.por(ini))), ed.el);
+      prat.append(h('div', { class: 'av-banca' }, barra(bt, recomeca(() => ed.por(ini))), ed.el));
     } else if (e.tipo === 'circuito') {
       trilhas = placaDeTrilhas(e, { inicio: E.rascunho(ch), aoMudar: v => { sujo(); E.guardarRascunho(ch, v); } });
       const bt = h('button', { type: 'button', class: 'btn btn-luz', onclick: () => {
@@ -175,7 +176,7 @@ export async function abrirMissao(raiz, id) {
         trilhas.ler(dc);
         mostra(r, [e.escopo ? [h('h2', { class: 'av-h' }, L('Osciloscópio', 'Oscilloscope')), osciloscopio(e, b.tempo(e.escopo.caso, { dur: e.escopo.dur, dt: e.escopo.dt, zera: e.escopo.zera, sondas: [e.escopo.no, e.escopo.junto].filter(Boolean) }))] : null, h('h2', { class: 'av-h' }, L('Medidas', 'Measurements')), espelho(r.provas)]);
       } }, L('Ligar a bancada', 'Power the bench'));
-      prat.append(barra(bt, recomeca(() => trilhas.por({}))), trilhas.el);
+      prat.append(h('div', { class: 'av-banca' }, barra(bt, recomeca(() => trilhas.por({}))), trilhas.el));
     } else if (e.tipo === 'numeros') {
       const g = E.rascunho(ch) || [], ins = e.campos.map((c, i) => h('input', { id: `av-c${i}`, type: 'text', inputmode: 'decimal', autocomplete: 'off', value: g[i] ?? '', 'aria-describedby': `av-r${i}`, oninput: () => { sujo(); E.guardarRascunho(ch, ins.map(x => x.value)); } })), rs = e.campos.map((_, i) => h('p', { id: `av-r${i}`, class: 'av-campo-r' }));
       const f = h('form', { class: 'av-contas', novalidate: true, onsubmit: ev => { ev.preventDefault();
