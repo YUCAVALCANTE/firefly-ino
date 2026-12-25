@@ -19,6 +19,18 @@ O nível avançado usa um motor próprio (`js/avesso/`): um interpretador de um 
 | MQTT | testamento, mensagem retida e QoS | OASIS, MQTT 3.1.1 |
 | Biblioteca MQTT | `setWill` antes de `connect`, `publish(tópico, carga, retida, qos)`, sem publicar com QoS > 0 dentro do retorno de mensagem | 256dpi/arduino-mqtt |
 | Atualização OTA com volta | partição marcada como válida só depois da autoconferência | Espressif, ESP-IDF OTA |
+| Conversor do ESP32 | faixa recomendada de 150 a 2450 mV com a atenuação máxima; acima disso a leitura perde precisão e satura perto de 3,1 V (o simulador para em 3150 mV) | Espressif, ESP-IDF v4.4 ADC |
+| BC337 | 45 V, 800 mA, 625 mW, ganho de 100 a 630 | folha BC337 (onsemi/Diotec) |
+| 1N4007 | 1 A de média, 1000 V | onsemi, 1N4001-D |
+| IRLZ44N | 55 V; 22 mΩ a 10 V, 25 mΩ a 5 V, 35 mΩ a 4 V na porta; sem garantia a 3,3 V | International Rectifier, IRLZ44N |
+| AO3400A | 48 mΩ no máximo com 2,5 V na porta | Alpha & Omega, AO3400A |
+| TP4056 | 4,2 V (±1,5%), até 1 A, recuperação lenta abaixo de 2,9 V | NanJing Top Power, TP4056 |
+| Biblioteca Servo | no Uno, tira o PWM dos pinos 9 e 10 | Arduino, referência da biblioteca Servo |
+| Tempo de amarelo | reação de 1 s e freada de 2,8 m/s²; mínimos de 3 s até 40 km/h, 4 s em 50 e 60, 5 s em 70 | CET-SP, Nota Técnica 212; tabela do Manual Brasileiro de Sinalização de Trânsito, volume V, lida em reportagem do Vrum (2024) |
+| Fim da travessia no Brasil | vermelho do pedestre piscando; caminhada a 1,2 m/s | Manual Brasileiro de Sinalização de Trânsito, volume V; CET-SP, Nota Técnica 285 |
+| Boeing 787 | contador dos geradores estoura após 248 dias ligado; desligar a cada 120 dias, no máximo | FAA, AD 2015-09-07. Os 32 bits com sinal são dedução: 2³¹ centésimos de segundo dão 248,55 dias |
+
+Total do ATmega328P: a folha impressa traz 200 mA entre VCC e GND. O curso avançado não usa esse número em nenhum exercício.
 
 ## O que o simulador simplifica
 
@@ -27,4 +39,5 @@ O nível avançado usa um motor próprio (`js/avesso/`): um interpretador de um 
 - **Tempo**: cada operação custa um tempo aproximado. Serve para milissegundos e para comparar abordagens, sem contar ciclos de máquina.
 - **Peças**: transistor, MOSFET, diodo e LED seguem modelos simples, com valores típicos de folha. O corretor deixa margem, para nenhuma resposta depender do terceiro algarismo.
 - **Motor e relé**: são resistência mais indutância. Não há rotor nem contato soldando.
+- **Ruptura**: sem diodo, o pico da bobina para na tensão em que o transistor cede (cerca de 56 V no BC337 e 61 V no IRLZ44N, valores típicos supostos, pouco acima do mínimo da folha).
 - **Rede**: Wi-Fi e broker são simulados dentro da página. Nada sai do navegador.

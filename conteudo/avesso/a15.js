@@ -19,7 +19,7 @@ WiFiClient net;
 MQTTClient mqtt(256);
 
 float temperatura(int mv) {
-  if (mv < 100 || mv > 3200) return NAN;
+  if (mv < 100 || mv > 3000) return NAN;
   float r = 10000.0 * mv / (3300 - mv);
   return 1 / (1 / 298.15 + log(r / 10000.0) / 3950) - 273.15;
 }
@@ -72,7 +72,7 @@ export default {
       certo: ['Cinco peças, do zero, com medida limpa e válvula segura. A placa está pronta para receber o firmware.', 'Five parts, from scratch, with a clean measurement and a safe valve. The board is ready for its firmware.'],
       dicas: [['R1 vai do 3V3 ao GPIO 34. Os 12 V só servem à válvula.', 'R1 goes from 3V3 to GPIO 34. The 12 V only serves the valve.'], ['A mesma receita da missão 2: resistor em série na porta, resistor da porta ao GND, MOSFET de nível lógico e diodo.', 'The same recipe as mission 2: series gate resistor, gate resistor to GND, logic-level MOSFET and diode.']] },
     { id: 'e2', tipo: 'sketch', placa: 'esp32', titulo: ['De milivolts a graus', 'From millivolts to degrees'],
-      texto: [['Escreva `temperatura(mv)`: recebe a tensão do divisor em mV e devolve °C. Fio partido (acima de **3200 mV**) ou curto (abaixo de **100 mV**) devolve `NAN`, o "não é um número" do C++.', 'Write `temperatura(mv)`: it receives the divider voltage in mV and returns °C. A broken wire (above **3200 mV**) or a short (below **100 mV**) returns `NAN`, C++\'s "not a number".']],
+      texto: [['Escreva `temperatura(mv)`: recebe a tensão do divisor em mV e devolve °C. Fio partido (acima de **3000 mV**) ou curto (abaixo de **100 mV**) devolve `NAN`, o "não é um número" do C++.', 'Write `temperatura(mv)`: it receives the divider voltage in mV and returns °C. A broken wire (above **3000 mV**) or a short (below **100 mV**) returns `NAN`, C++\'s "not a number".']],
       funcao: { nome: ['temperatura', 'temperatura'], n: 1 },
       inicio: `float temperatura(int mv) {
   // «log() é o logaritmo natural|log() is the natural logarithm»
@@ -80,7 +80,7 @@ export default {
 }
 `,
       solucao: `float temperatura(int mv) {
-  if (mv < 100 || mv > 3200) return NAN;
+  if (mv < 100 || mv > 3000) return NAN;
   float r = 10000.0 * mv / (3300 - mv);
   float inverso = 1 / 298.15 + log(r / 10000.0) / 3950;
   return 1 / inverso - 273.15;
@@ -89,13 +89,13 @@ export default {
       provas: [
         { nome: ['25 °C e 45 °C', '25 °C and 45 °C'], confere: f => { for (const [mv, c] of [[1650, 25], [1000, 45]]) { const x = f(mv); if (!(Math.abs(x - c) < .3)) return [`${mv} mV são ${g1(c)} °C, e saiu ${Number.isNaN(x) ? 'NAN' : g1(x)}.${Math.abs(x - c - 273.15) < 1 ? ' Isso está em kelvin.' : ''}`, `${mv} mV is ${g1(c, 1)} °C, and ${Number.isNaN(x) ? 'NAN' : g1(x, 1)} came out.${Math.abs(x - c - 273.15) < 1 ? ' That is in kelvin.' : ''}`]; } return null; } },
         { nome: ['De −5 a 60 °C', 'From −5 to 60 °C'], confere: f => { for (let c = -5; c <= 60; c += 5) { const mv = Math.round(v34(c) * 1000), x = f(mv); if (!(Math.abs(x - c) < .3)) return [`${mv} mV são ${c} °C, e saiu ${g1(x)}.`, `${mv} mV is ${c} °C, and ${g1(x, 1)} came out.`]; } return null; } },
-        { nome: ['Sensor com defeito', 'Faulty sensor'], confere: f => { for (const mv of [0, 40, 3270, 3300]) if (!Number.isNaN(f(mv))) return [`Com ${mv} mV saiu ${g1(f(mv))} °C. Isso é defeito, e a resposta é NAN.`, `With ${mv} mV, ${g1(f(mv), 1)} °C came out. That is a fault, and the answer is NAN.`]; return null; } },
+        { nome: ['Sensor com defeito', 'Faulty sensor'], confere: f => { for (const mv of [0, 40, 3120, 3300]) if (!Number.isNaN(f(mv))) return [`Com ${mv} mV saiu ${g1(f(mv))} °C. Isso é defeito, e a resposta é NAN.`, `With ${mv} mV, ${g1(f(mv), 1)} °C came out. That is a fault, and the answer is NAN.`]; return null; } },
       ],
-      tipicos: [{ troca: [[' - 273.15', '']], diz: 'kelvin' }, { troca: [['log(', 'log10(']], diz: 'saiu' }, { troca: [['  if (mv < 100 || mv > 3200) return NAN;\n', '']], diz: 'defeito' }],
+      tipicos: [{ troca: [[' - 273.15', '']], diz: 'kelvin' }, { troca: [['log(', 'log10(']], diz: 'saiu' }, { troca: [['  if (mv < 100 || mv > 3000) return NAN;\n', '']], diz: 'defeito' }],
       certo: ['NAN tem uma propriedade útil: toda comparação com ele dá falso. Confira com `isnan()` antes de decidir qualquer coisa.', 'NAN has a useful property: every comparison with it is false. Check with `isnan()` before deciding anything.'],
       dicas: [['Primeiro a resistência, depois 1/T, por último inverta e subtraia 273,15.', 'First the resistance, then 1/T, finally invert and subtract 273.15.'], ['Escreva 10000.0 com ponto, para a conta ser feita com casas decimais.', 'Write 10000.0 with a decimal point so the calculation keeps decimals.']] },
     { id: 'e3', tipo: 'numeros', titulo: ['O orçamento do projeto', 'The project budget'],
-      texto: [['Antes do firmware, feche as contas. Uma leitura a cada **5 s**; a válvula aberta **2 h por dia**; o IRLZ44N com **35 mΩ** ligado.', 'Before the firmware, settle the numbers. One reading every **5 s**; the valve open **2 h per day**; the IRLZ44N at **35 mΩ** when on.']],
+      texto: [['Antes do firmware, feche as contas. Uma leitura a cada **5 s**; a válvula aberta **2 h por dia**; o IRLZ44N com **35 mΩ** ligado (valor da folha para 4 V na porta).', 'Before the firmware, settle the numbers. One reading every **5 s**; the valve open **2 h per day**; the IRLZ44N at **35 mΩ** when on (datasheet value for 4 V at the gate).']],
       campos: [
         { rotulo: ['Leituras por dia', 'Readings per day'], un: '', r: 17280 },
         { rotulo: ['Tempo de queda que uma fila de 120 leituras cobre', 'Outage a 120-reading queue covers'], un: 'min', r: 10, erros: [[600, ['Isso está em segundos.', 'That is in seconds.']]] },

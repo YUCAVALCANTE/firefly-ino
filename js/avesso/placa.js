@@ -322,7 +322,7 @@ export function novaPlaca(cfg = {}) {
     M.funcoes.esp_sleep_enable_timer_wakeup = f('int', [T.u64], (M, [u]) => { M.sonoUs = u; return 0; });
     M.funcoes.esp_deep_sleep_start = f(T.void, [], (M, a, l) => { if (!M.sonoUs) falhaRodando(l, 'A placa dormiu sem nada que a acorde. Chame `esp_sleep_enable_timer_wakeup(...)` antes.', 'The board fell asleep with nothing to wake it. Call `esp_sleep_enable_timer_wakeup(...)` first.'); throw DORME; });
     M.funcoes.esp_sleep_get_wakeup_cause = f('int', [], () => M.causa || 0);
-    M.funcoes.analogReadMilliVolts = f(ulong, ['int'], (M, [p], l) => Math.round(M.funcoes.analogRead.f(M, [p], l) / 4096 * 3300));
+    M.funcoes.analogReadMilliVolts = f(ulong, ['int'], (M, [p], l) => Math.min(3150, Math.round(M.funcoes.analogRead.f(M, [p], l) / 4096 * 3300)));
   }
   const S = T.str;
   M.textoMet = {

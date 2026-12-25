@@ -8,9 +8,11 @@ const VT = 0.02585, GMIN = 1e-9;
 // Diodos pela queda numa corrente de referência: (Is, n) escolhidos para dar VF a 15 mA (LED) ou 0,7 V a 10 mA (silício)
 const DIODO = { silicio: { n: 1.8, is: .01 / Math.exp(.7 / (1.8 * VT)), rs: .05 }, schottky: { n: 1.05, is: .1 / Math.exp(.32 / (1.05 * VT)), rs: .05 } };
 for (const c in VF) DIODO[c] = { n: 2, is: .015 / Math.exp((VF[c] - .06) / (2 * VT)), rs: 4 };
+// Acima da tensão de ruptura (vRup) o transistor conduz desligado e absorve a energia: é onde o pico de uma bobina sem diodo para.
+const RRUP = 2;
 // Peças com nome: limites da folha de dados (docs/avesso-fontes.md)
-export const NPN = { BC337: { beta: 160, icMax: .8, vMax: 45 }, '2N2222': { beta: 100, icMax: .6, vMax: 40 }, BC547: { beta: 200, icMax: .1, vMax: 45 } };
-export const NMOS = { IRLZ44N: { vth: 1.6, k: 9, vMax: 55, logico: true }, IRFZ44N: { vth: 3.6, k: 9, vMax: 55 }, '2N7000': { vth: 2.1, k: .18, vMax: 60, icMax: .2 } };
+export const NPN = { BC337: { beta: 160, icMax: .8, vMax: 45, vRup: 56 }, '2N2222': { beta: 100, icMax: .6, vMax: 40, vRup: 50 }, BC547: { beta: 200, icMax: .1, vMax: 45, vRup: 56 } };
+export const NMOS = { IRLZ44N: { vth: 1.6, k: 9, vMax: 55, vRup: 61, logico: true }, IRFZ44N: { vth: 3.6, k: 9, vMax: 55, vRup: 61 }, '2N7000': { vth: 2.1, k: .18, vMax: 60, vRup: 66, icMax: .2 } };
 
 const lim = (v, a, vc) => { if (v > vc && Math.abs(v - a) > 2 * .05) { return a > 0 ? a + .05 * Math.log(1 + Math.max(1e-9, (v - a) / .05)) : .05 * Math.log(Math.max(1e-9, v / .05)) || vc; } return v; };
 const dio = (d, v, st, k) => { const nv = d.n * VT, vc = nv * Math.log(nv / (d.is * Math.SQRT2)); const u = lim(v, st[k] ?? 0, vc); st[k] = u; const e = Math.exp(Math.min(u / nv, 80)); const g = Math.max(d.is * e / nv, GMIN), i = d.is * (e - 1); return { g, ieq: i - g * u, i, u, dif: Math.abs(u - v) }; };
@@ -40,6 +42,7 @@ export function resolver(pecas, { t = 0, dt = 0, antes = null } = {}) {
     const G = (a, c, g) => { const i = ix(a), j = ix(c); if (i >= 0) A[i][i] += g; if (j >= 0) A[j][j] += g; if (i >= 0 && j >= 0) { A[i][j] -= g; A[j][i] -= g; } };
     const Iv = (a, c, i0) => { const i = ix(a), j = ix(c); if (i >= 0) b[i] -= i0; if (j >= 0) b[j] += i0; }; // corrente i0 de a para c
     const gm = (a, c, p, q, g) => { const i = ix(a), j = ix(c), k = ix(p), l = ix(q); if (i >= 0) { if (k >= 0) A[i][k] += g; if (l >= 0) A[i][l] -= g; } if (j >= 0) { if (k >= 0) A[j][k] -= g; if (l >= 0) A[j][l] += g; } };
+    const rup = (p, c, e) => { if (p.vRup && v(x, c) - v(x, e) > p.vRup) { G(c, e, 1 / RRUP); Iv(c, e, -p.vRup / RRUP); } };
     for (let i = 0; i < nv; i++) A[i][i] += GMIN;
     for (const p of ps) {
       const [a, c, e] = p.n, val = k => typeof p[k] === 'function' ? p[k](t) : p[k];
@@ -52,12 +55,12 @@ export function resolver(pecas, { t = 0, dt = 0, antes = null } = {}) {
       else if (p.t === 'npn') { // transporte: Ic = Is(e^vbe − e^vbc) − ibc, com β direto e reverso
         const m = { n: 1, is: 2e-14 }, F = dio(m, v(x, a) - v(x, e), st, p.id + 'e'), R = dio(m, v(x, a) - v(x, c), st, p.id + 'c'), bf = p.beta, br = 3;
         G(a, e, F.g / bf); Iv(a, e, F.ieq / bf); G(a, c, R.g / br); Iv(a, c, R.ieq / br);
-        gm(c, e, a, e, F.g); gm(c, e, a, c, -R.g); Iv(c, e, F.ieq - R.ieq); dif = Math.max(dif, F.dif, R.dif);
+        gm(c, e, a, e, F.g); gm(c, e, a, c, -R.g); Iv(c, e, F.ieq - R.ieq); dif = Math.max(dif, F.dif, R.dif); rup(p, c, e);
       } else if (p.t === 'nmos') { // n: [porta, dreno, fonte]
         const vg = v(x, a), vd = v(x, c), vs = v(x, e), inv = vd < vs, d = inv ? e : c, s = inv ? c : e, vgs = vg - Math.min(vd, vs), vds = Math.abs(vd - vs), vo = vgs - p.vth;
         let id = 0, g1 = 0, g2 = GMIN; if (vo > 0) { if (vds < vo) { id = p.k * (vo * vds - vds * vds / 2); g1 = p.k * vds; g2 = p.k * (vo - vds) + GMIN; } else { id = p.k * vo * vo / 2; g1 = p.k * vo; } }
         gm(d, s, a, s, g1); G(d, s, g2); Iv(d, s, id - g1 * vgs - g2 * vds);
-        const B = dio(DIODO.silicio, vs - vd, st, p.id + 'b'); G(e, c, B.g); Iv(e, c, B.ieq); dif = Math.max(dif, B.dif);
+        const B = dio(DIODO.silicio, vs - vd, st, p.id + 'b'); G(e, c, B.g); Iv(e, c, B.ieq); dif = Math.max(dif, B.dif); rup(p, c, e);
       }
     }
     const y = gauss(A, b); let d2 = 0; const passo = it > 60 ? .4 : 1;

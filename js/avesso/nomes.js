@@ -4,7 +4,7 @@ export const NOMES = {
   ALARME: 'ALARM', ALVO: 'SETPOINT', AMARELO: 'YELLOW', APITO: 'BUZZER', AQUECE: 'HEATER', ATENCAO: 'CAUTION', BOMBA: 'PUMP', BOTAO: 'BUTTON',
   Botao: 'Button', CARGA: 'CHARGE', CHUVA: 'RAIN', DESCARGA: 'DISCHARGE', ECO: 'ECHO', Estado: 'State', FECHA: 'CLOSE', LIMPA: 'CLEAR', LIVRE: 'FREE',
   LUGARES: 'SLOTS', Leitura: 'Reading', NOITE: 'NIGHT', PARTIDA: 'START', PED_VERDE: 'PED_GREEN', PED_VERMELHO: 'PED_RED', SENHA: 'PASSWORD',
-  TRAVESSIA: 'CROSSING', VALVULA: 'VALVE', VERDE: 'GREEN', VERMELHO: 'RED', aberta: 'isOpen', aceito: 'accepted', aceso: 'lit', agora: 'now',
+  TRAVESSIA: 'CROSSING', VALVULA: 'VALVE', VERDE: 'GREEN', VERMELHO: 'RED', aberta: 'isOpen', aceito: 'accepted', aceso: 'lit', achou: 'found', agora: 'now',
   alto: 'high', alvo: 'setpoint', antes: 'before', avisa: 'announce', avisar: 'notify', baixo: 'low', bateria: 'battery', bom: 'good',
   bomTempo: 'goodAt', bomba: 'pump', bruto: 'steps', carga: 'payload', cargaUAh: 'chargeUAh', chegou: 'received', cliques: 'clicks',
   conecta: 'connectBroker', conta: 'counter', copia: 'copy', corrente: 'current', cru: 'raw', cuida: 'handle', cuidaDaRede: 'keepNetwork',

@@ -18,7 +18,7 @@ export default {
   resumo: ['Meses com uma bateria: contas de autonomia, sono profundo, envios em lote e lítio tratado com respeito.', 'Months on one battery: autonomy calculations, deep sleep, batched sending and lithium treated with respect.'],
   caso: [
     ['O sensor de geada fica no fim do pomar, sem tomada, com uma célula de lítio de **2500 mAh**. Na primeira versão a bateria durou **um dia**.', 'The frost sensor sits at the far end of the orchard, with no outlet, on a **2500 mAh** lithium cell. In the first version the battery lasted **one day**.'],
-    ['Na segunda, a placa dormia... por alguns minutos em vez de uma hora, e esquecia a cada despertar tudo o que tinha medido.', 'In the second, the board slept... for a few minutes instead of an hour, and forgot everything it had measured each time it woke.'],
+    ['Na segunda, a placa devia dormir uma hora por vez. Algumas dormiram e **não acordaram mais**; as outras esqueciam, a cada despertar, tudo o que tinham medido.', 'In the second, the board was meant to sleep one hour at a time. Some went to sleep and **never woke again**; the others forgot, on every wake-up, everything they had measured.'],
   ],
   licao: [
     { h: ['A média é que esvazia a bateria', 'The average is what drains the battery'],
@@ -30,7 +30,7 @@ export default {
     { h: ['Dormir é recomeçar', 'Sleeping means starting over'],
       p: [
         ['Do sono profundo a placa **não continua de onde parou**: ela reinicia e roda o `setup`. Só sobrevive o que estiver na memória RTC, marcada com `RTC_DATA_ATTR`. Por isso o programa inteiro cabe no `setup`, e o `loop` fica vazio.', 'From deep sleep the board **does not resume where it stopped**: it restarts and runs `setup`. Only what sits in RTC memory, marked with `RTC_DATA_ATTR`, survives. So the whole program fits in `setup`, and `loop` stays empty.'],
-        ['O tempo é em **microssegundos**, num número de 64 bits. `3600 * 1000000` é feito em 32 bits e estoura; escreva `3600ULL * 1000000`.', 'The time is in **microseconds**, in a 64-bit number. `3600 * 1000000` is computed in 32 bits and overflows; write `3600ULL * 1000000`.'],
+        ['O tempo é em **microssegundos**, num número de 64 bits. `3600 * 1000000` é feito em 32 bits, estoura e fica negativo; ao virar 64 bits sem sinal, dá centenas de milhares de anos de sono. Escreva `3600ULL * 1000000`.', 'The time is in **microseconds**, in a 64-bit number. `3600 * 1000000` is computed in 32 bits, overflows and turns negative; converted to unsigned 64 bits, it becomes hundreds of thousands of years of sleep. Write `3600ULL * 1000000`.'],
       ],
       lado: { codigo: 'RTC_DATA_ATTR int vezes = 0;\n\nvoid setup() {\n  vezes++;\n  // mede, envia...\n  esp_sleep_enable_timer_wakeup(600ULL * 1000000);\n  esp_deep_sleep_start();\n}\n\nvoid loop() {}', codigoEn: 'RTC_DATA_ATTR int times = 0;\n\nvoid setup() {\n  times++;\n  // measure, send...\n  esp_sleep_enable_timer_wakeup(600ULL * 1000000);\n  esp_deep_sleep_start();\n}\n\nvoid loop() {}' } },
     { h: ['Lítio exige respeito', 'Lithium demands respect'],
@@ -90,12 +90,12 @@ void setup() { Serial.begin(115200); Serial.println(String("«acordou|woke»=") 
 void loop() {}
 `],
       provas: [{ nome: ['Seis horas no pomar', 'Six hours in the orchard'], cfg: () => ({ dur: 6 * H + 5000 }), confere: r => {
-        const q = semSono(r); if (q) return q; const us = r.log.sonos[0].us; if (Math.abs(us / 3.6e9 - 1) > .01) return [`Ela dormiu ${min1(us)} minutos. 3600 × 1000000 não cabe em 32 bits: a conta precisa nascer com 64.`, `It slept ${min1(us, 1)} minutes. 3600 × 1000000 does not fit in 32 bits: the calculation must start at 64.`];
+        const q = semSono(r); if (q) return q; const us = r.log.sonos[0].us; if (Math.abs(us / 3.6e9 - 1) > .01) return us > 1e15 ? ['O tempo pedido passou de cem mil anos: a placa não acorda mais. 3600 × 1000000 não cabe em 32 bits: a conta precisa nascer com 64.', 'The requested time is over a hundred thousand years: the board never wakes again. 3600 × 1000000 does not fit in 32 bits: the calculation must start at 64.'] : [`Ela dormiu ${min1(us)} minutos, e o combinado é 60. O tempo é em microssegundos: 3600 × 1 000 000.`, `It slept ${min1(us, 1)} minutes, and the agreement is 60. The time is in microseconds: 3600 × 1,000,000.`];
         const l = r.linhas.map(x => +(x.txt.match(/^(?:acordou|woke)=(\d+)\s*$/)?.[1] ?? NaN)); const k = l.findIndex((x, i) => x !== i + 1); if (k >= 0) return [`No despertar ${k + 1} saiu ${l[k]}. Depois do sono profundo a memória comum zera; marque a variável com RTC_DATA_ATTR.`, `On wake-up ${k + 1}, ${l[k]} came out. After deep sleep ordinary memory is cleared; mark the variable with RTC_DATA_ATTR.`];
         return l.length < 6 ? ['Em 6 horas deviam ser 7 despertares.', 'In 6 hours there should be 7 wake-ups.'] : r.acordado > 7000 ? [`Ela ficou ${s1(r.acordado / 7)} s acordada por ciclo.`, `It stayed awake ${s1(r.acordado / 7, 1)} s per cycle.`] : null;
       } }],
       tipicos: [{ troca: [['3600ULL', '3600']], diz: 'não cabe em 32 bits' }, { troca: [['RTC_DATA_ATTR ', '']], diz: 'memória comum zera' }, { troca: [['3600ULL * 1000000', '3600ULL * 1000']], diz: 'Ela dormiu' }],
-      certo: ['Três letras, ULL, valiam 55 minutos de sono por ciclo.', 'Three letters, ULL, were worth 55 minutes of sleep per cycle.'],
+      certo: ['Três letras, ULL, separavam uma hora de sono de uma placa que nunca mais acorda.', 'Three letters, ULL, stood between one hour of sleep and a board that never wakes again.'],
       dicas: [['3 600 000 000 passa do máximo de um `int` de 32 bits.', '3,600,000,000 exceeds the maximum of a 32-bit `int`.'], ['`RTC_DATA_ATTR` vai antes do tipo, na variável global.', '`RTC_DATA_ATTR` goes before the type, on the global variable.']] },
     { id: 'e3', tipo: 'sketch', placa: 'esp32', titulo: ['Medir muito, falar pouco', 'Measure often, talk rarely'],
       texto: [['Ligar o Wi-Fi é o que mais gasta. Acorde a cada **10 min**, meça com `analogReadMilliVolts(34)` e guarde. Na **sexta** medida, conecte e publique as seis em `pomar/leitura`, uma mensagem para cada, da mais antiga à mais nova. Depois recomece.', 'Turning Wi-Fi on costs the most. Wake every **10 min**, measure with `analogReadMilliVolts(34)` and store it. On the **sixth** reading, connect and publish all six to `pomar/leitura`, one message each, oldest first. Then start over.'], ['O rascunho conecta em todo despertar.', 'The draft connects on every wake-up.']],

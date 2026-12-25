@@ -24,7 +24,7 @@ export default {
   titulo: ['O eco que engana', 'The misleading echo'],
   resumo: ['Ultrassom com temperatura, eco que não volta e uma caixa-d’água medida com ondas na superfície.', 'Ultrasound with temperature, an echo that never returns and a water tank measured with ripples on the surface.'],
   caso: [
-    ['O sítio mede a caixa-d’água com um HC-SR04 na tampa. Ao meio-dia ela "enche" **5 cm** sem chuva, e às vezes o nível salta para **−130%**.', 'The farm measures its water tank with an HC-SR04 on the lid. At noon it "fills" **5 cm** with no rain, and sometimes the level jumps to **−130%**.'],
+    ['O sítio mede a caixa-d’água com um HC-SR04 na tampa. Ao meio-dia ela "enche" **5 cm** sem chuva, e às vezes o nível salta para **113%**.', 'The farm measures its water tank with an HC-SR04 on the lid. At noon it "fills" **5 cm** with no rain, and sometimes the level jumps to **113%**.'],
     ['O sensor não está quebrado. Ele mede **tempo**; quem o transforma em distância, e decide o que fazer quando o eco não volta, é o seu programa.', 'The sensor is not broken. It measures **time**; turning it into distance, and deciding what to do when no echo returns, is up to your program.'],
   ],
   licao: [
@@ -36,7 +36,7 @@ export default {
       lado: { codigo: '5824 µs a 20 °C:\n343,4 m/s = 0,03434 cm/µs\n5824 × 0,03434 ÷ 2 = 100 cm\n\nos mesmos 5824 µs a 40 °C:\n5824 × 0,03555 ÷ 2 = 103,5 cm', codigoEn: '5824 µs at 20 °C:\n343.4 m/s = 0.03434 cm/µs\n5824 × 0.03434 ÷ 2 = 100 cm\n\nthe same 5824 µs at 40 °C:\n5824 × 0.03555 ÷ 2 = 103.5 cm' } },
     { h: ['Quando o eco não volta', 'When the echo never returns'],
       p: [
-        ['Espuma, tecido, superfície inclinada ou objeto além de 4 m: nenhum eco. Sem limite, `pulseIn` espera **1 segundo** e o programa para junto. Passe o terceiro valor: `pulseIn(ECO, HIGH, 25000)` desiste em 25 ms, o bastante para 4 m.', 'Foam, cloth, a slanted surface or an object beyond 4 m: no echo. With no limit, `pulseIn` waits **1 second** and the program stops with it. Pass the third value: `pulseIn(ECHO, HIGH, 25000)` gives up in 25 ms, enough for 4 m.'],
+        ['Espuma, tecido, superfície inclinada ou objeto além de 4 m: nenhum eco. O HC-SR04 ainda segura o pino por uns **38 ms**; se o fio soltou, `pulseIn` espera **1 segundo** inteiro, e o programa para junto. Passe o terceiro valor: `pulseIn(ECO, HIGH, 25000)` desiste em 25 ms, o bastante para 4 m.', 'Foam, cloth, a slanted surface or an object beyond 4 m: no echo. The HC-SR04 still holds the pin for about **38 ms**; if the wire came loose, `pulseIn` waits a full **1 second**, and the program stops with it. Pass the third value: `pulseIn(ECHO, HIGH, 25000)` gives up in 25 ms, enough for 4 m.'],
         ['Nesse caso ele devolve **0**. Zero é "não sei", e tratá-lo como 0 cm faz o robô frear por nada.', 'In that case it returns **0**. Zero means "I do not know", and treating it as 0 cm makes the robot brake for nothing.'],
       ],
       lado: { tabela: [[['O que limita', 'What limits'], ['Valor', 'Value']], [['Pulso do gatilho', 'Trigger pulse'], '≥ 10 µs'], [['Alcance', 'Range'], '2 a 400 cm'], [['Intervalo entre disparos', 'Time between triggers'], '≥ 60 ms'], [['Alimentação', 'Supply'], ['5 V (ECHO também sai em 5 V)', '5 V (ECHO is also 5 V)']]] } },
@@ -81,7 +81,7 @@ export default {
         { rotulo: ['Eco de um objeto a 4 m', 'Echo from an object at 4 m'], un: 'ms', r: 23.3, tol: .2, erros: [[11.66, ['Faltou a volta: o som percorre 8 m.', 'The return trip is missing: the sound covers 8 m.']], [23323, ['Isso está em µs; o campo pede ms.', 'That is in µs; the field asks for ms.']]] },
         { rotulo: ['Medidas por segundo, no máximo', 'Measurements per second, at most'], un: '', r: 16.7, tol: .8, erros: [[42.9, ['Você dividiu pelo tempo do eco. O limite é o intervalo de 60 ms entre disparos.', 'You divided by the echo time. The limit is the 60 ms interval between triggers.']]] },
         { rotulo: ['Quanto o carrinho anda entre duas medidas', 'How far the cart moves between two measurements'], un: 'cm', r: 2.4, tol: .05 },
-        { rotulo: ['E se o programa esperar 1 s por um eco perdido', 'And if the program waits 1 s for a lost echo'], un: 'cm', r: 40, tol: .5 },
+        { rotulo: ['E se o programa esperar 1 s por um sensor que não responde', 'And if the program waits 1 s for a sensor that does not answer'], un: 'cm', r: 40, tol: .5 },
       ],
       certo: ['Quarenta centímetros às cegas. O limite de espera do pulseIn vale mais que qualquer sensor melhor.', 'Forty centimetres blind. The pulseIn timeout is worth more than any better sensor.'],
       dicas: [['800 cm ÷ 0,0343 cm/µs dá o tempo em µs.', '800 cm ÷ 0.0343 cm/µs gives the time in µs.'], ['1000 ms ÷ 60 ms.', '1000 ms ÷ 60 ms.']] },
