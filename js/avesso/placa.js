@@ -80,11 +80,12 @@ export function novaPlaca(cfg = {}) {
   }
   const nivel = p => { const e = externo.get(p); if (modos.get(p) === 1) return saida.get(p) ? 1 : 0; if (e != null) return e; if (modos.get(p) === 2) return 1; if (modos.get(p) === 3) return 0; return null; };
   M.nivel = nivel; M.modo = p => modos.get(p);
+  const anota = p => { const v = nivel(p); if (v == null || modos.get(p) === 1) return; let g = log.leituras.get(p); if (!g) log.leituras.set(p, g = []); if (!g.length || g[g.length - 1][1] !== v) g.push([M.t, v]); }; // para o analisador da tela
   M.poe = (p, v) => { // o mundo muda o fio ligado ao pino
     const a = nivel(p); externo.set(p, v); const b = nivel(p);
     if (modos.get(p) === 1 && v != null) cargas(p, saida.get(p));
     if (a !== b) { const h = ints.get(p); if (h && a != null && b != null && (h.modo === 1 || (h.modo === 3 && b === 1) || (h.modo === 2 && b === 0)) && !pend.includes(p)) pend.push(p); }
-    let g = log.leituras.get(p); if (!g) log.leituras.set(p, g = []); const nv = b ?? 0; if (!g.length || g[g.length - 1][1] !== nv) g.push([M.t, nv]);
+    anota(p);
   };
   function escreve(p, v, l) {
     pinoOk(p, l);
@@ -179,7 +180,7 @@ export function novaPlaca(cfg = {}) {
   const naISR = nm => { if (M.emISR) queima('isr', `\`${nm}\` dentro da interrupção: o relógio está parado ali e a placa trava.`, `\`${nm}\` inside the interrupt: the clock is stopped there and the board hangs.`); };
   const num2 = nome => ({ tipo: ({ xs, l, erro, comum, intN }) => { if (xs.length !== 2) erro(l, `\`${nome}\` pede 2 valores.`, `\`${nome}\` takes 2 values.`); if (!xs.every(x => ehNum(x.t))) erro(l, `\`${nome}\` compara números.`, `\`${nome}\` compares numbers.`); const t = xs[0].t === xs[1].t ? xs[0].t : comum(xs[0].t, xs[1].t), [a, b] = xs; return { t, f: nome === 'min' ? F => { const x = a.f(F), y = b.f(F); return enrola(t, x < y ? x : y); } : F => { const x = a.f(F), y = b.f(F); return enrola(t, x > y ? x : y); } }; } });
   M.funcoes = {
-    pinMode: f(T.void, ['int', 'int'], (M, [p, m], l) => { pinoOk(p, l); if (!uno && m === 1 && SO_ENTRADA.includes(p)) falhaRodando(l, `O GPIO ${p} do ESP32 só serve de entrada.`, `GPIO ${p} of the ESP32 is input only.`); if (!uno && (m === 2 || m === 3) && SO_ENTRADA.includes(p)) suspeita('sempull', `O GPIO ${p} do ESP32 não tem pull-up interno.`, `GPIO ${p} of the ESP32 has no internal pull-up.`); custo(4, .5); modos.set(p, m); if (m === 1) { cfg.aoMudar?.(p, saida.get(p) ? 255 : 0, M.t / 1000, M); cargas(p, saida.get(p), l); grava(p, saida.get(p) || 0); } else cfg.aoMudar?.(p, null, M.t / 1000, M); }),
+    pinMode: f(T.void, ['int', 'int'], (M, [p, m], l) => { pinoOk(p, l); if (!uno && m === 1 && SO_ENTRADA.includes(p)) falhaRodando(l, `O GPIO ${p} do ESP32 só serve de entrada.`, `GPIO ${p} of the ESP32 is input only.`); if (!uno && (m === 2 || m === 3) && SO_ENTRADA.includes(p)) suspeita('sempull', `O GPIO ${p} do ESP32 não tem pull-up interno.`, `GPIO ${p} of the ESP32 has no internal pull-up.`); custo(4, .5); modos.set(p, m); if (m === 1) { cfg.aoMudar?.(p, saida.get(p) ? 255 : 0, M.t / 1000, M); cargas(p, saida.get(p), l); grava(p, saida.get(p) || 0); } else { cfg.aoMudar?.(p, null, M.t / 1000, M); anota(p); } }),
     digitalWrite: f(T.void, ['int', 'int'], (M, [p, v], l) => { custo(4, .1); escreve(p, v, l); }),
     digitalRead: f('int', ['int'], (M, [p], l) => { custo(4, .1); pinoOk(p, l); const n = nivel(p); if (n == null) { suspeita('flutua', `O pino ${p} está solto (flutuando): a leitura é ruído. Use INPUT_PULLUP ou um resistor.`, `Pin ${p} is floating: the reading is noise. Use INPUT_PULLUP or a resistor.`); return Math.floor(M.t / 700) % 3 ? 1 : 0; } return n; }),
     analogRead: f('int', ['int'], (M, [p], l) => {

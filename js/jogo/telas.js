@@ -11,6 +11,7 @@ import { abrirFoco, fecharFoco } from './foco.js';
 import { somAcerto, somErro, somClique, somFim } from './sons.js';
 import { botaoConta } from './conta.js';
 import { ev } from './metricas.js';
+import { porta, contagem } from '../avesso/lugar.js';
 
 const dois = n => String(n).padStart(2, '0');
 // Palco pequeno com os cogumelos de LED e a Firefly voando (revisão e "Já sei um pouco")
@@ -27,7 +28,8 @@ export function topo(rota, aoIdioma) {
     h('nav', { class: 'menu', 'aria-label': L('Principal', 'Main') },
       h('a', { href: '#/', 'aria-current': ativo('inicio') }, t('inicio')),
       h('a', { href: '#/revisao', 'aria-current': ativo('revisao') }, t('revisao')),
-      h('a', { href: '#/caderno', 'aria-current': ativo('caderno') }, t('caderno'))),
+      h('a', { href: '#/caderno', 'aria-current': ativo('caderno') }, t('caderno')),
+      h('a', { href: '#/avesso', 'aria-current': ativo('avesso') }, L('Avançado', 'Advanced'))),
     h('div', { class: 'controles' },
       h('div', { class: 'idioma', role: 'group', 'aria-label': t('idioma') },
         h('button', { type: 'button', 'aria-pressed': String(getLang() === 'pt'), lang: 'pt-BR', onclick: () => aoIdioma('pt') }, 'PT'),
@@ -105,6 +107,7 @@ export function telaInicio(raiz) {
         h('li', {}, h('b', {}, String(E.xpTotal())), h('small', {}, t('xpTotal'))),
         h('li', {}, h('b', {}, String(E.sequencia())), h('small', {}, t('sequencia'))),
         h('li', {}, h('b', {}, `${D.todasLicoes().filter(l => D.feita(l.id)).length}/${D.totalLicoes()}`), h('small', {}, t('licoesFeitas')))),
+      h('p', { class: 'av-linha' }, h('a', { href: '#/avesso' }, contagem()), L(', à parte da conta do curso', ', counted apart from the course')),
       h('div', { class: 'nivel' }, h('div', { class: 'nivel-barra', role: 'img', 'aria-label': t('xpFalta', { a: nv.dentro, b: nv.precisa, n: nv.n + 1 }), style: { '--frac': `${(nv.dentro / nv.precisa * 100).toFixed(0)}%` } }, h('span')), h('p', { 'aria-hidden': 'true' }, t('xpFalta', { a: nv.dentro, b: nv.precisa, n: nv.n + 1 }))),
       h('div', { class: 'meta-semana' }, h('label', { for: 'meta-sel' }, `${t('metaSemana')}:`),
         meta ? [h('span', { 'aria-hidden': 'true' }, Array.from({ length: meta }, (_, k) => h('i', { class: k < feitosSemana ? 'on' : '' }))), h('span', {}, t('metaDias', { a: Math.min(feitosSemana, meta), b: meta }))] : null,
@@ -118,6 +121,7 @@ export function telaInicio(raiz) {
   limpar(raiz).append(h('div', { class: 'envelope inicio' },
     h('div', { class: 'inicio-topo' }, cena, painel),
     mapa(),
+    porta(),
     h('section', { class: 'secao', 'aria-labelledby': 'tit-conq' }, h('h2', { id: 'tit-conq' }, t('conquistas')),
       h('ul', { class: 'conquistas' }, conquistas().map(c => h('li', { class: c.ganha ? 'sim' : 'nao' }, selo(c), h('b', {}, nomeC(c)), h('small', {}, descC(c)), h('span', { class: 'visualmente-oculto' }, c.ganha ? L('Conquistada', 'Earned') : L('Ainda não', 'Not yet')))))),
     h('section', { class: 'secao papel', 'aria-labelledby': 'tit-cert' }, h('h2', { id: 'tit-cert' }, t('certificado')), h('p', {}, t('certLead', { n: D.totalLicoes() })), h('a', { class: 'btn btn-placa', href: '#/certificado' }, t('certificado')))),

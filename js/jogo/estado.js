@@ -6,6 +6,7 @@ const novo = () => ({
   v: VERSAO,
   ajustes: { idioma: null, textoMaior: false, animacoes: null, sons: true, metricas: true },
   missoes: {}, dias: [], meta: { porSemana: 0 }, revisao: {}, revisoes: [], visto: false, diagnostico: {},
+  avesso: {}, // nível avançado (O Avesso da Placa): fora da ordem, do XP, da porcentagem e do certificado
 });
 
 let E = novo(), disponivel = true, aoSalvar = () => {};
@@ -31,8 +32,8 @@ export const hoje = () => Math.floor((Date.now() - new Date().getTimezoneOffset(
 
 // Só o que vai para a nuvem (ajustes ficam no aparelho)
 export function progresso() {
-  const { missoes, dias, meta, revisao, revisoes, visto, diagnostico } = E;
-  return { v: VERSAO, missoes, dias, meta, revisao, revisoes, visto, diagnostico };
+  const { missoes, dias, meta, revisao, revisoes, visto, diagnostico, avesso } = E;
+  return { v: VERSAO, missoes, dias, meta, revisao, revisoes, visto, diagnostico, avesso };
 }
 
 export function juntarProgresso(nuvem) {
@@ -56,10 +57,49 @@ export function juntarProgresso(nuvem) {
   E.revisoes = [...new Set([...(nuvem.revisoes || []), ...(E.revisoes || [])])].sort((a, b) => a - b).slice(-400);
   E.visto = E.visto || nuvem.visto;
   E.diagnostico = { ...(nuvem.diagnostico || {}), ...E.diagnostico };
+  juntarAvesso(nuvem.avesso);
   salvar();
 }
 
-export function limparProgresso() { const aj = E.ajustes; E = novo(); E.ajustes = aj; salvar(); }
+export function limparProgresso() { const aj = E.ajustes; E = novo(); E.ajustes = aj; try { localStorage.removeItem(RASCUNHO); } catch { /* sem armazenamento */ } salvar(); }
+
+// ---------- nível avançado ----------
+// Guarda só etapas feitas e missões concluídas ({ a05: { feitas: ['e1'], concluida, em } }). Nada daqui entra em
+// missoes, dias, XP, conquistas ou certificado. Os rascunhos (código, circuito) ficam numa chave só do aparelho.
+const RASCUNHO = 'firefly-ino:avesso';
+const ehObj = x => !!x && typeof x === 'object' && !Array.isArray(x);
+function juntarAvesso(nuvem) {
+  if (!ehObj(E.avesso)) E.avesso = {};
+  if (!ehObj(nuvem)) return;
+  for (const [id, n] of Object.entries(nuvem)) {
+    if (!ehObj(n)) continue;
+    const l = avancada(id);
+    l.feitas = [...new Set([...l.feitas, ...(Array.isArray(n.feitas) ? n.feitas : [])])].sort();
+    if (n.concluida) { l.concluida = true; l.em = Math.min(l.em || Infinity, n.em || Date.now()); }
+  }
+}
+export function avancada(id) {
+  if (!ehObj(E.avesso)) E.avesso = {};
+  const m = E.avesso[id];
+  if (!ehObj(m)) return E.avesso[id] = { feitas: [], concluida: false };
+  if (!Array.isArray(m.feitas)) m.feitas = [];
+  return m;
+}
+export const avancadaFeita = id => !!E.avesso?.[id]?.concluida;
+// Marca a etapa; devolve true quando ela completa a missão pela primeira vez
+export function fazerEtapa(id, etapa, todas) {
+  const m = avancada(id);
+  if (!m.feitas.includes(etapa)) m.feitas = [...m.feitas, etapa].sort();
+  const agora = !m.concluida && todas.every(e => m.feitas.includes(e));
+  if (agora) { m.concluida = true; m.em = Date.now(); }
+  salvar();
+  return agora;
+}
+const rascunhos = () => { try { const j = JSON.parse(localStorage.getItem(RASCUNHO)); return ehObj(j) ? j : {}; } catch { return {}; } };
+export const rascunho = chave => rascunhos()[chave];
+export function guardarRascunho(chave, valor) {
+  try { const r = rascunhos(); if (valor == null) delete r[chave]; else r[chave] = valor; localStorage.setItem(RASCUNHO, JSON.stringify(r)); } catch { /* sem armazenamento */ }
+}
 
 export function missao(id) {
   return E.missoes[id] || (E.missoes[id] = { concluida: false, passo: 0, xp: 0, semDica: false });

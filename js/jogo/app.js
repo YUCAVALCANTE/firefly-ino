@@ -1,11 +1,12 @@
 // Firefly.ino: ponto de entrada. Rotas por hash: #/ (início e mapa), #/mundo/N, #/licao/ID, #/revisao, #/caderno,
-// #/ja-sei, #/certificado.
+// #/ja-sei, #/certificado, #/avesso (nível avançado) e #/avesso/ID.
 import { setLang, t, getLang } from './i18n.js';
 import { h, limpar } from './ui.js';
 import * as E from './estado.js';
 import * as D from './dados.js';
 import { topo, aplicarAjustes, telaInicio, telaMundo, telaRevisao, telaCaderno, telaJaSei } from './telas.js';
 import { abrirLicao } from './licao.js';
+import { telaLugar } from '../avesso/lugar.js';
 import { fecharFoco } from './foco.js';
 import { telaCertificado } from './certificado.js';
 import { iniciarConta } from './conta.js';
@@ -34,13 +35,15 @@ async function rota() {
   fecharFoco();
   const hs = location.hash.replace(/^#\/?/, '');
   const [nome, arg] = hs.split('/');
-  topo({ '': 'inicio', en: 'inicio', revisao: 'revisao', caderno: 'caderno' }[nome] || '', trocarIdioma);
+  topo({ '': 'inicio', en: 'inicio', revisao: 'revisao', caderno: 'caderno', avesso: 'avesso' }[nome] || '', trocarIdioma);
   try {
     if (nome === 'licao' && arg) sair = await abrirLicao(raiz, arg);
     else if (nome === 'mundo' && arg) await telaMundo(raiz, arg);
     else if (nome === 'revisao') await telaRevisao(raiz);
     else if (nome === 'caderno') await telaCaderno(raiz);
     else if (nome === 'ja-sei') await telaJaSei(raiz);
+    else if (nome === 'avesso' && arg) sair = await (await import('../avesso/missao.js')).abrirMissao(raiz, arg);
+    else if (nome === 'avesso') telaLugar(raiz);
     else if (nome === 'certificado') telaCertificado(raiz);
     else telaInicio(raiz);
   } catch (e) {
