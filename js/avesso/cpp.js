@@ -372,7 +372,7 @@ export function montar(fonte, M) {
       if (t.k === 'int' && s.k !== 'float' && (s.bits < t.bits && (t.sinal || !s.sinal) || (s.bits === t.bits && s.sinal === t.sinal))) return f;
       if (t.k === 'float' && t.bits === 64) return f;
       if (e.cte !== undefined && t.k === 'int' && s.k !== 'float' && enrola(t, e.cte) !== e.cte && !(e.cte < 0 && !t.sinal)) aviso(l, 'naocabe', `O número ${e.cte} não cabe em ${t.nome} e vira ${enrola(t, e.cte)}.`, `The number ${e.cte} doesn't fit in ${t.nome} and becomes ${enrola(t, e.cte)}.`);
-      if (s.k === 'int' && s.sinal && t.k === 'int' && t.sinal && s.bits > t.bits) return F => { const v = f(F), r = enrola(t, v); if (r !== v) estourou(l); return r; };
+      if (s.k === 'int' && s.sinal && t.k === 'int' && t.sinal && s.bits > t.bits) return F => { const v = f(F), r = enrola(t, v); if (r !== v && !(/_t$/.test(t.nome) && v >= 0 && v < 2 ** t.bits)) estourou(l); return r; };
       return F => enrola(t, f(F));
     }
     if (t.k === 'str' && ehTexto(s)) return s.k === 'arr' ? F => lerChars(f(F)) : f;
