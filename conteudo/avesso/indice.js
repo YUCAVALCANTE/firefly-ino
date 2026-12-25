@@ -12,4 +12,5 @@ import a10 from './a10.js';
 import a11 from './a11.js';
 import a12 from './a12.js';
 import a13 from './a13.js';
-export const MISSOES = [a01, a02, a03, a04, a05, a06, a07, a08, a09, a10, a11, a12, a13];
+import a14 from './a14.js';
+export const MISSOES = [a01, a02, a03, a04, a05, a06, a07, a08, a09, a10, a11, a12, a13, a14];
