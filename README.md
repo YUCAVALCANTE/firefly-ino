@@ -46,6 +46,7 @@ node testes/sim.mjs
 node testes/conta.mjs http://localhost:8765/
 node testes/jogo.mjs http://localhost:8765/            # joga as 36 lições
 node testes/avesso.mjs                                 # soluções e erros típicos do nível avançado, sem navegador
+node testes/avesso-alternativas.mjs                    # soluções escritas de outro jeito passam; atalhos não
 node testes/avesso-tela.mjs http://localhost:8765/     # joga as 15 missões avançadas, progresso antigo, conta e axe
 node testes/acessibilidade.mjs http://localhost:8765/  # axe WCAG 2.2 AA, computador, celular e 320 px
 ```

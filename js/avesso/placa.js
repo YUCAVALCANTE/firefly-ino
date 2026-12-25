@@ -228,6 +228,8 @@ export function novaPlaca(cfg = {}) {
     F: f(T.cstr, [Q.texto], (M, [s]) => s),
     strcmp: f('int', [Q.texto, Q.texto], (M, [a, b]) => a < b ? -1 : a > b ? 1 : 0), strlen: f('int', [Q.texto], (M, [a]) => a.length), atoi: f('int', [Q.texto], (M, [a]) => parseInt(a, 10) || 0), atof: f(flt, [Q.texto], (M, [a]) => parseFloat(a) || 0),
     snprintf: f('int', [Q.vet, 'int', Q.texto], (M, [buf, n, fmt, ...r], l) => { if (n > buf.length) falhaRodando(l, `snprintf recebeu tamanho ${n} e o vetor tem ${buf.length}. Use \`sizeof(vetor)\`.`, `snprintf got size ${n} and the array has ${buf.length}. Use \`sizeof(array)\`.`); const s = formata(fmt, r, l); for (let i = 0; i < n; i++) buf[i] = i < n - 1 ? s.charCodeAt(i) || 0 : 0; return s.length; }, { resto: true, min: 3 }),
+    memcpy: f(T.void, [Q.any, Q.any, 'int'], (M, [a, b, n], l) => { if (a.t.k !== 'arr' || b.t.k !== 'arr') falhaRodando(l, 'Nesta bancada `memcpy` copia de um vetor para outro.', 'On this bench `memcpy` copies one array to another.'); for (let i = 0, q = Math.floor(n / bytesDe(a.t.de)); i < q; i++) { if (i >= a.v.length || i >= b.v.length) falhaRodando(l, '`memcpy` passou do fim do vetor.', '`memcpy` ran past the end of the array.'); a.v[i] = b.v[i]; } }),
+    makeWord: f(T.u16, ['int', 'int'], (M, [a, b]) => (a & 255) << 8 | b & 255),
     memset: f(T.void, [Q.vet, 'int', 'int'], (M, [b, v, n]) => { for (let i = 0; i < Math.min(n, b.length); i++) b[i] = v; }),
   };
   function uint(u) { return u ? { ...T.u16, nome: 'unsigned int' } : { ...T.u32, nome: 'unsigned int' }; }
@@ -244,9 +246,16 @@ export function novaPlaca(cfg = {}) {
   const O = (nome, metodos) => ({ k: 'lib', nome, metodos, inst: {} });
   const prn = nl => f('int', [Q.any, 'int'], (M, [a, n], l) => { const s = (a ? imprimivel(a, n) : '') + (nl ? '\r\n' : ''); porSerial(s, l); return s.length; }, { min: nl ? 0 : 1 });
   const rx = []; for (const [t, s] of cfg.serialEntra || []) M.agenda(t * 1000, () => { for (const ch of s) rx.push(ch.charCodeAt(0)); });
+  // leituras que esperam: cada byte tem um prazo (1 s, ou o do setTimeout)
+  let prazo = 1000;
+  const espia = () => { const t0 = M.t; while (!rx.length && M.t - t0 < prazo * 1000) M.avanca(100); return rx.length ? rx[0] : -1; }, chega = () => { const b = espia(); if (b >= 0) rx.shift(); return b; };
+  const lerAte = para => { let s = ''; for (;;) { const b = chega(); if (b < 0 || para(b)) return s; s += String.fromCharCode(b); } };
   M.objetos = {
     Serial: O('Serial', { begin: f(T.void, [ulong], (M, [b]) => { M.serialLig = b; }), print: prn(false), println: prn(true), write: f('int', [Q.any], (M, [a]) => { porSerial(ehNum(a.t) ? String.fromCharCode(a.v & 255) : String(comoTexto(a.t, a.v))); return 1; }),
-      available: f('int', [], () => rx.length), read: f('int', [], () => rx.length ? rx.shift() : -1), peek: f('int', [], () => rx.length ? rx[0] : -1), flush: f(T.void, [], () => { if (M.txLivre > M.t) M.avanca(M.txLivre - M.t); }), setTimeout: f(T.void, [ulong], () => {}),
+      available: f('int', [], () => rx.length), read: f('int', [], () => rx.length ? rx.shift() : -1), peek: f('int', [], () => rx.length ? rx[0] : -1), flush: f(T.void, [], () => { if (M.txLivre > M.t) M.avanca(M.txLivre - M.t); }), setTimeout: f(T.void, [ulong], (M, [t]) => { prazo = t; }),
+      readStringUntil: f(T.str, [T.char], (M, [c]) => lerAte(b => b === c)), readString: f(T.str, [], () => lerAte(() => false)),
+      readBytes: f('int', [Q.vet, 'int'], (M, [v, n]) => { let i = 0; for (; i < n; i++) { const b = chega(); if (b < 0) break; v[i] = b; } return i; }),
+      parseInt: f(long_, [], () => { let b = espia(), s = ''; while (b >= 0 && b !== 45 && !(b >= 48 && b <= 57)) { rx.shift(); b = espia(); } while (b >= 48 && b <= 57 || b === 45 && !s) { s += String.fromCharCode(rx.shift()); b = espia(); } return parseInt(s, 10) || 0; }),
       ...(uno ? {} : { printf: f('int', [Q.texto], (M, [fmt, ...r], l) => { const s = formata(fmt, r, l); porSerial(s, l); return s.length; }, { resto: true }) }) }),
   };
   if (cfg.i2c) {
@@ -260,6 +269,7 @@ export function novaPlaca(cfg = {}) {
       requestFrom: pede, available: f('int', [], () => W.rx.length), read: f('int', [], () => W.rx.length ? W.rx.shift() : -1) });
   }
   if (uno) {
+    M.funcoes.cli = M.funcoes.noInterrupts; M.funcoes.sei = M.funcoes.interrupts;
     const cel = (e, l) => { if (e < 0 || e >= 1024) falhaRodando(l, `A EEPROM do Uno vai de 0 a 1023; o endereço ${e} não existe.`, `The Uno EEPROM goes from 0 to 1023; address ${e} does not exist.`); return e; };
     const poe = (e, b) => { if (M.emISR) naISR('EEPROM'); M.desgaste[e]++; log.eepromGrava++; if (cfg.quedaNoByte?.includes(log.eepromGrava)) { M.avanca(1500); eeprom[e] = b & 255 ^ 0xA5; log.resets.push({ t: M.t, por: 'energia' }); throw RESET; }  M.avanca(3300); eeprom[e] = b & 255; }; // 3,3 ms por byte; quedaNoByte corta a energia no meio de um byte, que fica estragado
     M.objetos.EEPROM = O('EEPROM', { length: f('int', [], () => 1024), read: f(T.u8, ['int'], (M, [e], l) => eeprom[cel(e, l)]), write: f(T.void, ['int', T.u8], (M, [e, b], l) => poe(cel(e, l), b)), update: f(T.void, ['int', T.u8], (M, [e, b], l) => { if (eeprom[cel(e, l)] !== b) poe(e, b); }),
@@ -321,6 +331,7 @@ export function novaPlaca(cfg = {}) {
     const ref = v => ({ g: () => v, s: x => { v = x; } });
     M.funcoes.esp_sleep_enable_timer_wakeup = f('int', [T.u64], (M, [u]) => { M.sonoUs = u; return 0; });
     M.funcoes.esp_deep_sleep_start = f(T.void, [], (M, a, l) => { if (!M.sonoUs) falhaRodando(l, 'A placa dormiu sem nada que a acorde. Chame `esp_sleep_enable_timer_wakeup(...)` antes.', 'The board fell asleep with nothing to wake it. Call `esp_sleep_enable_timer_wakeup(...)` first.'); throw DORME; });
+    M.funcoes.esp_deep_sleep = f(T.void, [T.u64], (M, [u]) => { M.sonoUs = u; throw DORME; });
     M.funcoes.esp_sleep_get_wakeup_cause = f('int', [], () => M.causa || 0);
     M.funcoes.analogReadMilliVolts = f(ulong, ['int'], (M, [p], l) => Math.min(3150, Math.round(M.funcoes.analogRead.f(M, [p], l) / 4096 * 3300)));
   }

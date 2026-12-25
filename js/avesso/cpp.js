@@ -206,7 +206,7 @@ export function ler(fonte, { classes = {}, uno = true } = {}) {
     if (t.v === '(' && t.t === 's') { p++; const e = expr(); quer(')'); return { n: 'par', a: e, l: t.l }; }
     if (t.t === 'id') {
       if (t.v === 'true' || t.v === 'false') { p++; return { n: 'num', v: t.v === 'true' ? 1 : 0, bool: true, l: t.l }; }
-      if ((BASE[t.v] || structs.has(t.v)) && tk(1).v === '(') { const ty = tipo(); quer('('); const a = args(); if (t.v === 'String') return { n: 'cham', f: { n: 'id', v: 'String', l: t.l }, args: a, l: t.l }; return a.length ? { n: 'conv', t: ty.t, a: a[0], l: t.l } : { n: 'txt', v: '', l: t.l }; }
+      if ((BASE[t.v] || structs.has(t.v)) && tk(1).v === '(') { const ty = tipo(); quer('('); const a = args(); if (t.v === 'String') return { n: 'cham', f: { n: 'id', v: 'String', l: t.l }, args: a, l: t.l }; if (t.v === 'word' && a.length === 2) return { n: 'cham', f: { n: 'id', v: 'makeWord', l: t.l }, args: a, l: t.l }; return a.length ? { n: 'conv', t: ty.t, a: a[0], l: t.l } : { n: 'txt', v: '', l: t.l }; }
       if (structs.has(t.v) && tk(1).v === '{') { p++; const li = lista(); li.t = structs.get(t.v); return li; }
       if (RESERV.has(t.v)) erro(t.l, `Não esperava \`${t.v}\` aqui.`, `Did not expect \`${t.v}\` here.`);
       p++;
@@ -248,6 +248,16 @@ export function ler(fonte, { classes = {}, uno = true } = {}) {
         case 'do': { p++; const a = cmd(); quer('while'); quer('('); const c = expr(); quer(')'); quer(';'); return { n: 'do', c, a, l: t.l }; }
         case 'for': {
           p++; quer('('); let i = null, c = null, s = null;
+          if (ehTipo()) { // for (tipo x : vetor) vira o for com índice
+            const g = p, ty = tipo(), ref = pega('&'), nm = tk();
+            if (nm.t === 'id' && tk(1).v === ':') {
+              p += 2; const v = expr(), l = t.l, k = { n: 'id', v: `$${g}`, l }, z = { n: 'num', v: 0, suf: '', l }; quer(')');
+              const tam = { n: 'bin', op: '/', a: { n: 'tam', a: v, l }, b: { n: 'tam', a: { n: 'idx', a: v, i: z, l }, l }, l };
+              return { n: 'for', i: { n: 'decl', t: intN, q: {}, ds: [{ nome: k.v, l, dims: [], ini: z, ref: false }], l }, c: { n: 'bin', op: '<', a: k, b: { n: 'conv', t: intN, a: tam, l }, l }, s: { n: 'inc', op: '++', a: k, pre: true, l },
+                a: { n: 'bloco', cs: [{ n: 'decl', t: ty.t, q: ty.q, ds: [{ nome: nm.v, l, dims: [], ini: { n: 'idx', a: v, i: k, l }, ref: !!ref }], l }, cmd()], l, f: l }, l };
+            }
+            p = g;
+          }
           if (ehTipo()) i = decl(); else { if (!eh(';')) i = { n: 'expr', e: expr(), l: t.l }; quer(';'); }
           if (!eh(';')) c = expr(); quer(';');
           if (!eh(')')) s = expr(); quer(')');

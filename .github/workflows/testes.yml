@@ -57,7 +57,9 @@ jobs:
       - name: Sintaxe do JavaScript
         run: for f in js/avesso/*.js conteudo/avesso/*.js ferramentas/arte/*.cjs testes/avesso*.mjs; do node --check "$f"; done
       - name: Soluções, erros típicos e textos das 15 missões
-        run: node testes/avesso.mjs
+        run: |
+          node testes/avesso.mjs
+          node testes/avesso-alternativas.mjs
       - name: Contador comum da Code Fauna (cópia vazia para os testes locais)
         run: mkdir -p code-fauna/js && printf '// vazio nos testes\n' > code-fauna/js/medicao.js
       - name: Missões no navegador, progresso antigo, conta e acessibilidade
