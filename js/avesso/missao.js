@@ -20,6 +20,11 @@ const suave = () => document.documentElement.classList.contains('anim') ? 'smoot
 const figNoIdioma = f => Array.isArray(f) ? (f.length === 2 && f.every(x => typeof x === 'string') ? T(f) : f.map(figNoIdioma)) : f && typeof f === 'object' ? Object.fromEntries(Object.entries(f).map(([k, v]) => [k, figNoIdioma(v)])) : f;
 const desenho = (f, cls = '') => h('figure', { class: `palco av-fig ${cls}` }, figura(figNoIdioma(f), 3));
 
+// As ligações por escrito: no celular os números dos pinos do desenho ficam miúdos
+const PECA = { botao: ['botão', 'button'], led: ['LED', 'LED'], buzzer: ['buzzer', 'buzzer'], chip: ['chip', 'chip'], rele: ['relé', 'relay'] };
+const CORES = { verde: ['verde', 'green'], amarelo: ['amarelo', 'yellow'], azul: ['azul', 'blue'], vermelho: ['vermelho', 'red'] };
+const fios = f => f.ligacoes?.length ? h('ul', { class: 'av-fios', 'aria-label': L('Ligações', 'Connections') }, f.ligacoes.map(x => h('li', {}, h('b', {}, f.placa === 'esp32' && /^\d/.test(x.pino) ? `GPIO ${x.pino}` : /^\d/.test(x.pino) ? L(`pino ${x.pino}`, `pin ${x.pino}`) : x.pino), ' → ', x.nome ? T(x.nome) : T(PECA[x.peca] || [x.peca, x.peca]) + (x.cor && CORES[x.cor] ? ` ${T(CORES[x.cor])}` : '')))) : null;
+
 // ---------- oficina em outra linha de execução ----------
 let trab = null, espera = null;
 function fechaOficina() { trab?.terminate(); trab = null; espera?.(null); espera = null; }
@@ -52,7 +57,7 @@ export async function abrirMissao(raiz, id) {
   limpar(raiz).append(h('div', { class: 'av-oficina' },
     h('header', { class: 'av-topo' },
       h('a', { class: 'foco-fechar', href: '#/avesso', 'aria-label': L('Fechar e voltar às tocas', 'Close and go back to the burrows') }, h('span', { 'aria-hidden': 'true' }, '✕')),
-      h('p', { class: 'av-tit' }, h('small', {}, L(`Toca ${dois(m.n)}`, `Burrow ${dois(m.n)}`)), h('b', {}, T(m.titulo))), nav),
+      h('p', { class: 'av-tit' }, h('small', {}, 'Firefly.ino', h('span', {}, L(` · Toca ${dois(m.n)}`, ` · Burrow ${dois(m.n)}`))), h('b', {}, T(m.titulo))), nav),
     corpo));
   const paginas = ['caso', ...m.etapas.map(e => e.id), 'fim'];
   const chaveL = 'pagina.' + id;
@@ -109,9 +114,10 @@ export async function abrirMissao(raiz, id) {
       h('h1', { tabindex: '-1' }, T(e.titulo)), e.texto.map(x => { const [p1, ...li] = T(x).split('\n'); return [rico(p1), li.length ? h('ol', {}, li.map(y => rico(y, 'li'))) : null]; }));
     const prat = h('div', { class: 'av-prat' });
     const espelho = provas => h('ul', { class: 'av-provas' }, provas.map(p => h('li', { class: p.ok == null ? '' : p.ok ? 'ok' : 'nao' }, h('span', { class: 'mk', 'aria-hidden': 'true' }, p.ok == null ? '·' : p.ok ? '✓' : '✗'), h('span', {}, T(p.nome), p.ok == null ? null : h('span', { class: 'visualmente-oculto' }, p.ok ? L(': passou', ': passed') : L(': não passou', ': failed'))))));
+    const foto = () => h('div', { class: 'av-banner av-espera' }, h('img', { src: `img/avesso/${id}.webp`, alt: '', width: 1200, height: 460 }));
     const antes = () => e.provas ? [h('h2', { class: 'av-h' }, L('O que a prova confere', 'What the test checks')), espelho(e.provas),
       h('p', { class: 'av-nota' }, e.minOpc ? L(`As melhorias são de livre escolha: ${e.minOpc} bastam.`, `The improvements are your choice: ${e.minOpc} are enough.`) : L('Os valores de teste mudam a cada vez.', 'The test values change every time.'))]
-      : [h('div', { class: 'av-banner av-espera' }, h('img', { src: `img/avesso/${id}.webp`, alt: '', width: 1200, height: 460 })), h('p', { class: 'av-nota' }, e.tipo === 'numeros' ? L('Preencha e confira. Cada campo tem retorno próprio.', 'Fill it in and check. Each field gets its own feedback.') : L('Escolha uma opção: o retorno explica o porquê.', 'Pick an option: the feedback explains why.'))];
+      : [foto(), h('p', { class: 'av-nota' }, e.tipo === 'numeros' ? L('Faça a conta no papel ou na calculadora e anote o resultado. Cada linha tem retorno próprio.', 'Work it out on paper or with a calculator and write the result down. Each line gets its own feedback.') : L('Escolha uma opção: o retorno explica o porquê.', 'Pick an option: the feedback explains why.'))];
     limpar(res).append(antes());
 
     // dicas em degraus e, depois de insistir, uma solução para comparar
@@ -161,7 +167,7 @@ export async function abrirMissao(raiz, id) {
         rodando = false; bt.removeAttribute('aria-disabled'); bt.textContent = L('Gravar na placa', 'Upload to the board');
         if (r && atual === e.id) { ed.marcar(r.ok ? 0 : r.linha); mostra(r, medidas(r)); }
       } }, L('Gravar na placa', 'Upload to the board'));
-      prat.append(ed.el, barra(bt, recomeca(() => ed.por(ini))));
+      prat.append(barra(bt, recomeca(() => ed.por(ini))), ed.el);
     } else if (e.tipo === 'circuito') {
       trilhas = placaDeTrilhas(e, { inicio: E.rascunho(ch), aoMudar: v => { sujo(); E.guardarRascunho(ch, v); } });
       const bt = h('button', { type: 'button', class: 'btn btn-luz', onclick: () => {
@@ -169,22 +175,22 @@ export async function abrirMissao(raiz, id) {
         trilhas.ler(dc);
         mostra(r, [e.escopo ? [h('h2', { class: 'av-h' }, L('Osciloscópio', 'Oscilloscope')), osciloscopio(e, b.tempo(e.escopo.caso, { dur: e.escopo.dur, dt: e.escopo.dt, zera: e.escopo.zera, sondas: [e.escopo.no, e.escopo.junto].filter(Boolean) }))] : null, h('h2', { class: 'av-h' }, L('Medidas', 'Measurements')), espelho(r.provas)]);
       } }, L('Ligar a bancada', 'Power the bench'));
-      prat.append(trilhas.el, barra(bt, recomeca(() => trilhas.por({}))));
+      prat.append(barra(bt, recomeca(() => trilhas.por({}))), trilhas.el);
     } else if (e.tipo === 'numeros') {
       const g = E.rascunho(ch) || [], ins = e.campos.map((c, i) => h('input', { id: `av-c${i}`, type: 'text', inputmode: 'decimal', autocomplete: 'off', value: g[i] ?? '', 'aria-describedby': `av-r${i}`, oninput: () => { sujo(); E.guardarRascunho(ch, ins.map(x => x.value)); } })), rs = e.campos.map((_, i) => h('p', { id: `av-r${i}`, class: 'av-campo-r' }));
-      const f = h('form', { class: 'papel av-contas', novalidate: true, onsubmit: ev => { ev.preventDefault();
+      const f = h('form', { class: 'av-contas', novalidate: true, onsubmit: ev => { ev.preventDefault();
         const r = corrigirNumeros(e, ins.map(x => x.value));
         r.provas.forEach((p, i) => { ins[i].className = p.ok ? 'certa' : 'errada'; ins[i].setAttribute('aria-invalid', String(!p.ok)); limpar(rs[i]).append(p.ok ? '✓' : R(p.msg, 'span')); });
-        const nOk = r.provas.filter(p => p.ok).length; mostra({ ...r, msg: r.ok ? e.certo : [`${nOk} de ${r.provas.length} campos certos. O retorno está em cada campo.`, `${nOk} of ${r.provas.length} fields right. The feedback is on each field.`] }, [espelho(r.provas)], r.ok);
+        const nOk = r.provas.filter(p => p.ok).length; mostra({ ...r, msg: r.ok ? e.certo : [`${nOk} de ${r.provas.length} campos certos. O retorno está em cada campo.`, `${nOk} of ${r.provas.length} fields right. The feedback is on each field.`] }, foto(), r.ok);
         if (!r.ok) ins[r.provas.findIndex(p => !p.ok)].focus();
-      } }, e.campos.map((c, i) => h('div', { class: 'av-campo' }, h('label', { for: `av-c${i}` }, T(c.rotulo)), h('div', { class: 'av-campo-i' }, ins[i], c.un ? h('span', {}, T(c.un)) : null), rs[i])), h('button', { class: 'btn btn-luz', type: 'submit' }, L('Conferir as contas', 'Check the numbers')));
+      } }, h('p', { class: 'cad-tit', 'aria-hidden': 'true' }, L('Caderno de bancada', 'Bench notebook'), h('span', {}, `${dois(m.n)}.${n}`)), e.campos.map((c, i) => h('div', { class: 'av-campo' }, h('label', { for: `av-c${i}` }, T(c.rotulo)), h('div', { class: 'av-campo-i' }, h('i', { 'aria-hidden': 'true' }, '='), ins[i], c.un ? h('span', {}, T(c.un)) : null), rs[i])), h('button', { class: 'btn btn-luz', type: 'submit' }, L('Conferir as contas', 'Check the numbers')));
       prat.append(f);
     } else {
       const ks = e.opcoes.map((o, k) => h('button', { type: 'button', role: 'radio', class: 'opcao', 'aria-checked': 'false', tabindex: k ? '-1' : '0', onclick: () => { ks.forEach((b, j) => { b.setAttribute('aria-checked', String(j === k)); b.tabIndex = j === k ? 0 : -1; b.classList.remove('certa', 'errada'); }); sel = k; sujo(); bt.disabled = false; } }, R(o[0], 'span')));
       let sel = -1; const gr = h('div', { class: 'opcoes lista', role: 'radiogroup', 'aria-label': T(e.titulo) }, ks);
       gr.addEventListener('keydown', ev => { const d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[ev.key]; if (!d) return; ev.preventDefault(); const k = (ks.indexOf(document.activeElement) + d + ks.length) % ks.length; ks[k].focus(); ks[k].click(); });
-      const bt = h('button', { type: 'button', class: 'btn btn-luz', onclick: () => { const r = corrigirEscolha(e, sel); ks[sel].classList.add(r.ok ? 'certa' : 'errada'); mostra(r); } }, L('Conferir', 'Check')); bt.disabled = true;
-      prat.append(gr, barra(bt));
+      const bt = h('button', { type: 'button', class: 'btn btn-luz', onclick: () => { const r = corrigirEscolha(e, sel); ks[sel].classList.add(r.ok ? 'certa' : 'errada'); mostra(r, foto()); } }, L('Conferir', 'Check')); bt.disabled = true;
+      const bb = barra(bt); bb.classList.add('solta'); prat.append(gr, bb);
     }
     prat.append(ajuda);
 
@@ -203,7 +209,7 @@ export async function abrirMissao(raiz, id) {
       ver();
       return [h('h2', { class: 'av-h' }, L('Provas', 'Tests'), h('small', {}, L(' toque para ver o que aconteceu', ' tap to see what happened'))), h('div', { class: 'av-provas bot' }, bs), quadro];
     }
-    return h('div', { class: `av-etapa t-${e.tipo} ${e.fig ? 'comfig' : ''}` }, enun, e.fig ? h('div', { class: 'av-ligacao' }, desenho(e.fig)) : null, prat, res);
+    return h('div', { class: `av-etapa t-${e.tipo} ${e.fig ? 'comfig' : ''}` }, enun, e.fig ? h('div', { class: 'av-ligacao' }, desenho(e.fig), fios(e.fig)) : null, prat, res);
   }
 
   const salva = E.rascunho(chaveL); ir(paginas.includes(salva) ? salva : 'caso', false);

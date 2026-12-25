@@ -178,7 +178,7 @@ export function osciloscopio(etapa, r) {
   const { no, junto, dur } = etapa.escopo, nm = t => T(etapa.nomes?.[t]) || t, cn = [no, junto].filter(Boolean).map(k => ({ k, p: r.s[k] || [] }));
   const vs = cn.flatMap(c => c.p.map(q => q[1])), top = Math.max(1, ...vs), bot = Math.min(0, ...vs);
   const tela = telaMedida('md-tela osc', W => {
-    const H = 190, X = t => t / dur * W, Y = v => 20 + (top - v) / (top - bot || 1) * (H - 32), g = [];
+    const H = 190, X = t => t / dur * W, Y = v => 20 + (top - v) / (top - bot || 1) * (H - 44), g = [];
     for (let i = 1; i < 10; i++) g.push(s('path', { d: `M${W * i / 10} 0 V${H}`, class: 'md-grade' })); for (let i = 1; i < 5; i++) g.push(s('path', { d: `M0 ${H * i / 5} H${W}`, class: 'md-grade' }));
     [...cn].reverse().forEach(c => { let d = '', ux = -9, uy = 0; c.p.forEach(([t, v], i) => { const x = X(t), y = Y(v); if (i && x - ux < .5 && Math.abs(y - uy) < 2) return; d += `${d ? 'L' : 'M'}${x.toFixed(1)} ${y.toFixed(1)} `; ux = x; uy = y; }); if (d) g.push(s('path', { d, class: c.k === no ? 'osc-a' : 'osc-b' })); });
     g.push(s('text', { x: 4, y: 14, class: 'md-t' }, `${n1(top, lg(), 1)} V`), s('text', { x: 4, y: H - 4, class: 'md-t' }, `${n1(bot, lg(), 1)} V`), s('text', { x: W - 4, y: H + 16, class: 'md-t eixo', 'text-anchor': 'end' }, tempo(dur * 1000)), s('text', { x: 0, y: H + 16, class: 'md-t eixo' }, '0'));

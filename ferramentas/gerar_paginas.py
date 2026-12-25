@@ -84,7 +84,7 @@ def pagina(titulo, desc, canon, corpo, raiz="../../"):
 <meta property="og:description" content="{esc(desc)}">
 <meta property="og:url" content="{canon}">
 <meta property="og:image" content="{URL}img/og.png">
-<link rel="stylesheet" href="{raiz}css/jogo.css?v=1">
+<link rel="stylesheet" href="{raiz}css/jogo.css?v=2">
 <script src="/code-fauna/js/medicao.js" defer></script>
 </head>
 <body class="aula-estatica">
