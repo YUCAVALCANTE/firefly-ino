@@ -6,4 +6,5 @@ import a04 from './a04.js';
 import a05 from './a05.js';
 import a06 from './a06.js';
 import a07 from './a07.js';
-export const MISSOES = [a01, a02, a03, a04, a05, a06, a07];
+import a08 from './a08.js';
+export const MISSOES = [a01, a02, a03, a04, a05, a06, a07, a08];
