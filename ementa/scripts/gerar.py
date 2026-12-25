@@ -266,6 +266,7 @@ pagina = f'''<!doctype html>
       <div class="revela">{T(L("Sobre o curso", "About the course"), "p", "rotulo")}{T(S["sobre"]["texto"], "p", "sobre-txt")}</div>
       <dl class="revela">
         <div>{T(L("Para quem é", "Who it is for"), "dt")}{T(S["sobre"]["publico"], "dd")}</div>
+        <div>{T(L("Nível avançado", "Advanced level"), "dt")}{T(S["sobre"]["avancado"], "dd")}</div>
         <div>{T(L("Lugar na coleção", "Place in the collection"), "dt")}{T(S["sobre"]["lugar"], "dd")}</div>
         <div>{T(L("Número no portfólio", "Portfolio number"), "dt")}<dd>Nº {S["num"]:02d} · {e(linha)}</dd></div>
       </dl>

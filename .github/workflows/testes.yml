@@ -3,7 +3,7 @@ name: Testes
 # Roda a cada envio e a cada pull request. O job "conteudo" é o check obrigatório da proteção da main.
 # Confere se o conteúdo, as páginas geradas e a ementa estão em dia, a sintaxe do JavaScript, o simulador
 # de circuitos, a biblioteca de login, joga as 36 lições de ponta a ponta e roda a auditoria de
-# acessibilidade (axe, WCAG 2.2 AA) no computador, no celular e em 320 px.
+# acessibilidade (axe, WCAG 2.2 AA) no computador, no celular e em 320 px. O job "avancado" cuida do nível avançado.
 on:
   push:
     branches: [main]
@@ -46,3 +46,24 @@ jobs:
           node testes/conta.mjs http://localhost:8765/
           node testes/jogo.mjs http://localhost:8765/
           node testes/acessibilidade.mjs http://localhost:8765/
+
+  avancado:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
+      - name: Sintaxe do JavaScript
+        run: for f in js/avesso/*.js conteudo/avesso/*.js ferramentas/arte/*.cjs testes/avesso*.mjs; do node --check "$f"; done
+      - name: Soluções, erros típicos e textos das 15 missões
+        run: node testes/avesso.mjs
+      - name: Contador comum da Code Fauna (cópia vazia para os testes locais)
+        run: mkdir -p code-fauna/js && printf '// vazio nos testes\n' > code-fauna/js/medicao.js
+      - name: Missões no navegador, progresso antigo, conta e acessibilidade
+        run: |
+          npm install --no-save --no-audit --no-fund playwright@1.66.0 axe-core@4
+          npx playwright install --with-deps chromium
+          python3 -m http.server 8765 >/dev/null 2>&1 &
+          sleep 1
+          node testes/avesso-tela.mjs http://localhost:8765/

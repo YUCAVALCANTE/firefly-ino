@@ -30,7 +30,7 @@
 .av-diorama { position: relative; margin-top: 16px; border: 14px solid var(--kraft); border-top-width: 18px; border-radius: 4px; box-shadow: var(--sombra); background: var(--terra); container-type: inline-size; }
 .av-fundo { display: block; width: 100%; height: auto; }
 .av-diorama > .ff { width: 15%; left: 20%; top: 2.2%; }
-.av-tocas { list-style: none; margin: 0; padding: 0; }
+.av-tocas { position: absolute; inset: 0; list-style: none; margin: 0; padding: 0; }
 .av-toca > a, .av-nada { position: absolute; left: var(--x); top: var(--y); width: var(--l); height: var(--a); transform: translate(-50%, -50%); display: block; text-decoration: none; color: var(--tinta); border-radius: 46% 46% 40% 40%; }
 .av-toca > a:focus-visible { outline: 4px solid var(--luz); outline-offset: 6px; }
 .av-luz { position: absolute; inset: -4%; border-radius: 50%; pointer-events: none; }

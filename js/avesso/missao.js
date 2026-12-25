@@ -61,7 +61,7 @@ export async function abrirMissao(raiz, id) {
   function pintaNav() {
     nav.replaceChildren(h('ol', {}, paginas.map((p, i) => {
       const e = m.etapas.find(x => x.id === p), ok = e ? feita(e) : p === 'fim' ? reg().concluida : false;
-      const nome = e ? `${i}. ${T(e.titulo)}` : p === 'caso' ? L('O caso e a lição', 'The case and the lesson') : L('Fechamento', 'Wrap-up');
+      const nome = e ? `${i}. ${T(e.titulo)}` : p === 'caso' ? L('O caso e a lição', 'The case and the lesson') : L('Fim: limites e trabalho', 'End: limits and work');
       return h('li', {}, h('button', { type: 'button', class: `av-ilha ${ok ? 'feita' : ''} ${e ? '' : 'larga'}`, 'aria-current': p === atual ? 'step' : null, 'aria-label': nome + (ok ? L(' (feita)', ' (done)') : ''), title: nome, onclick: () => { somClique(); ir(p); } },
         e ? String(i) : p === 'caso' ? L('Caso', 'Case') : L('Fim', 'End')));
     })));

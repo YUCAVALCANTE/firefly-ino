@@ -18,6 +18,9 @@ RAIZ = Path(__file__).resolve().parent.parent
 URL = "https://yucavalcante.com/firefly-ino/"
 MUNDOS = json.loads((RAIZ / "conteudo/mundos.json").read_text(encoding="utf-8"))
 LIC = {l["id"]: json.loads((RAIZ / f"conteudo/licoes/{l['id']}.json").read_text(encoding="utf-8")) for m in MUNDOS for l in m["licoes"]}
+# Nível avançado (O Avesso da Placa): títulos, resumos e minutos da lista leve das tocas
+TOCAS = re.findall(r'min: (\d+), etapas: .*?titulo: \["(.*?)","(?:.*?)"\],\s*resumo: \["(.*?)","', (RAIZ / "conteudo/avesso/mapa.js").read_text(encoding="utf-8"), re.S)
+AV_MIN = sum(int(m) for m, _, _ in TOCAS)
 ATOS = {1: "Ato I · Clareira", 2: "Ato II · Riacho", 3: "Ato III · Mata", 4: "Ato IV · Torre"}
 esc = lambda s: html.escape(s or "", quote=True)
 pt = lambda o: o["pt"] if isinstance(o, dict) else (o or "")
@@ -35,7 +38,11 @@ def jsonld():
         "url": URL, "inLanguage": ["pt-BR", "en"], "isAccessibleForFree": True, "educationalLevel": "Beginner",
         "provider": {"@type": "Organization", "name": "Code Fauna", "url": "https://yucavalcante.com/code-fauna/"},
         "image": URL + "img/og.png",
-        "hasCourseInstance": {"@type": "CourseInstance", "courseMode": "online", "courseWorkload": f"PT{len(LIC)}H"},
+        # a carga do curso é a que o certificado atesta (10 h na tabela da Code Fauna); o avançado conta à parte
+        "hasCourseInstance": [
+            {"@type": "CourseInstance", "name": "Curso com certificado", "courseMode": "online", "courseWorkload": "PT10H"},
+            {"@type": "CourseInstance", "name": "Nível avançado, opcional e fora do certificado", "courseMode": "online", "courseWorkload": f"PT{AV_MIN // 60}H{AV_MIN % 60:02d}M"},
+        ],
         "offers": {"@type": "Offer", "price": "0", "priceCurrency": "BRL", "category": "Free"},
         "teaches": [pt(m["nome"]) for m in MUNDOS],
         "hasPart": [{"@type": "LearningResource", "name": pt(LIC[l["id"]]["titulo"]), "description": pt(LIC[l["id"]]["resumo"]), "url": f"{URL}aulas/{m['slug']}/#licao-{l['id']}"} for m in MUNDOS for l in m["licoes"]],
@@ -44,6 +51,7 @@ def jsonld():
 
 def texto():
     itens = "\n".join(f'      <li><a href="aulas/{m["slug"]}/">Mundo {m["n"]:02d} · {esc(pt(m["nome"]))}</a>: {esc(pt(m["resumo"]))}</li>' for m in MUNDOS)
+    avancadas = "\n".join(f"      <li><b>{esc(a)}</b>: {esc(b)}</li>" for _, a, b in TOCAS)
     return f"""
     <h1>Firefly.ino: curso de Arduino e eletrônica grátis, jogando</h1>
     <p>Aprenda eletrônica e Arduino do zero acendendo a mata com a Firefly, um vaga-lume: monte circuitos simulados na placa, escolha o resistor certo para o LED não queimar, leia sensores, mova motores, faça placas conversarem e termine com um observatório ambiental. São {len(MUNDOS)} mundos e {len(LIC)} lições curtas, com dicas, revisão espaçada e certificado. Grátis, em português e inglês, sem instalar nada.</p>
@@ -51,6 +59,11 @@ def texto():
     <ol>
 {itens}
     </ol>
+    <h2>Nível avançado: O Avesso da Placa</h2>
+    <p>Depois do curso, {len(TOCAS)} missões opcionais de bancada: monte o circuito numa placa de trilhas ou escreva o sketch inteiro em C++, e a simulação mede tensões, correntes e tempos com entradas que você não vê. Tem selo próprio e fica fora do certificado.</p>
+    <ul>
+{avancadas}
+    </ul>
     <p><a href="aulas/">Ler todas as aulas</a> · <a href="ementa/">Ementa</a></p>
 """
 

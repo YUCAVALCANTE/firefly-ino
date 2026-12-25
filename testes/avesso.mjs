@@ -6,6 +6,8 @@
 // Uso: node testes/avesso.mjs [a01 a07 ...]
 import assert from 'node:assert/strict';
 import { MISSOES } from '../conteudo/avesso/indice.js';
+import { TOCAS } from '../conteudo/avesso/mapa.js';
+import { PC, CEL } from '../js/avesso/tocas.js';
 import { corrigirSketch, corrigirCircuito, corrigirNumeros, noIdioma } from '../js/avesso/corretor.js';
 const so = process.argv.slice(2).filter(x => /^a\d\d$/.test(x)), missoes = MISSOES.filter(m => !so.length || so.includes(m.id));
 let falhas = 0, ok = 0;
@@ -53,6 +55,9 @@ for (const m of missoes) {
   console.log(`${falhas === antes ? '✓' : '✗'} ${m.id} ${m.titulo[0]} (${m.etapas.length} etapas, ${Math.round(performance.now() - t0)} ms)`);
 }
 if (!so.length) {
+  // a lista leve usada no início e no mapa diz o mesmo que cada missão
+  const leve = m => JSON.stringify([m.id, m.n, m.mundo, m.min, m.titulo, m.resumo, m.etapas.map(e => e.id ?? e)]);
+  ve(MISSOES.map(leve).join() === TOCAS.map(leve).join() && PC.tocas.length === 15 && CEL.tocas.length === 15, 'conteudo/avesso/mapa.js ou js/avesso/tocas.js desatualizado');
   for (const k of [0, 1, 2, 3]) ve(pos.filter(x => x === k).length <= Math.ceil(pos.length * .4), `a certa cai demais na posição ${k + 1}: ${pos}`);
   ve(maior.filter(Boolean).length <= pos.length * .4, `a certa é a mais longa em ${maior.filter(Boolean).length} de ${pos.length}`);
 }
