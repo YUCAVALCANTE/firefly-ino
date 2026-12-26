@@ -399,7 +399,8 @@ dialog.ajustes::backdrop { background: #000a; }
 .lista-licoes { list-style: none; padding: 0; margin: 10px 0 0; display: grid; gap: 10px; width: 100%; }
 .pagina .painel { flex-direction: column; }
 h1[tabindex="-1"]:focus:not(:focus-visible), h1[tabindex="-1"]:focus { outline: none; }
-@media (max-width: 480px) { .marca span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; } .topo-linha { flex-wrap: wrap; } .controles { gap: 6px; } }
+@media (max-width: 480px) { .marca { gap: 5px; } .marca img { width: 28px; height: 28px; } .marca span { font-size: .98rem; } .topo-linha { gap: 6px; } .controles { gap: 5px; } .idioma button { min-width: 34px; } .voltar-cf { padding: 0 10px; } .controles .botao-icone { padding: 0 10px; min-width: 38px; } }
+@media (max-width: 419px) { .marca img { display: none; } }
 
 /* certificado travado: uma fileira de 18 LEDs, um por mundo */
 .cert-leds { display: grid; grid-template-columns: repeat(9, 1fr); gap: 10px 6px; padding: 18px 16px; margin: 14px 0; max-width: 560px; }

@@ -29,4 +29,8 @@ Além do axe, o teste falha se houver rolagem horizontal, alvo de toque menor qu
 
 ## Limites
 
+## Nível avançado
+
+`testes/avesso-tela.mjs` audita o lugar das tocas, a lição, as etapas de circuito, código, contas e decisão (abertas e com resultado) e o fechamento, nos mesmos três tamanhos. Na placa de trilhas, cada perna é um grupo de opções: Tab chega à perna e as setas trocam a trilha. No editor, Tab sai do campo e Enter mantém o recuo. O analisador de pinos tem um cursor (controle deslizante) cujo valor é lido em texto, e o diário da placa repete em palavras o que aconteceu.
+
 Testes automáticos não substituem testes com leitores de tela (NVDA, VoiceOver, TalkBack) e com pessoas. Contribuições com esses testes são bem-vindas.

@@ -107,6 +107,10 @@
   "lugar": {
    "pt": "Trilha de Eletrônica e Embarcados, a única desta trilha por enquanto.",
    "en": "Electronics & Embedded track, the only one in this track for now."
+  },
+  "avancado": {
+   "pt": "Depois do curso, quinze missões opcionais de bancada em O Avesso da Placa: montar o circuito ou escrever o sketch inteiro, com entradas que você não vê. Cerca de 13 horas, selo próprio, fora da carga e do certificado.",
+   "en": "After the course, fifteen optional bench missions in The Underside of the Board: build the circuit or write the whole sketch, with inputs you cannot see. About 13 hours, its own badge, outside the course hours and certificate."
   }
  },
  "jornada": {
