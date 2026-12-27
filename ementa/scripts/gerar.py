@@ -313,7 +313,7 @@ pagina = f'''<!doctype html>
         {T(NOTA, "p", "nota")}
       </div>
       <div class="revela mvp">
-        <h2><small>{T(L("Primeira versão", "First version"))}</small>{T(L("Por onde o jogo começa", "Where the game starts"))}</h2>
+        <h2><small>{T(L("No jogo", "In the game"))}</small>{T(L("O que vem no caminho", "What's along the way"))}</h2>
         {T(S["mvp"]["texto"], "p")}
         <ul class="chips">{mvp_html}</ul>
       </div>

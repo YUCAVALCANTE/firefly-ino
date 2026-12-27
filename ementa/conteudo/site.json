@@ -668,15 +668,28 @@
  },
  "mvp": {
   "texto": {
-   "pt": "O primeiro recorte traz cinco mundos com uma placa Uno de referência e simulação visual, diagnóstico inicial, revisão espaçada e feedback em português e inglês.",
-   "en": "The first slice brings five worlds with a reference Uno board and visual simulation, an initial diagnostic, spaced review and feedback in Portuguese and English."
+   "pt": "Os 18 mundos estão no ar, com uma placa Uno de referência e simulação visual, diagnóstico inicial, revisão espaçada, projeto final e feedback em português e inglês.",
+   "en": "All 18 worlds are live, with a reference Uno board and visual simulation, an initial diagnostic, spaced review, a final project and feedback in Portuguese and English."
   },
   "mundos": [
    "Spark",
    "Circuit",
    "First Light",
    "Signals",
-   "Time"
+   "Analog",
+   "Pulse",
+   "Logic",
+   "Time",
+   "Sensors",
+   "Motion",
+   "Display",
+   "Communication",
+   "Storage",
+   "Robotics",
+   "Connected",
+   "Embedded",
+   "Smart Devices",
+   "Maker"
   ]
  },
  "principios_titulo": {
