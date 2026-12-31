@@ -9,7 +9,7 @@ import { abrirLicao } from './licao.js';
 import { telaLugar } from '../avesso/lugar.js';
 import { fecharFoco } from './foco.js';
 import { telaCertificado } from './certificado.js';
-import { iniciarConta } from './conta.js';
+import { iniciarConta, usuario, telaDeConsulta } from './conta.js';
 import { iniciarMetricas } from './metricas.js';
 
 const raiz = document.getElementById('app');
@@ -29,13 +29,14 @@ function trocarIdioma(l) {
   rota();
 }
 
+const montarTopo = () => { const [nome] = location.hash.replace(/^#\/?/, '').split('/'); topo({ '': 'inicio', en: 'inicio', revisao: 'revisao', caderno: 'caderno', avesso: 'avesso' }[nome] || '', trocarIdioma); };
 let sair = null;
 async function rota() {
   sair?.(); sair = null;
   fecharFoco();
   const hs = location.hash.replace(/^#\/?/, '');
   const [nome, arg] = hs.split('/');
-  topo({ '': 'inicio', en: 'inicio', revisao: 'revisao', caderno: 'caderno', avesso: 'avesso' }[nome] || '', trocarIdioma);
+  montarTopo();
   try {
     if (nome === 'licao' && arg) sair = await abrirLicao(raiz, arg);
     else if (nome === 'mundo' && arg) await telaMundo(raiz, arg);
@@ -69,6 +70,17 @@ async function iniciar() {
   addEventListener('hashchange', rota);
   await rota();
   // no meio de uma lição a tela não se redesenha: a resposta que a pessoa acabou de marcar sumiria
-  iniciarConta(() => { if (!document.body.classList.contains('em-foco')) rota(); });
+  const aoMudarConta = () => { if (!document.body.classList.contains('em-foco')) rota(); };
+  // Chegou progresso da conta ou de outra aba: a tela não é refeita por baixo de quem está respondendo, escrevendo ou navegando nela.
+  let quem = usuario()?.id;
+  const semAtrapalhar = () => {
+    const trocou = quem !== usuario()?.id, foco = document.activeElement, campos = 'input, textarea, select, [contenteditable="true"]';
+    quem = usuario()?.id;
+    const ocupada = raiz.contains(foco) && (trocou ? foco.matches(campos) : foco !== raiz && !foco.matches('h1'));
+    if (ocupada || (!trocou && (!telaDeConsulta() || document.body.classList.contains('em-foco') || raiz.querySelector('input[type="text"], textarea, [contenteditable="true"]')))) { montarTopo(); return; }
+    const y = scrollY; aoMudarConta(); if (!trocou) requestAnimationFrame(() => scrollTo(0, y));
+  };
+  E.quandoVierDeFora(() => { aplicarAjustes(); semAtrapalhar(); });
+  iniciarConta(semAtrapalhar);
 }
 iniciar();
