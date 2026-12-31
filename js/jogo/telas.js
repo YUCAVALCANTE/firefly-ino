@@ -9,7 +9,7 @@ import { figura } from './arte.js';
 import { conquistas, selo, nomeC, descC } from './conquistas.js';
 import { abrirFoco, fecharFoco } from './foco.js';
 import { somAcerto, somErro, somClique, somFim } from './sons.js';
-import { botaoConta } from './conta.js';
+import { botaoConta, usuario } from './conta.js';
 import { ev } from './metricas.js';
 import { porta, contagem } from '../avesso/lugar.js';
 
@@ -61,8 +61,8 @@ function abrirAjustes() {
   let conf = false;
   const apagar = h('button', { class: 'btn perigo mini', type: 'button', onclick: () => {
     if (!conf) { conf = true; apagar.textContent = t('apagarQ'); return; }
-    E.limparProgresso(); anunciar(t('apagado')); fechar(); location.hash = '#/'; dispatchEvent(new HashChangeEvent('hashchange'));
-  } }, t('apagar'));
+    E.limparProgresso(usuario()?.id); anunciar(t('apagado')); fechar(); location.hash = '#/'; dispatchEvent(new HashChangeEvent('hashchange'));
+  } }, usuario() ? L('Apagar meu progresso neste aparelho e na conta', 'Delete my progress on this device and in the account') : t('apagar'));
   const dlg = h('dialog', { class: 'ajustes', 'aria-labelledby': 'aj-t' },
     h('div', { class: 'aj-cab' }, h('h2', { id: 'aj-t' }, t('ajustes')), h('button', { class: 'botao-icone', type: 'button', 'aria-label': t('fechar'), onclick: fechar }, '✕')),
     caixa('textoMaior', t('textoMaior'), false, aplicarAjustes),
