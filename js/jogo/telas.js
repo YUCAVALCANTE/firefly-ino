@@ -101,7 +101,13 @@ export function telaInicio(raiz) {
     h('div', { class: 'col' },
       h('div', { class: 'ficha' }, h('p', { class: 'etiqueta-kicker' }, L('Eletrônica e Arduino · do zero', 'Electronics and Arduino · from scratch')), h('p', { class: 'etiqueta-kicker' }, t('nivel', { n: nv.n }))),
       h('h1', { id: 'tit-inicio', tabindex: '-1' }, L('Acenda a mata, um circuito por vez', 'Light up the forest, one circuit at a time')),
-      h('div', { class: 'fala-firefly' }, h('div', { class: 'ff-mini' }, retrato('firefly')), h('div', {}, falas.map(f => h('p', {}, f))))),
+      h('div', { class: 'fala-firefly' }, h('div', { class: 'ff-mini' }, retrato('firefly')), h('div', {}, falas.map(f => h('p', {}, f)))),
+      h('div', { class: 'atalhos' },
+        prox ? h('a', { class: 'btn btn-luz btn-largo', href: `#/licao/${prox.id}`, onclick: () => E.marcarVisto() }, novo ? t('comecar') : t('continuar', { l: tx(prox.titulo) })) : h('a', { class: 'btn btn-luz btn-largo', href: '#/certificado' }, t('certificado')),
+        h('a', { class: 'btn btn-placa', href: '#/ja-sei' }, t('jaSei')),
+        h('a', { class: 'btn btn-placa', href: '#/revisao' }, t('revisao')))));
+  // o placar vem embaixo: a primeira tela é a cena, a Firefly e o botão de começar
+  const conta = h('section', { class: 'conta-inicio papel', 'aria-label': L('Seu progresso', 'Your progress') },
     h('div', { class: 'col' },
       h('ul', { class: 'placar', 'aria-label': L('Seu placar', 'Your score') },
         h('li', {}, h('b', {}, String(E.xpTotal())), h('small', {}, t('xpTotal'))),
@@ -112,14 +118,12 @@ export function telaInicio(raiz) {
       h('div', { class: 'meta-semana' }, h('label', { for: 'meta-sel' }, `${t('metaSemana')}:`),
         meta ? [h('span', { 'aria-hidden': 'true' }, Array.from({ length: meta }, (_, k) => h('i', { class: k < feitosSemana ? 'on' : '' }))), h('span', {}, t('metaDias', { a: Math.min(feitosSemana, meta), b: meta }))] : null,
         h('select', { id: 'meta-sel', onchange: e => { E.definirMeta(+e.target.value); telaInicio(raiz); } },
-          [0, 2, 3, 5, 7].map(n => { const o = h('option', { value: String(n) }, n ? t('metaN', { n }) : t('metaDefinir')); if (n === meta) o.selected = true; return o; }))),
-      h('div', { class: 'atalhos' },
-        prox ? h('a', { class: 'btn btn-luz btn-largo', href: `#/licao/${prox.id}`, onclick: () => E.marcarVisto() }, novo ? t('comecar') : t('continuar', { l: tx(prox.titulo) })) : h('a', { class: 'btn btn-luz btn-largo', href: '#/certificado' }, t('certificado')),
-        h('a', { class: 'btn btn-placa', href: '#/ja-sei' }, t('jaSei')),
-        h('a', { class: 'btn btn-placa', href: '#/revisao' }, t('revisao')))));
+          [0, 2, 3, 5, 7].map(n => { const o = h('option', { value: String(n) }, n ? t('metaN', { n }) : t('metaDefinir')); if (n === meta) o.selected = true; return o; })))));
+
 
   limpar(raiz).append(h('div', { class: 'envelope inicio' },
     h('div', { class: 'inicio-topo' }, cena, painel),
+    conta,
     mapa(),
     porta(),
     h('section', { class: 'secao', 'aria-labelledby': 'tit-conq' }, h('h2', { id: 'tit-conq' }, t('conquistas')),

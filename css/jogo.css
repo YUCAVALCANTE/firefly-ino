@@ -473,3 +473,20 @@ h1[tabindex="-1"]:focus:not(:focus-visible), h1[tabindex="-1"]:focus { outline: 
 .zoom-env { position: relative; }
 .zoom-dica { position: absolute; top: 18px; right: 16px; margin: 0; padding: 2px 8px; border-radius: 10px; background: #0b1f15cc; font: 700 .72rem var(--mono); color: #eef3e4; pointer-events: none; }
 .dicas .dica { scroll-margin-bottom: calc(140px + var(--base-seg)); }
+
+/* ---------- o bicho dá um oi quando a pessoa fica parada (js/jogo/espera.js) ---------- */
+.oi { position: fixed; z-index: 40; padding: 4px 12px; border-radius: 14px 14px 14px 3px; font-weight: 700; font-size: 1rem; line-height: 1.3; white-space: nowrap; background: #F3EBCB; color: #16301f; border: 1.5px solid currentColor; pointer-events: none; animation: oi 2.6s ease both; }
+@keyframes oi { 0% { opacity: 0; transform: translateY(8px) scale(.8); } 12%, 82% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translateY(-4px); } }
+@media (prefers-reduced-motion: reduce) { .oi { display: none; } }
+.sem-movimento .oi { display: none; }
+.foco.acena .quem .retrato { animation: acena 1.2s ease-in-out 2; }
+@keyframes acena { 0%, 100% { rotate: none; } 30% { rotate: -6deg; } 70% { rotate: 5deg; } }
+/* ---------- o botão de começar aparece na primeira tela: cena e convite lado a lado, placar embaixo ---------- */
+.inicio > .inicio-topo > .painel { display: block; } .conta-inicio { padding: 16px 22px; margin-top: 18px; } .conta-inicio .col { display: grid; gap: 12px; }
+@media (min-width: 901px) {
+  .inicio > .inicio-topo { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 20px; align-items: center; }
+  .inicio > .inicio-topo > .cena { align-self: center; }
+  .inicio > .inicio-topo > .painel { margin: 0; }
+  .conta-inicio .col { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); align-items: center; gap: 12px 28px; }
+}
+@media (max-width: 600px) { .inicio .fala-firefly { grid-template-columns: minmax(0, 1fr); } .inicio .fala-firefly .ff-mini { display: none; } }

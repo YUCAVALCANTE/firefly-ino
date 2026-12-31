@@ -1,5 +1,6 @@
 // Firefly.ino: tela focada das lições (como no Coral.py e no Silk.web): fechar, barra de progresso e contador no topo;
 // um passo por vez no meio; botão principal fixo embaixo, acima da área segura do celular.
+import { oiDaTela } from './espera.js';
 import { t, L } from './i18n.js';
 import { h, limpar } from './ui.js';
 
@@ -16,6 +17,7 @@ export function abrirFoco(raiz, { fechar = '#/' } = {}) {
       trilha, cont),
     corpo,
     h('footer', { class: 'foco-rodape' }, rodape)));
+  oiDaTela(raiz.firstChild, () => [...corpo.querySelectorAll('.quem .retrato, .retrato')], () => {});
   return {
     corpo, rodape,
     progresso(a, b) {
