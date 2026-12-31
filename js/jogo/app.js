@@ -68,6 +68,7 @@ async function iniciar() {
   iniciarMetricas();
   addEventListener('hashchange', rota);
   await rota();
-  iniciarConta(() => rota());
+  // no meio de uma lição a tela não se redesenha: a resposta que a pessoa acabou de marcar sumiria
+  iniciarConta(() => { if (!document.body.classList.contains('em-foco')) rota(); });
 }
 iniciar();

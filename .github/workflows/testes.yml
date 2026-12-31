@@ -44,6 +44,7 @@ jobs:
           python3 -m http.server 8765 >/dev/null 2>&1 &
           sleep 1
           node testes/conta.mjs http://localhost:8765/
+          node testes/conta-na-licao.mjs http://localhost:8765/
           node testes/nuvem.mjs http://localhost:8765/
           node testes/porta.mjs http://localhost:8765/
           node testes/jogo.mjs http://localhost:8765/
