@@ -1,6 +1,6 @@
 // Firefly.ino: conquistas. Cada selo é um disco de placa com anel de cobre e um símbolo serigrafado.
 import { L } from './i18n.js';
-import { s } from './ui.js';
+import { h, s } from './ui.js';
 import * as E from './estado.js';
 import * as D from './dados.js';
 
@@ -26,3 +26,7 @@ export function selo(c) {
 }
 export const nomeC = c => L(c.nome.pt, c.nome.en);
 export const descC = c => L(c.desc.pt, c.desc.en);
+
+/** O que foi conquistado agora, para a tela de fim da lição. */
+export const avisoNovas = novas => novas.length ? h('div', { class: 'conq-nova', role: 'status' }, novas.map(c => h('div', { class: 'conq-nova-item' }, selo({ ...c, ganha: true }),
+  h('div', {}, h('p', { class: 'conq-nova-rotulo' }, L('Nova conquista', 'New achievement')), h('b', {}, nomeC(c)), h('p', {}, descC(c)))))) : null;

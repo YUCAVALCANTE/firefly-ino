@@ -11,6 +11,7 @@ import { abrirFoco, fecharFoco } from './foco.js';
 import { somAcerto, somErro, somClique, somFim, somMundo } from './sons.js';
 import { vozDoBicho } from './voz.js';
 import { ev } from './metricas.js';
+import { conquistas, avisoNovas } from './conquistas.js';
 
 const kicker = (m, extra) => h('p', { class: 'etiqueta-kicker' }, `${t('mundoN', { n: String(m.n).padStart(2, '0') })} · ${tx(m.nome)}${extra ? ` · ${extra}` : ''}`);
 
@@ -138,7 +139,7 @@ export async function abrirLicao(raiz, id, { aoSair } = {}) {
 
   function fim() {
     const xp = 20 + 5 * primeiraCerta + (dicasUsadas === 0 ? 10 : 0);
-    const mundoAntes = D.mundoFeito(m);
+    const mundoAntes = D.mundoFeito(m), antes = new Set(conquistas().filter(c => c.ganha).map(c => c.id));
     const ganho = E.concluirMissao(id, xp, dicasUsadas === 0);
     const acendeu = !mundoAntes && D.mundoFeito(m);
     ev('licao_fim', { licao: id });
@@ -152,6 +153,7 @@ export async function abrirLicao(raiz, id, { aoSair } = {}) {
       h('h1', { id: 'tit-passo', tabindex: '-1' }, acendeu ? t('mundoAceso', { n: m.n }) : t('fimTitulo')),
       acendeu ? h('p', {}, t('mundoAcesoTx')) : null,
       h('p', { class: 'xp', 'aria-label': `${ganho} XP` }, t('fimXp', { n: ganho })),
+      avisoNovas(conquistas().filter(c => c.ganha && !antes.has(c.id))),
       h('div', { class: 'papel resumo' }, h('p', { class: 'etiqueta-kicker' }, t('fimRegra')), rico(L0.regra),
         L0.termos?.length ? h('ul', {}, L0.termos.map(x => h('li', {}, h('strong', {}, tx(x.t)), ': ', tx(x.d)))) : null)));
     requestAnimationFrame(() => ff.reagir('feliz'));
