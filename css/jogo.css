@@ -496,3 +496,15 @@ h1[tabindex="-1"]:focus:not(:focus-visible), h1[tabindex="-1"]:focus { outline: 
 .lugar:has(> .marco-anda) { z-index: 3; }
 .marco-anda { position: absolute; z-index: 5; pointer-events: none; left: 50%; margin-left: -46px; bottom: calc(100% - 10px); width: 92px; } .marco-anda img { display: block; width: 100%; height: auto; }
 @media (max-width: 760px) { .marco-anda { margin-left: -32px; width: 64px; } }
+
+/* conquista nova: o disco de cobre aparece na tela de fim e pisca como um vaga-lume antes de firmar; uma vez só */
+.conq-nova-item > :first-child { animation: vagalume-acende 1.4s ease-in-out 0.35s both; }
+.conq-nova-item:nth-child(2) > :first-child { animation-delay: 0.8s; }
+.conq-nova-item:nth-child(3) > :first-child { animation-delay: 1.25s; }
+@keyframes vagalume-acende { 0% { opacity: 0; transform: translateY(14px) scale(.9); } 22% { opacity: .95; } 36% { opacity: .25; } 52% { opacity: 1; } 64% { opacity: .45; } 100% { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .conq-nova-item > :first-child { animation: none; } }
+.sem-movimento .conq-nova-item > :first-child { animation: none; }
+.conq-nova { display: grid; gap: 10px; justify-items: center; }
+.conq-nova-item { display: flex; align-items: center; gap: 14px; text-align: left; color: var(--creme); }
+.conq-nova-item svg { width: 64px; height: 64px; flex: none; }
+.conq-nova-item p { margin: 0; } .conq-nova-item .conq-nova-rotulo { font: 700 .82rem var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--luz); }
