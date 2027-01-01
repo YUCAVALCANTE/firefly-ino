@@ -490,3 +490,9 @@ h1[tabindex="-1"]:focus:not(:focus-visible), h1[tabindex="-1"]:focus { outline: 
   .conta-inicio .col { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); align-items: center; gap: 12px 28px; }
 }
 @media (max-width: 600px) { .inicio .fala-firefly { grid-template-columns: minmax(0, 1fr); } .inicio .fala-firefly .ff-mini { display: none; } }
+
+/* a Firefly voa pelo mapa até o mundo da vez */
+.cena { cursor: pointer; }
+.lugar:has(> .marco-anda) { z-index: 3; }
+.marco-anda { position: absolute; z-index: 5; pointer-events: none; left: 50%; margin-left: -46px; bottom: calc(100% - 10px); width: 92px; } .marco-anda img { display: block; width: 100%; height: auto; }
+@media (max-width: 760px) { .marco-anda { margin-left: -32px; width: 64px; } }
