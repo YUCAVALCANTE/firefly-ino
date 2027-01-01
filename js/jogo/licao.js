@@ -9,6 +9,7 @@ import { figura, simularCircuito, ohms, descrever, iconePeca } from './arte.js';
 import { firefly, retrato, nomeQuem } from './mascote.js';
 import { abrirFoco, fecharFoco } from './foco.js';
 import { somAcerto, somErro, somClique, somFim, somMundo } from './sons.js';
+import { vozDoBicho } from './voz.js';
 import { ev } from './metricas.js';
 
 const kicker = (m, extra) => h('p', { class: 'etiqueta-kicker' }, `${t('mundoN', { n: String(m.n).padStart(2, '0') })} · ${tx(m.nome)}${extra ? ` · ${extra}` : ''}`);
@@ -144,6 +145,7 @@ export async function abrirLicao(raiz, id, { aoSair } = {}) {
     F.progresso(total, total);
     if (acendeu) somMundo(); else somFim();
     const ff = firefly({ voo: true });
+    setTimeout(() => { if (ff.el.isConnected) vozDoBicho(); }, 1700); // depois da música, o bicho comemora
     const prox = D.proxima();
     F.corpo.replaceChildren(h('section', { class: 'fim-licao', 'aria-labelledby': 'tit-passo' },
       h('figure', { class: 'palco cena-fim' }, figura({ tipo: 'cena', objetos: ['leds'], alt: L('Três LEDs acesos em série numa bateria de 9 V, com um resistor de 180 Ω.', 'Three LEDs lit in series on a 9 V battery, with a 180 Ω resistor.') }, m.ato), ff.el),

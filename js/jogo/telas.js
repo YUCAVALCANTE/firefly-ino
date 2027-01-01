@@ -9,6 +9,8 @@ import { figura } from './arte.js';
 import { conquistas, selo, nomeC, descC } from './conquistas.js';
 import { abrirFoco, fecharFoco } from './foco.js';
 import { somAcerto, somErro, somClique, somFim } from './sons.js';
+import { vozDoBicho, ligarVoz, vozLigada } from './voz.js';
+import { andarNoMapa } from './caminho.js';
 import { botaoConta, usuario } from './conta.js';
 import { ev } from './metricas.js';
 import { porta, contagem } from '../avesso/lugar.js';
@@ -54,7 +56,7 @@ function abrirAjustes() {
   const fechar = () => { dlg.close(); dlg.remove(); volta?.focus?.(); };
   const caixa = (chave, rot, padrao, aplicar) => {
     const id = `aj-${chave}`;
-    const inp = h('input', { id, type: 'checkbox', onchange: () => { E.ajustar(chave, inp.checked); aplicar?.(); } });
+    const inp = h('input', { id, type: 'checkbox', onchange: () => { if (chave === 'sons') E.ajustar('somBicho', vozLigada()); E.ajustar(chave, inp.checked); aplicar?.(); } });
     inp.checked = st[chave] ?? padrao;
     return h('label', { class: 'ajuste', for: id }, inp, rot);
   };
@@ -67,7 +69,8 @@ function abrirAjustes() {
     h('div', { class: 'aj-cab' }, h('h2', { id: 'aj-t' }, t('ajustes')), h('button', { class: 'botao-icone', type: 'button', 'aria-label': t('fechar'), onclick: fechar }, '✕')),
     caixa('textoMaior', t('textoMaior'), false, aplicarAjustes),
     caixa('animacoes', t('animacoes'), !matchMedia('(prefers-reduced-motion: reduce)').matches, aplicarAjustes),
-    caixa('sons', t('sons'), true),
+    caixa('sons', L('Sons do jogo', 'Game sounds'), true),
+    caixa('somBicho', L('Som do bicho', 'Animal sounds'), vozLigada(), () => { aplicarAjustes(); vozDoBicho(); }),
     caixa('metricas', t('metricas'), true),
     h('hr'), apagar);
   dlg.addEventListener('cancel', e => { e.preventDefault(); fechar(); });
@@ -78,6 +81,7 @@ function abrirAjustes() {
 export function aplicarAjustes() {
   const a = E.estado().ajustes, raiz = document.documentElement;
   raiz.classList.toggle('texto-maior', !!a.textoMaior);
+  ligarVoz(a.somBicho ?? a.sons !== false); // quem já jogava sem som continua sem som
   const mov = a.animacoes ?? !matchMedia('(prefers-reduced-motion: reduce)').matches;
   raiz.classList.toggle('anim', mov);
   document.body.classList.toggle('sem-movimento', !mov);
@@ -92,7 +96,7 @@ export function telaInicio(raiz) {
   const cena = h('figure', { class: 'cena' },
     h('img', { class: 'fundo', src: 'img/cena.webp', alt: L('Diorama de papel recortado: uma mata atlântica à noite, com araucárias e palmitos, onde o chão é uma placa de circuito. À esquerda, um circuito fechado com pilhas, chave, resistor e um LED aceso; à direita, o mesmo circuito com a chave aberta e o LED apagado.', 'Paper-cut diorama: an Atlantic forest at night, with araucaria and palm trees, where the ground is a circuit board. On the left, a closed circuit with batteries, switch, resistor and a lit LED; on the right, the same circuit with the switch open and the LED off.'), width: 1440, height: 780 }),
     ff.el, h('figcaption', {}, L('Mata da Placa · noite', 'Board Forest · night')));
-  cena.addEventListener('click', () => ff.reagir('feliz'));
+  cena.addEventListener('click', () => { ff.reagir('feliz'); vozDoBicho(); });
   const nv = E.nivel();
   const falas = novo ? [t('oi1'), t('oi2'), t('oi3')] : prox ? [t('voltaDe', { m: tx(D.mundoDe(prox.id).nome) })] : [t('tudoFeito')];
   const meta = st.meta?.porSemana || 0;
@@ -131,6 +135,7 @@ export function telaInicio(raiz) {
     h('section', { class: 'secao papel', 'aria-labelledby': 'tit-cert' }, h('h2', { id: 'tit-cert' }, t('certificado')), h('p', {}, t('certLead', { n: D.totalLicoes() })), h('a', { class: 'btn btn-placa', href: '#/certificado' }, t('certificado')))),
     rodape());
   seguirPonteiro(ff.el);
+  andarNoMapa(raiz.querySelector('.marco-anda'), [...raiz.querySelectorAll('.lugar[data-mundo]')].map(el => ({ id: el.dataset.mundo, el })), String(prox?.mundo?.n ?? ''), { olha: 1 });
 }
 
 // O mapa é a mesma placa da cena, vista de cima, com a trilha de cobre e um LED por mundo
@@ -146,7 +151,7 @@ function mapa() {
         const conteudo = [h('span', { class: 'led', 'aria-hidden': 'true' }, ledMapa(feito, aberto)), h('span', { class: 'tag' }, h('span', { class: 'num-m', 'aria-hidden': 'true' }, `${dois(m.n)} `), h('small', {}, h('span', { class: 'visualmente-oculto' }, L('Mundo ', 'World ')), `${dois(m.n)} · ${aberto ? (feito ? t('feito') : t('aberto')) : t('fechado')}`), ' ', tx(m.nome), aberto ? null : h('span', { class: 'visualmente-oculto' }, `. ${t('travado')}`))];
         const est = { left: `${m.mapa[0] / 10}%`, top: `${m.mapa[1] / 27}%` };
         return h('li', {}, aberto
-          ? h('a', { class: `lugar ${dir ? 'dir' : ''} ${feito ? 'feito' : ''} ${atual ? 'atual' : ''}`, href: `#/mundo/${m.n}`, style: est }, conteudo)
+          ? h('a', { class: `lugar ${dir ? 'dir' : ''} ${feito ? 'feito' : ''} ${atual ? 'atual' : ''}`, href: `#/mundo/${m.n}`, 'data-mundo': m.n, style: est }, conteudo, atual ? h('span', { class: 'marco-anda', 'aria-hidden': 'true' }, h('img', { src: 'img/firefly-voo.svg', alt: '', width: 560, height: 340 })) : null)
           : h('span', { class: `lugar travado ${dir ? 'dir' : ''}`, style: est }, conteudo));
       }))));
 }
@@ -241,7 +246,7 @@ function rodada(raiz, itens, { titulo, fim, aoResponder, aoAcabarCedo }) {
     requestAnimationFrame(() => document.getElementById('tit-passo')?.focus({ preventScroll: true }));
   };
   const terminar = () => {
-    somFim();
+    somFim(); setTimeout(() => { if (ff.el.isConnected) vozDoBicho(); }, 1700);
     const ff = firefly({ voo: true });
     F.progresso(itens.length, itens.length);
     F.corpo.replaceChildren(h('section', { class: 'fim-licao' }, h('figure', { class: 'palco cena-fim' }, figura({ tipo: 'cena', objetos: ['leds'], alt: L('Três LEDs acesos em série numa bateria de 9 V, com um resistor de 180 Ω.', 'Three LEDs lit in series on a 9 V battery, with a 180 Ω resistor.') }, 1), ff.el),
