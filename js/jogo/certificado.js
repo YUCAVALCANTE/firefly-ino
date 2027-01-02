@@ -67,7 +67,7 @@ export function telaCertificado(raiz) {
       limpar(status).append(h('p', { class: 'ok' }, ok));
       anunciar(`${ok} ${cert.codigo}`);
     } catch (e) {
-      limpar(status).append(h('p', { class: 'erro' }, (MOTIVOS[e.motivo] || MOTIVOS.rede)(e)),
+      limpar(status).append(h('p', { class: 'erro' }, e.texto || (MOTIVOS[e.motivo] || MOTIVOS.rede)(e)),
         e.motivo === 'precisa_entrar' ? h('button', { class: 'btn btn-papel mini', type: 'button', onclick: () => abrirConta() }, t('entrar')) : null);
     } finally { emitir.disabled = false; }
   } }, st.certificado?.codigo ? L('Emitir de novo (o código continua o mesmo)', 'Issue again (same code)') : L('Emitir com código', 'Issue with code'));
