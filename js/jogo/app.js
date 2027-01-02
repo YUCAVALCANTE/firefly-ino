@@ -1,5 +1,6 @@
 // Firefly.ino: ponto de entrada. Rotas por hash: #/ (início e mapa), #/mundo/N, #/licao/ID, #/revisao, #/caderno,
 // #/ja-sei, #/certificado, #/avesso (nível avançado) e #/avesso/ID.
+import './cuidados.js';
 import { setLang, t, getLang } from './i18n.js';
 import { h, limpar } from './ui.js';
 import * as E from './estado.js';

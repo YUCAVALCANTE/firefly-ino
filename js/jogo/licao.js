@@ -1,6 +1,7 @@
 // Firefly.ino: a lição em tela focada. Passos: ideia (explicação com figura), escolha, numero, peca (laboratório:
 // a peça escolhida entra no circuito simulado e a figura mostra o que acontece), lacunas (código com espaços),
 // ordenar. O último passo é um caso novo (transferência). Dicas em degraus em cada exercício.
+import { aindaFechada } from './cuidados.js';
 import { t, tx, L, num } from './i18n.js';
 import { h, rico, codigo, anunciar } from './ui.js';
 import * as E from './estado.js';
@@ -32,7 +33,7 @@ export async function abrirLicao(raiz, id, { aoSair } = {}) {
   const m = D.mundoDe(id);
   const meta = m?.licoes.find(l => l.id === id);
   if (!m || !meta) { location.hash = '#/'; return; }
-  if (!D.licaoAberta(id)) { location.hash = `#/mundo/${m.n}`; return; }
+  if (!D.licaoAberta(id)) { aindaFechada(); location.replace(`#/mundo/${m.n}`); return; }
   const L0 = await D.licao(id);
   const passos = [...L0.passos, ...(L0.transf ? [{ ...L0.transf, transf: true }] : [])];
   const total = passos.length;

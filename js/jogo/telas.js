@@ -1,5 +1,6 @@
 // Firefly.ino: telas fora da lição: início (cena viva + placar + mapa da placa), mundo, revisão, caderno,
 // "Já sei um pouco", conquistas e o topo com os ajustes.
+import { aindaFechada } from './cuidados.js';
 import { t, tx, L, getLang } from './i18n.js';
 import { h, s, rico, limpar, anunciar, cliqueSeparado } from './ui.js';
 import * as E from './estado.js';
@@ -167,7 +168,7 @@ function ledMapa(feito, aberto) {
 export async function telaMundo(raiz, n) {
   const m = D.mundos().find(x => x.n === +n);
   if (!m) { location.hash = '#/'; return; }
-  if (!D.mundoAberto(m)) { location.hash = '#/'; return; }
+  if (!D.mundoAberto(m)) { aindaFechada(); location.replace('#/'); return; }
   const primeira = await D.licao(m.licoes[0].id).catch(() => null);
   const fig = m.capa || primeira?.passos?.find(p => p.fig)?.fig;
   limpar(raiz).append(h('div', { class: 'envelope pagina' },
