@@ -1,7 +1,7 @@
 // Firefly.ino: telas fora da lição: início (cena viva + placar + mapa da placa), mundo, revisão, caderno,
 // "Já sei um pouco", conquistas e o topo com os ajustes.
 import { t, tx, L, getLang } from './i18n.js';
-import { h, s, rico, limpar, anunciar } from './ui.js';
+import { h, s, rico, limpar, anunciar, cliqueSeparado } from './ui.js';
 import * as E from './estado.js';
 import * as D from './dados.js';
 import { firefly, retrato, seguirPonteiro } from './mascote.js';
@@ -60,8 +60,9 @@ function abrirAjustes() {
     inp.checked = st[chave] ?? padrao;
     return h('label', { class: 'ajuste', for: id }, inp, rot);
   };
-  let conf = false;
-  const apagar = h('button', { class: 'btn perigo mini', type: 'button', onclick: () => {
+  let conf = false; const separado = cliqueSeparado();
+  const apagar = h('button', { class: 'btn perigo mini', type: 'button', onclick: e => {
+    if (!separado(e)) return;
     if (!conf) { conf = true; apagar.textContent = t('apagarQ'); return; }
     E.limparProgresso(usuario()?.id); anunciar(t('apagado')); fechar(); location.hash = '#/'; dispatchEvent(new HashChangeEvent('hashchange'));
   } }, usuario() ? L('Apagar meu progresso neste aparelho e na conta', 'Delete my progress on this device and in the account') : t('apagar'));
